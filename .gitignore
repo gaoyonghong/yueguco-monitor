@@ -1,6 +1,9 @@
 # ===== 本地构建工具链（1.3G，含 JDK/Gradle/Android SDK，不入库）=====
 tools/
 
+# ===== 本机路径配置（含绝对路径，不入库）=====
+android/local.properties
+
 # ===== 编译产物 =====
 android/app/build/
 android/build/
