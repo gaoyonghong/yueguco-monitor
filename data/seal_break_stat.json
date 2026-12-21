@@ -1,0 +1,16 @@
+{
+ "n": 19,
+ "market_down": 7,
+ "market_break20": 4,
+ "first935": 11,
+ "up20_ge3": 11,
+ "up20_ge5": 6,
+ "lian_ge2": 8,
+ "lian_ge3": 3,
+ "pos60_ge70": 5,
+ "bias_ge15": 5,
+ "fall_avg": 6.3,
+ "fall_ge5": 12,
+ "fall_ge8": 3,
+ "risk_ge50": 5
+}

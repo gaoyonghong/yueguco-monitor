@@ -1,0 +1,40 @@
+# ===== 本地构建工具链（1.3G，含 JDK/Gradle/Android SDK，不入库）=====
+tools/
+
+# ===== 编译产物 =====
+android/app/build/
+android/build/
+android/.gradle/
+**/__pycache__/
+*.pyc
+订单导入助手/build/
+订单导入助手/dist/
+
+# ===== APK 二进制（历史版本共约 79M，按需单独分发）=====
+*.apk
+*.apk.idsig
+
+# ===== ERP 业务数据 / 零件导入助手（不推送）=====
+订单导入助手/
+订单导入助手.exe
+parts_workbench/
+.sheet-materials/
+*.xls
+销售单*.xlsx
+导入销售单模板*
+*_view.png
+erp_*.png
+verify_final.png
+desktop_view.png
+
+# ===== 隐私 / 本地运行数据 =====
+.workbuddy/
+email_backup/
+
+# ===== 临时脚本 =====
+_check_lian2.js
+
+# ===== 系统临时文件 =====
+.DS_Store
+Thumbs.db
+*.log

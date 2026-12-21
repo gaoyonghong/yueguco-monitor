@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>分时策略研究 · 近三月月股池首板</title>
+<style>
+:root{--up:#c62828;--down:#2e7d32;--ink:#1a2330;--sub:#5a6675;--line:#e3e8ee;--bg:#f5f7fa;--card:#fff;--accent:#1a4d7a;--gold:#b8860b;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;font-size:15px;}
+.wrap{max-width:1140px;margin:0 auto;padding:32px 22px 80px;}
+header.hero{background:linear-gradient(135deg,#15324f 0%,#245b86 100%);color:#fff;border-radius:16px;padding:36px 42px;margin-bottom:24px;box-shadow:0 8px 28px rgba(20,50,80,.22);}
+header.hero h1{margin:0 0 10px;font-size:27px;}
+header.hero .meta{opacity:.9;font-size:14px;}
+header.hero .badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:4px 12px;border-radius:20px;font-size:12px;margin:14px 8px 0 0;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 28px;margin-bottom:20px;box-shadow:0 2px 10px rgba(30,50,70,.04);}
+h2{font-size:20px;margin:0 0 16px;padding-left:12px;border-left:4px solid var(--accent);color:#12243a;}
+h3{font-size:16px;margin:18px 0 8px;color:#1a3a5c;}
+.tldr{background:linear-gradient(180deg,#fffdf6,#fff9ea);border:1px solid #f0dfae;}
+.tldr .verdict{font-size:15.5px;font-weight:600;color:#6b4e05;line-height:1.95;}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0;}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 13px;text-align:center;}
+.ks{font-size:12.5px;color:var(--sub);}.kn{font-size:25px;font-weight:700;line-height:1.3;}.kf{font-size:11.5px;color:var(--sub);}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.3px;}
+th,td{padding:8px 7px;text-align:center;border-bottom:1px solid var(--line);}
+th{background:#eef3f8;color:#26415c;font-weight:600;}
+td.l,th.l{text-align:left;}
+tr.g td{background:#f7f9fb;color:#8895a5;}
+.up{color:var(--up);}.down{color:var(--down);}
+.warn{background:#fff6f5;border:1px solid #f4cfca;border-radius:10px;padding:13px 18px;color:#7a2b22;font-size:13.5px;}
+.insight{background:#f4f9ff;border:1px solid #cfe0f0;border-radius:10px;padding:13px 18px;color:#12405f;font-size:14px;}
+ul{margin:8px 0;padding-left:22px;}li{margin:5px 0;}
+.rec{background:linear-gradient(135deg,#eef7f0,#e3f2e8);border:1px solid #b8ddc4;border-radius:12px;padding:18px 22px;margin:14px 0;}
+.rec .big{font-size:18px;font-weight:700;color:#1b5e34;}
+.foot{text-align:center;color:#98a2ae;font-size:12px;margin-top:30px;line-height:1.9;}
+code{background:#eef3f8;padding:1px 5px;border-radius:4px;font-size:12px;}
+</style></head><body><div class="wrap">
+<header class="hero">
+ <h1>分时策略研究 · 近三月月股池首板</h1>
+ <div class="meta">月股池每日首封最早前两只首板 · 涨停价买入 · 20260914 ~ 20261204 · 69笔 / 69条T+1分时路径</div>
+ <div><span class="badge">15分钟分时(新浪)</span><span class="badge">69笔近三月样本</span><span class="badge">多规则穷举</span><span class="badge">执行假设敏感性</span></div>
+</header>
+
+<div class="card tldr"><h2>核心结论</h2>
+ <div class="verdict">
+ 用近三月69笔首板的T+1日15分钟分时路径穷举20+种卖出规则，最优结构是
+ <b>「按高开档位组合」：低开竞价卖 / 平开~6%移动止盈回落0.5% / 高开≥6%开盘卖</b>。<br><br>
+ 中性执行假设下组合收益 <span class="up"><b>+2.19%</b></span>（胜率55.1%），
+ 高于「一律开盘卖」+1.70%、远高于「持有到收盘」-0.28%；且<b>前后半段都跑赢开盘卖</b>（+3.0% vs +2.28%、+1.41% vs +1.14%），稳健性可接受。<br><br>
+ 最关键的发现：<b>T+1日的高点有89-100%出现在上午10:30之前，随后平均回落4.6%-6.8%</b>。
+ 这解释了为什么「开盘卖」和「冲高回落卖」远优于「持有到收盘」——<b>打板买入后，次日的利润窗口在早盘，拖到收盘基本都会回吐</b>。
+ </div>
+</div>
+
+<div class="card"><h2>一、数据说明与限制（先看）</h2>
+ <div class="warn">
+ <b>关于"分时图和1分钟图"：</b>实测各数据源后，<b>1分钟K线仅能回溯约5个交易日</b>（新浪/东财均如此），无法覆盖你要的三个月；
+ 通达信本地 <code>minline/fzline</code> 目录为空。<b>能覆盖三个月的最高粒度是15分钟K线</b>（本次用了09-08至12-11、1000根/股），
+ 因此本研究以15分钟分时路径替代1分钟图。1分钟级别更精细的"破均线2分钟"等规则仍无法验证。<br>
+ 均价与路径以15根/日和16根/日还原，卖出执行价存在粒度误差——已用三种执行假设做敏感性分析（见第四节）。
+ </div>
+</div>
+
+<div class="card"><h2>二、T+1分时路径特征：利润在早盘</h2>
+ <table><tr><th class="l">高开档位</th><th>笔数</th><th>平均最高</th><th>平均收盘</th><th>高点回落</th><th>高点早盘占比</th></tr><tr><td class="l"><b>低开</b></td><td>26</td><td class="up">+1.35%</td><td class="down">-3.38%</td><td class="down">-4.73%</td><td>50%</td></tr><tr><td class="l"><b>平开</b></td><td>15</td><td class="up">+4.27%</td><td class="down">-2.53%</td><td class="down">-6.8%</td><td>87%</td></tr><tr><td class="l"><b>2-4%</b></td><td>9</td><td class="up">+8.62%</td><td class="up">+3.72%</td><td class="down">-4.9%</td><td>89%</td></tr><tr><td class="l"><b>4-6%</b></td><td>7</td><td class="up">+8.58%</td><td class="up">+3.98%</td><td class="down">-4.6%</td><td>100%</td></tr><tr><td class="l"><b>>=6%</b></td><td>12</td><td class="up">+9.77%</td><td class="up">+3.75%</td><td class="down">-6.02%</td><td>92%</td></tr></table>
+ <div class="insight" style="margin-top:14px;">
+ 所有档位从日内高点回落都在4.6%以上，平开档更是高达 -6.80%。高点绝大多数出现在10:30前。
+ <b>推论：</b>次日卖出要"早"——要么开盘价直接卖，要么盯早盘冲高后的回落止盈；持有到收盘是最差选择。
+ </div>
+</div>
+
+<div class="card"><h2>三、20+卖出规则全样本排名</h2>
+ <table><tr><th class="l">卖出规则</th><th>样本</th><th>平均收益</th><th>胜率</th><th>总收益</th></tr><tr class="g"><td class="l">日内最高(上限)</td><td>69</td><td class="up"><b>+5.13%</b></td><td>79.7%</td><td class="up">+354.01%</td></tr><tr class=""><td class="l">移动止盈回落0.5%(触发价)</td><td>69</td><td class="up"><b>+3.93%</b></td><td>71.0%</td><td class="up">+270.86%</td></tr><tr class=""><td class="l">移动止盈回落1.0%(触发价)</td><td>69</td><td class="up"><b>+3.48%</b></td><td>69.6%</td><td class="up">+240.36%</td></tr><tr class=""><td class="l">移动止盈回落1.5%(触发价)</td><td>69</td><td class="up"><b>+3.04%</b></td><td>68.1%</td><td class="up">+209.86%</td></tr><tr class=""><td class="l">移动止盈回落2.0%(触发价)</td><td>69</td><td class="up"><b>+2.6%</b></td><td>62.3%</td><td class="up">+179.36%</td></tr><tr class=""><td class="l">冲高3%后移动1%</td><td>69</td><td class="up"><b>+2.56%</b></td><td>69.6%</td><td class="up">+176.42%</td></tr><tr class=""><td class="l">止盈8%+移动2%</td><td>69</td><td class="up"><b>+2.47%</b></td><td>62.3%</td><td class="up">+170.7%</td></tr><tr class=""><td class="l">冲高4%后移动1%</td><td>69</td><td class="up"><b>+2.42%</b></td><td>63.8%</td><td class="up">+166.83%</td></tr><tr class=""><td class="l">冲高4%后移动1.5%</td><td>69</td><td class="up"><b>+2.16%</b></td><td>63.8%</td><td class="up">+149.33%</td></tr><tr class=""><td class="l">止损0%</td><td>69</td><td class="up"><b>+2.08%</b></td><td>23.2%</td><td class="up">+143.43%</td></tr><tr class=""><td class="l">止盈6%+移动2%</td><td>69</td><td class="up"><b>+1.95%</b></td><td>62.3%</td><td class="up">+134.65%</td></tr><tr class=""><td class="l">止盈5%+移动1.5%</td><td>69</td><td class="up"><b>+1.82%</b></td><td>68.1%</td><td class="up">+125.4%</td></tr><tr class=""><td class="l">冲高5%后移动1.5%</td><td>69</td><td class="up"><b>+1.77%</b></td><td>58.0%</td><td class="up">+122.03%</td></tr><tr class=""><td class="l">开盘卖</td><td>69</td><td class="up"><b>+1.7%</b></td><td>59.4%</td><td class="up">+117.13%</td></tr></table>
+ <p style="color:var(--sub);font-size:12.5px;">灰底"日内最高"为事后上限（不可实现），仅作参照。可执行规则中，移动止盈回落0.5%（触发价）最优 +3.93%。</p>
+</div>
+
+<div class="card"><h2>四、执行价假设敏感性（关键）</h2>
+ <table><tr><th class="l">执行价假设</th><th>平均收益</th><th>胜率</th><th>总收益</th><th class="l">含义</th></tr><tr><td class="l">乐观</td><td class="up"><b>+3.18%</b></td><td>62.3%</td><td class="up">+219.43%</td><td class="l">盘中精确卖在峰值回落0.5%的位置</td></tr><tr><td class="l">中性(主)</td><td class="up"><b>+2.19%</b></td><td>55.1%</td><td class="up">+151.32%</td><td class="l">触发价与该15分钟根收盘价取均值</td></tr><tr><td class="l">悲观</td><td class="up"><b>+1.21%</b></td><td>40.6%</td><td class="up">+83.2%</td><td class="l">按该15分钟根收盘价成交</td></tr></table>
+ <div class="warn" style="margin-top:12px;">
+ 移动止盈的收益对执行价假设<b>极度敏感</b>：从乐观+3.18%到悲观+1.21%，差2个百分点。
+ 原因是15分钟K线内部价格路径未知——"峰值回落0.5%"触发后，实际能否精确成交在该价存疑。
+ <b>报告以中性假设为主口径</b>，实盘请用更小粒度(1分钟)数据或实盘小样本验证执行效果。
+ </div>
+</div>
+
+<div class="card"><h2>五、按高开档位穷举最优规则</h2>
+ <table><tr><th class="l">高开档位</th><th>笔数</th><th>开盘卖</th><th>收盘卖</th><th class="l">最优可执行规则</th><th>收益</th><th>胜率</th></tr><tr><td class="l"><b>低开</b></td><td>26</td><td class="down">-2.57%</td><td class="down">-3.38%</td><td class="l">止损0%</td><td class=""><b>0.0%</b></td><td>0.0%</td></tr><tr><td class="l"><b>平开</b></td><td>15</td><td class="up">+0.79%</td><td class="down">-2.53%</td><td class="l">移动止盈回落0.5%(触发价)</td><td class="up"><b>+3.62%</b></td><td>100.0%</td></tr><tr><td class="l"><b>2-4%</b></td><td>9</td><td class="up">+3.32%</td><td class="up">+3.72%</td><td class="l">移动止盈回落0.5%(触发价)</td><td class="up"><b>+7.61%</b></td><td>100.0%</td></tr><tr><td class="l"><b>4-6%</b></td><td>7</td><td class="up">+5.19%</td><td class="up">+3.98%</td><td class="l">移动止盈回落0.5%(触发价)</td><td class="up"><b>+8.22%</b></td><td>100.0%</td></tr><tr><td class="l"><b>>=6%</b></td><td>12</td><td class="up">+8.82%</td><td class="up">+3.75%</td><td class="l">移动止盈回落0.5%(触发价)</td><td class="up"><b>+9.26%</b></td><td>100.0%</td></tr></table>
+ <div class="insight" style="margin-top:12px;">
+ 低开档任何规则都是亏的（竞价卖 -2.57%最优），印证"低开坚决卖"；
+ 平开~6%各档移动止盈回落0.5%显著优于开盘/收盘卖；
+ 高开≥6%开盘卖(+8.82%)已很接近日内最高(+9.77%)，继续博分时反而略降收益。
+ </div>
+</div>
+
+<div class="card"><h2>六、最终推荐策略</h2>
+ <div class="rec">
+  <div class="big">低开<0竞价卖 / 平开~6%移动止盈回落0.5% / 高开>=6%开盘卖</div>
+  <div style="margin-top:8px;color:#2e6b45;font-size:13.5px;">
+   中性假设 +2.19% / 胜率55.1% · 乐观 +3.18% · 悲观 +1.21% · 全部显著优于持有到收盘 -0.28%
+  </div>
+ </div>
+ <table><tr><th class="l">高开档位</th><th>笔数</th><th>推荐策略</th><th>开盘卖</th><th>收盘卖</th><th>推荐规则</th></tr><tr><td class="l"><b>低开</b></td><td>26</td><td class="down"><b>-2.57%</b></td><td class="down">-2.57%</td><td class="down">-3.38%</td><td class="l">低开竞价卖</td></tr><tr><td class="l"><b>平开</b></td><td>15</td><td class="up"><b>+1.37%</b></td><td class="up">+0.79%</td><td class="down">-2.53%</td><td class="l">移动止盈0.5%</td></tr><tr><td class="l"><b>2-4%</b></td><td>9</td><td class="up"><b>+5.78%</b></td><td class="up">+3.32%</td><td class="up">+3.72%</td><td class="l">移动止盈0.5%</td></tr><tr><td class="l"><b>4-6%</b></td><td>7</td><td class="up"><b>+5.66%</b></td><td class="up">+5.19%</td><td class="up">+3.98%</td><td class="l">移动止盈0.5%</td></tr><tr><td class="l"><b>>=6%</b></td><td>12</td><td class="up"><b>+7.06%</b></td><td class="up">+8.82%</td><td class="up">+3.75%</td><td class="l">开盘价卖</td></tr></table>
+ <h3>稳健性：前后半段验证</h3>
+ <table><tr><th class="l">区段</th><th>笔数</th><th>推荐策略(中性)</th><th>开盘卖</th><th>结论</th></tr><tr><td class="l">前半段 20260914~20261026</td><td>34</td><td class="up"><b>+3.0%</b></td><td class="up">+2.28%</td><td>跑赢开盘卖</td></tr><tr><td class="l">后半段 20261026~20261204</td><td>35</td><td class="up"><b>+1.41%</b></td><td class="up">+1.14%</td><td>跑赢开盘卖</td></tr></table>
+ <div class="insight" style="margin-top:12px;">
+ 组合策略在两个时间段都跑赢开盘卖，无过拟合明显迹象；但后半段整体收益衰减（市场环境影响），需注意策略收益随行情波动。
+ </div>
+</div>
+
+<div class="card"><h2>七、操作建议</h2>
+ <ul>
+  <li><b>低开&lt;0</b>：竞价直接卖，不幻想反包（26笔全亏，竞价卖 -2.57% 已是最好）。</li>
+  <li><b>平开0-2% / 高开2-6%</b>：早盘盯盘，价格从日内高点回落0.5%即止盈卖出。这三档最优收益分别达 +1.37%/+5.78%/+5.66%，明显优于持有收盘。</li>
+  <li><b>高开≥6%</b>：开盘价直接卖（+8.82%），已接近当日最高，不必再博分时回落。</li>
+  <li><b>不要持有到收盘</b>：全样本收盘卖 -0.28%，是唯一整体亏损的策略。</li>
+  <li><b>执行落地</b>：移动止盈需要盘中盯价（建议1分钟粒度），15分钟级别只能给信号不能精确定价；实盘先小仓验证。</li>
+ </ul>
+</div>
+
+<div class="foot">
+ 数据来源：新浪15分钟K线 · 月股池首板回测 · 69笔近三月样本<br>
+ 收益相对涨停买入价 · 未计交易成本与滑点 · 执行价为假设<br>
+ 免责声明：本研究为技术统计分析，不构成投资建议；市场有风险，投资需谨慎。
+</div>
+</div></body></html>

@@ -1,0 +1,15 @@
+{
+  "name": "月股池 · 实时打板监控",
+  "short_name": "月股池监控",
+  "description": "通达信月股池125只成分股实时首板监控，系统B并行条件与快速拉升预警",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

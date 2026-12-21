@@ -1,0 +1,597 @@
+{
+ "n": 116,
+ "n_seal": 80,
+ "n_break": 36,
+ "sub_n": 55,
+ "sub_seal": 36,
+ "sub_break": 19,
+ "base_break_rate": 34.5,
+ "all_factors": [
+  {
+   "key": "holdRatio",
+   "disp": "守板时长占比",
+   "cat": "分时",
+   "direction": "high",
+   "seal_mean": 0.93,
+   "break_mean": 0.15,
+   "diff": 0.78,
+   "ic": 0.907,
+   "abs_ic": 0.907
+  },
+  {
+   "key": "holdMin",
+   "disp": "守板分钟数",
+   "cat": "分时",
+   "direction": "high",
+   "seal_mean": 154.25,
+   "break_mean": 29.03,
+   "diff": 125.22,
+   "ic": 0.682,
+   "abs_ic": 0.682
+  },
+  {
+   "key": "b_zt",
+   "disp": "板块涨停家数",
+   "cat": "板块联动",
+   "direction": "high",
+   "seal_mean": 2.74,
+   "break_mean": 0.44,
+   "diff": 2.29,
+   "ic": 0.482,
+   "abs_ic": 0.482
+  },
+  {
+   "key": "breaks",
+   "disp": "开板次数",
+   "cat": "分时",
+   "direction": "low",
+   "seal_mean": 0.55,
+   "break_mean": 1.5,
+   "diff": -0.95,
+   "ic": -0.437,
+   "abs_ic": 0.437
+  },
+  {
+   "key": "b_avgchg",
+   "disp": "板块平均涨幅%",
+   "cat": "板块联动",
+   "direction": "high",
+   "seal_mean": 3.64,
+   "break_mean": 0.81,
+   "diff": 2.83,
+   "ic": 0.392,
+   "abs_ic": 0.392
+  },
+  {
+   "key": "b_up5",
+   "disp": "板块涨超5%家数",
+   "cat": "板块联动",
+   "direction": "high",
+   "seal_mean": 6.16,
+   "break_mean": 1.94,
+   "diff": 4.22,
+   "ic": 0.368,
+   "abs_ic": 0.368
+  },
+  {
+   "key": "marketChg",
+   "disp": "大盘当日涨幅%",
+   "cat": "大盘",
+   "direction": "high",
+   "seal_mean": 1.31,
+   "break_mean": 0.1,
+   "diff": 1.21,
+   "ic": 0.344,
+   "abs_ic": 0.344
+  },
+  {
+   "key": "dayVolRatio",
+   "disp": "全天量比",
+   "cat": "分时/资金",
+   "direction": null,
+   "seal_mean": 1.78,
+   "break_mean": 3.48,
+   "diff": -1.7,
+   "ic": -0.263,
+   "abs_ic": 0.263
+  },
+  {
+   "key": "bias20",
+   "disp": "20日乖离%",
+   "cat": "日线",
+   "direction": "low",
+   "seal_mean": -4.28,
+   "break_mean": 2.33,
+   "diff": -6.6,
+   "ic": -0.258,
+   "abs_ic": 0.258
+  },
+  {
+   "key": "pos60",
+   "disp": "60日分位%",
+   "cat": "日线",
+   "direction": "low",
+   "seal_mean": 23.85,
+   "break_mean": 36.33,
+   "diff": -12.47,
+   "ic": -0.236,
+   "abs_ic": 0.236
+  },
+  {
+   "key": "earlyCloseChg",
+   "disp": "早盘30m收盘涨幅%",
+   "cat": "分时",
+   "direction": null,
+   "seal_mean": 6.59,
+   "break_mean": 4.49,
+   "diff": 2.11,
+   "ic": 0.209,
+   "abs_ic": 0.209
+  },
+  {
+   "key": "earlyAmtRatio",
+   "disp": "早盘成交占比%",
+   "cat": "分时/资金",
+   "direction": null,
+   "seal_mean": 48.05,
+   "break_mean": 36.86,
+   "diff": 11.19,
+   "ic": 0.189,
+   "abs_ic": 0.189
+  },
+  {
+   "key": "lian",
+   "disp": "连板数",
+   "cat": "日线",
+   "direction": null,
+   "seal_mean": 1.2,
+   "break_mean": 1.44,
+   "diff": -0.24,
+   "ic": -0.177,
+   "abs_ic": 0.177
+  },
+  {
+   "key": "marketAbove20",
+   "disp": "大盘站上20日线",
+   "cat": "大盘",
+   "direction": "high",
+   "seal_mean": 0.86,
+   "break_mean": 0.72,
+   "diff": 0.14,
+   "ic": 0.169,
+   "abs_ic": 0.169
+  },
+  {
+   "key": "openChg",
+   "disp": "开盘涨幅%",
+   "cat": "分时",
+   "direction": null,
+   "seal_mean": 1.45,
+   "break_mean": 2.59,
+   "diff": -1.14,
+   "ic": -0.157,
+   "abs_ic": 0.157
+  },
+  {
+   "key": "up20",
+   "disp": "20日涨停次数",
+   "cat": "日线",
+   "direction": null,
+   "seal_mean": 2.54,
+   "break_mean": 3.06,
+   "diff": -0.52,
+   "ic": -0.145,
+   "abs_ic": 0.145
+  },
+  {
+   "key": "firstTouchMin",
+   "disp": "首触时间(分)",
+   "cat": "分时",
+   "direction": "low",
+   "seal_mean": 680.0,
+   "break_mean": 646.94,
+   "diff": 33.06,
+   "ic": 0.142,
+   "abs_ic": 0.142
+  },
+  {
+   "key": "volratio_prev",
+   "disp": "启动前量比",
+   "cat": "日线",
+   "direction": null,
+   "seal_mean": 1.16,
+   "break_mean": 1.38,
+   "diff": -0.22,
+   "ic": -0.094,
+   "abs_ic": 0.094
+  },
+  {
+   "key": "sealVolX",
+   "disp": "封板放量倍数",
+   "cat": "分时/资金",
+   "direction": null,
+   "seal_mean": 5.85,
+   "break_mean": 4.37,
+   "diff": 1.49,
+   "ic": 0.051,
+   "abs_ic": 0.051
+  },
+  {
+   "key": "b_n",
+   "disp": "板块池内成分数",
+   "cat": "板块联动",
+   "direction": null,
+   "seal_mean": 17.55,
+   "break_mean": 17.33,
+   "diff": 0.22,
+   "ic": 0.019,
+   "abs_ic": 0.019
+  },
+  {
+   "key": "earlyMaxChg",
+   "disp": "早盘30m最高涨幅%",
+   "cat": "分时",
+   "direction": null,
+   "seal_mean": 7.49,
+   "break_mean": 7.36,
+   "diff": 0.13,
+   "ic": 0.014,
+   "abs_ic": 0.014
+  }
+ ],
+ "sec_factors": [
+  {
+   "key": "holdRatio",
+   "disp": "守板时长占比",
+   "cat": "分时",
+   "direction": "high",
+   "seal_mean": 0.93,
+   "break_mean": 0.13,
+   "diff": 0.8,
+   "ic": 0.927,
+   "abs_ic": 0.927
+  },
+  {
+   "key": "holdMin",
+   "disp": "守板分钟数",
+   "cat": "分时",
+   "direction": "high",
+   "seal_mean": 215.56,
+   "break_mean": 29.47,
+   "diff": 186.08,
+   "ic": 0.927,
+   "abs_ic": 0.927
+  },
+  {
+   "key": "earlyAmtRatio",
+   "disp": "早盘成交占比%",
+   "cat": "分时/资金",
+   "direction": null,
+   "seal_mean": 75.96,
+   "break_mean": 50.67,
+   "diff": 25.28,
+   "ic": 0.576,
+   "abs_ic": 0.576
+  },
+  {
+   "key": "breaks",
+   "disp": "开板次数",
+   "cat": "分时",
+   "direction": "low",
+   "seal_mean": 0.5,
+   "break_mean": 1.68,
+   "diff": -1.18,
+   "ic": -0.52,
+   "abs_ic": 0.52
+  },
+  {
+   "key": "b_zt",
+   "disp": "板块涨停家数",
+   "cat": "板块联动",
+   "direction": "high",
+   "seal_mean": 2.44,
+   "break_mean": 0.47,
+   "diff": 1.97,
+   "ic": 0.471,
+   "abs_ic": 0.471
+  },
+  {
+   "key": "earlyCloseChg",
+   "disp": "早盘30m收盘涨幅%",
+   "cat": "分时",
+   "direction": null,
+   "seal_mean": 10.05,
+   "break_mean": 6.82,
+   "diff": 3.23,
+   "ic": 0.403,
+   "abs_ic": 0.403
+  },
+  {
+   "key": "dayVolRatio",
+   "disp": "全天量比",
+   "cat": "分时/资金",
+   "direction": null,
+   "seal_mean": 1.49,
+   "break_mean": 4.28,
+   "diff": -2.79,
+   "ic": -0.318,
+   "abs_ic": 0.318
+  },
+  {
+   "key": "b_up5",
+   "disp": "板块涨超5%家数",
+   "cat": "板块联动",
+   "direction": "high",
+   "seal_mean": 5.14,
+   "break_mean": 1.95,
+   "diff": 3.19,
+   "ic": 0.317,
+   "abs_ic": 0.317
+  },
+  {
+   "key": "b_avgchg",
+   "disp": "板块平均涨幅%",
+   "cat": "板块联动",
+   "direction": "high",
+   "seal_mean": 2.55,
+   "break_mean": 0.67,
+   "diff": 1.88,
+   "ic": 0.297,
+   "abs_ic": 0.297
+  },
+  {
+   "key": "openChg",
+   "disp": "开盘涨幅%",
+   "cat": "分时",
+   "direction": null,
+   "seal_mean": 2.64,
+   "break_mean": 4.77,
+   "diff": -2.13,
+   "ic": -0.25,
+   "abs_ic": 0.25
+  },
+  {
+   "key": "lian",
+   "disp": "连板数",
+   "cat": "日线",
+   "direction": null,
+   "seal_mean": 1.33,
+   "break_mean": 1.74,
+   "diff": -0.4,
+   "ic": -0.238,
+   "abs_ic": 0.238
+  },
+  {
+   "key": "marketChg",
+   "disp": "大盘当日涨幅%",
+   "cat": "大盘",
+   "direction": "high",
+   "seal_mean": 0.88,
+   "break_mean": 0.26,
+   "diff": 0.62,
+   "ic": 0.226,
+   "abs_ic": 0.226
+  },
+  {
+   "key": "bias20",
+   "disp": "20日乖离%",
+   "cat": "日线",
+   "direction": "low",
+   "seal_mean": 0.34,
+   "break_mean": 5.71,
+   "diff": -5.37,
+   "ic": -0.209,
+   "abs_ic": 0.209
+  },
+  {
+   "key": "pos60",
+   "disp": "60日分位%",
+   "cat": "日线",
+   "direction": "low",
+   "seal_mean": 33.3,
+   "break_mean": 44.48,
+   "diff": -11.18,
+   "ic": -0.186,
+   "abs_ic": 0.186
+  },
+  {
+   "key": "marketAbove20",
+   "disp": "大盘站上20日线",
+   "cat": "大盘",
+   "direction": "high",
+   "seal_mean": 0.92,
+   "break_mean": 0.79,
+   "diff": 0.13,
+   "ic": 0.181,
+   "abs_ic": 0.181
+  },
+  {
+   "key": "firstTouchMin",
+   "disp": "首触时间(分)",
+   "cat": "分时",
+   "direction": "low",
+   "seal_mean": 583.06,
+   "break_mean": 580.26,
+   "diff": 2.79,
+   "ic": 0.163,
+   "abs_ic": 0.163
+  },
+  {
+   "key": "sealVolX",
+   "disp": "封板放量倍数",
+   "cat": "分时/资金",
+   "direction": null,
+   "seal_mean": 2.63,
+   "break_mean": 1.7,
+   "diff": 0.94,
+   "ic": 0.133,
+   "abs_ic": 0.133
+  },
+  {
+   "key": "b_n",
+   "disp": "板块池内成分数",
+   "cat": "板块联动",
+   "direction": null,
+   "seal_mean": 19.25,
+   "break_mean": 18.05,
+   "diff": 1.2,
+   "ic": 0.12,
+   "abs_ic": 0.12
+  },
+  {
+   "key": "up20",
+   "disp": "20日涨停次数",
+   "cat": "日线",
+   "direction": null,
+   "seal_mean": 2.97,
+   "break_mean": 3.42,
+   "diff": -0.45,
+   "ic": -0.119,
+   "abs_ic": 0.119
+  },
+  {
+   "key": "volratio_prev",
+   "disp": "启动前量比",
+   "cat": "日线",
+   "direction": null,
+   "seal_mean": 1.29,
+   "break_mean": 1.14,
+   "diff": 0.15,
+   "ic": 0.082,
+   "abs_ic": 0.082
+  },
+  {
+   "key": "earlyMaxChg",
+   "disp": "早盘30m最高涨幅%",
+   "cat": "分时",
+   "direction": null,
+   "seal_mean": 10.55,
+   "break_mean": 10.86,
+   "diff": -0.31,
+   "ic": -0.057,
+   "abs_ic": 0.057
+  }
+ ],
+ "rules": [
+  {
+   "name": "首封≤09:40",
+   "n": 33,
+   "break_rate": 42.4,
+   "seal_rate": 57.6
+  },
+  {
+   "name": "首封≤09:35",
+   "n": 26,
+   "break_rate": 42.3,
+   "seal_rate": 57.7
+  },
+  {
+   "name": "开盘涨幅≥7%",
+   "n": 8,
+   "break_rate": 62.5,
+   "seal_rate": 37.5
+  },
+  {
+   "name": "开盘涨幅≥5%",
+   "n": 20,
+   "break_rate": 50.0,
+   "seal_rate": 50.0
+  },
+  {
+   "name": "60日分位≥70%",
+   "n": 8,
+   "break_rate": 62.5,
+   "seal_rate": 37.5
+  },
+  {
+   "name": "60日分位≥85%",
+   "n": 7,
+   "break_rate": 71.4,
+   "seal_rate": 28.6
+  },
+  {
+   "name": "20日乖离≥15%",
+   "n": 8,
+   "break_rate": 50.0,
+   "seal_rate": 50.0
+  },
+  {
+   "name": "20日乖离≥10%",
+   "n": 11,
+   "break_rate": 45.5,
+   "seal_rate": 54.5
+  },
+  {
+   "name": "开板≥2次",
+   "n": 10,
+   "break_rate": 60.0,
+   "seal_rate": 40.0
+  },
+  {
+   "name": "开板≥1次",
+   "n": 32,
+   "break_rate": 59.4,
+   "seal_rate": 40.6
+  },
+  {
+   "name": "守板占比<50%",
+   "n": 19,
+   "break_rate": 94.7,
+   "seal_rate": 5.3
+  },
+  {
+   "name": "封板放量<2倍",
+   "n": 39,
+   "break_rate": 38.5,
+   "seal_rate": 61.5
+  },
+  {
+   "name": "封板放量≥4倍",
+   "n": 6,
+   "break_rate": 16.7,
+   "seal_rate": 83.3
+  },
+  {
+   "name": "大盘破20线",
+   "n": 7,
+   "break_rate": 57.1,
+   "seal_rate": 42.9
+  },
+  {
+   "name": "大盘下跌",
+   "n": 19,
+   "break_rate": 36.8,
+   "seal_rate": 63.2
+  },
+  {
+   "name": "板块涨停≥3家",
+   "n": 9,
+   "break_rate": 11.1,
+   "seal_rate": 88.9
+  },
+  {
+   "name": "板块涨停=0家",
+   "n": 15,
+   "break_rate": 100.0,
+   "seal_rate": 0.0
+  },
+  {
+   "name": "板块平均涨幅<0",
+   "n": 17,
+   "break_rate": 47.1,
+   "seal_rate": 52.9
+  },
+  {
+   "name": "连板≥2",
+   "n": 19,
+   "break_rate": 42.1,
+   "seal_rate": 57.9
+  },
+  {
+   "name": "20日涨停≥3次",
+   "n": 33,
+   "break_rate": 33.3,
+   "seal_rate": 66.7
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>分档竞价卖出策略 · 前两只首板收益研究</title>
+<style>
+  :root{--up:#c62828;--down:#2e7d32;--ink:#1a2330;--sub:#5a6675;--line:#e3e8ee;--bg:#f5f7fa;--card:#fff;--accent:#1a4d7a;--gold:#b8860b;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;font-size:15px;}
+  .wrap{max-width:1120px;margin:0 auto;padding:32px 22px 80px;}
+  header.hero{background:linear-gradient(135deg,#15324f 0%,#245b86 100%);color:#fff;border-radius:16px;padding:38px 42px;margin-bottom:24px;box-shadow:0 8px 28px rgba(20,50,80,.22);}
+  header.hero h1{margin:0 0 10px;font-size:28px;letter-spacing:.5px;}
+  header.hero .meta{opacity:.9;font-size:14px;}
+  header.hero .badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:4px 12px;border-radius:20px;font-size:12px;margin-right:8px;margin-top:14px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 28px;margin-bottom:20px;box-shadow:0 2px 10px rgba(30,50,70,.04);}
+  h2{font-size:20px;margin:0 0 16px;padding-left:12px;border-left:4px solid var(--accent);color:#12243a;}
+  h3{font-size:16px;margin:20px 0 8px;color:#1a3a5c;}
+  p{margin:8px 0;}
+  .tldr{background:linear-gradient(180deg,#fffdf6,#fff9ea);border:1px solid #f0dfae;}
+  .tldr .verdict{font-size:15.5px;font-weight:600;color:#6b4e05;line-height:1.9;}
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 4px;}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 14px;text-align:center;}
+  .k-sub{font-size:12.5px;color:var(--sub);}
+  .k-num{font-size:26px;font-weight:700;line-height:1.3;}
+  .k-foot{font-size:11.5px;color:var(--sub);margin-top:2px;}
+  .strat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .strat-card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fbfcfe;}
+  .strat-card.blue{border-left:4px solid #1a4d7a;}
+  .strat-card.gold{border-left:4px solid var(--gold);background:#fffdf7;}
+  .strat-card.gray{border-left:4px solid #8895a5;}
+  .st-name{font-weight:600;font-size:14.5px;}
+  .st-avg{font-size:27px;font-weight:700;margin:6px 0 2px;}
+  .st-meta{font-size:12.5px;color:var(--sub);}
+  .st-sub{font-size:12px;color:#98a2ae;margin-top:6px;}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px;}
+  th,td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line);}
+  th{background:#eef3f8;color:#26415c;font-weight:600;}
+  td.l,th.l{text-align:left;}
+  td.hl,th.hl{background:#fffbf0;}
+  tr.total td{background:#f0f4f8;border-top:2px solid #c8d6e2;}
+  .up{color:var(--up);} .down{color:var(--down);}
+  .rule-box{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  .rule{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fbfcfe;}
+  .rule .t{font-weight:700;color:#173a5e;margin-bottom:4px;}
+  .rule .d{font-size:13px;color:var(--sub);}
+  .rule.hold{border-left:4px solid var(--up);} .rule.watch{border-left:4px solid var(--gold);}
+  .rule.sell{border-left:4px solid var(--down);}
+  .warn{background:#fff6f5;border:1px solid #f4cfca;border-radius:10px;padding:14px 18px;color:#7a2b22;font-size:14px;}
+  .insight{background:#f4f9ff;border:1px solid #cfe0f0;border-radius:10px;padding:14px 18px;color:#12405f;font-size:14px;}
+  ul{margin:8px 0;padding-left:22px;} li{margin:5px 0;}
+  .foot{text-align:center;color:#98a2ae;font-size:12px;margin-top:30px;line-height:1.9;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>分档竞价卖出策略 · 前两只首板收益研究</h1>
+  <div class="meta">月股池 125 只 · 每个交易日首封最早的前两只首板 · 涨停价买入 · 347 笔样本 / 205 个交易日</div>
+  <div>
+    <span class="badge">策略来源：用户四档卖出规则</span>
+    <span class="badge">高开口径：相对涨停买入价</span>
+    <span class="badge">秒板阈值：≤09:35</span>
+  </div>
+</header>
+
+<div class="card tldr">
+  <h2>核心结论（先看这里）</h2>
+  <div class="verdict">
+    按你给的四档卖出策略回测，347 笔首板的整体收益为 <span class="up"><b>+0.78%</b></span>（胜率 51.3%），
+    <b>低于原策略「一律次日竞价卖」的 +1.39%（胜率 57.9%）</b>。<br>
+    原因很直接：涨停买入的成本已经贴近涨停价，次日高开本身就把预期收益兑现了；<b>此时继续持有到收盘，多数会回吐</b>——尤其高开≥6%的票，竞价卖 +8.85%，持有到收盘只剩 +4.73%。<br>
+    唯一「持有更优」的细分是：<b>高开≥6%且当日成功连板</b>的 19 笔，持有到收盘 +9.99%、持有到 2 日 +14.7%，明显高于竞价卖。但这是<b>事后才能确认</b>的，无法在竞价时点预知。
+  </div>
+</div>
+
+<div class="card">
+  <h2>一、你的四档卖出策略（落地口径）</h2>
+  <div class="rule-box">
+    <div class="rule hold"><div class="t">① 高开 ≥6% → 强烈持有</div><div class="d">连板率 33-60%，叠加秒板达 63%；除非一字开板秒砸，否则持有。回测映射：持有到次日收盘（ret_close）。</div></div>
+    <div class="rule watch"><div class="t">② 高开 2-4% → 观察</div><div class="d">连板率 21.8%，看首封质量：秒板可持、上午板竞价卖。回测映射：首封≤09:35 持有到收盘，其余竞价卖。</div></div>
+    <div class="rule sell"><div class="t">③ 平开 0-2% → 竞价卖</div><div class="d">落袋为安。回测映射：次日开盘价卖（ret_open）。连板率 9.8%。</div></div>
+    <div class="rule sell"><div class="t">④ 低开 &lt;0 → 坚决卖</div><div class="d">连板率 3.3%，120 笔仅 4 笔连板，秒板也救不回。回测映射：无条件竞价卖。</div></div>
+  </div>
+  <p style="color:var(--sub);font-size:13px;margin-top:14px;">※ 高开 4-6% 你的规则未明确（样本 33 笔、连板率 33.3%）。报告同时给出「按持有」与「按竞价卖」两种假设，主口径采用「持有」。</p>
+</div>
+
+<div class="card">
+  <h2>二、四种策略整体表现对比</h2>
+  <div class="strat-grid"><div class="strat-card blue"><div class="st-name">原策略 · 全部竞价卖</div><div class="st-avg up">+1.39%</div><div class="st-meta">胜率 57.9% · 总收益 483.27%</div><div class="st-sub">基准：无论高开多少，次日开盘价卖</div></div><div class="strat-card gray"><div class="st-name">全部持有到收盘</div><div class="st-avg up">+0.51%</div><div class="st-meta">胜率 47.0% · 总收益 176.23%</div><div class="st-sub">对照：全部拿到次日收盘</div></div><div class="strat-card gold"><div class="st-name">用户策略 · 4-6%按持有</div><div class="st-avg up">+0.78%</div><div class="st-meta">胜率 51.3% · 总收益 271.03%</div><div class="st-sub">主口径：4-6%归入持有</div></div><div class="strat-card gold"><div class="st-name">用户策略 · 4-6%按竞价卖</div><div class="st-avg up">+0.95%</div><div class="st-meta">胜率 54.8% · 总收益 329.2%</div><div class="st-sub">敏感性：4-6%归入竞价卖</div></div></div>
+  <div class="insight" style="margin-top:16px;">
+    <b>解读：</b>在涨停价买入的前提下，「竞价卖」是收益最高的统一动作（+1.39%）。
+    任何形式的「持有」都会拉低整体收益——因为高开溢价已在开盘价兑现，而持收盘要承担回落风险。
+    你策略里的「持有」，本质上是在<b>用一部分确定的收益去博连板的不确定性</b>。
+  </div>
+</div>
+
+<div class="card">
+  <h2>三、分档明细（4-6% 按持有假设）</h2>
+  <table><tr><th class="l">高开档位</th><th>样本数</th><th>连板率</th><th>竞价卖</th><th>持收盘</th><th>持2日</th><th>持3日</th><th class="hl">新策略</th><th>策略胜率</th></tr><tr><td class="l"><b>低开<0</b></td><td>120</td><td>3.3%</td><td class="down">-2.02%</td><td class="down">-2.49%</td><td class="down">-3.28%</td><td class="down">-3.38%</td><td class="hl down"><b>-2.02%</b></td><td>0.0%</td></tr><tr><td class="l"><b>平开0-2%</b></td><td>102</td><td>9.8%</td><td class="up">+0.71%</td><td class="up">+0.36%</td><td class="up">+0.64%</td><td class="down">-0.15%</td><td class="hl up"><b>+0.71%</b></td><td>74.5%</td></tr><tr><td class="l"><b>高开2-4%</b></td><td>55</td><td>21.8%</td><td class="up">+2.95%</td><td class="up">+2.87%</td><td class="up">+2.61%</td><td class="up">+2.6%</td><td class="hl up"><b>+2.92%</b></td><td>94.5%</td></tr><tr><td class="l"><b>高开4-6%</b></td><td>33</td><td>33.3%</td><td class="up">+4.95%</td><td class="up">+3.19%</td><td class="up">+1.49%</td><td class="up">+0.47%</td><td class="hl up"><b>+3.19%</b></td><td>63.6%</td></tr><tr><td class="l"><b>高开>=6%</b></td><td>37</td><td>51.4%</td><td class="up">+8.85%</td><td class="up">+4.73%</td><td class="up">+6.46%</td><td class="up">+6.9%</td><td class="hl up"><b>+4.73%</b></td><td>78.4%</td></tr><tr class="total"><td class="l"><b>整体</b></td><td>347</td><td>16.1%</td><td class="up">+1.39%</td><td class="up">+0.51%</td><td>-</td><td>-</td><td class="hl up"><b>+0.78%</b></td><td>51.3%</td></tr></table>
+  <p style="color:var(--sub);font-size:13px;">持2日/持3日：买入后第2/第3个交易日收盘卖出的收益。整体收益按策略口径计算，非简单平均。</p>
+</div>
+
+<div class="card">
+  <h2>四、关键子样本：什么时候「持有」才划算</h2>
+  <table><tr><th class="l">子样本</th><th>笔数</th><th>胜率</th><th>平均收益</th></tr><tr><td class="l">高开2-4% · 秒板 → 持有</td><td>13</td><td>76.9%</td><td class="up"><b>+3.06%</b></td></tr><tr><td class="l">高开2-4% · 非秒板 → 竞价卖</td><td>42</td><td>100.0%</td><td class="up"><b>+2.88%</b></td></tr><tr><td class="l">高开≥6% · 连板 → 持有到收盘</td><td>19</td><td>100.0%</td><td class="up"><b>+9.99%</b></td></tr><tr><td class="l">高开≥6% · 未连板 → 持有到收盘</td><td>18</td><td>55.6%</td><td class="down"><b>-0.83%</b></td></tr><tr><td class="l">高开≥6% · 连板 → 持有2日</td><td>19</td><td>100.0%</td><td class="up"><b>+14.7%</b></td></tr><tr><td class="l">高开≥6% · 连板 → 持有3日</td><td>19</td><td>89.5%</td><td class="up"><b>+14.92%</b></td></tr><tr><td class="l">高开≥6% · 未连板 → 持有2日</td><td>18</td><td>38.9%</td><td class="down"><b>-2.24%</b></td></tr></table>
+  <div class="insight" style="margin-top:14px;">
+    <b>最有价值的发现：</b>高开≥6% 的 37 笔里，19 笔当日连板、18 笔没连板，走势完全分化——
+    连板的持有到收盘 +9.99%、持2日 +14.7%；
+    未连板的持有到收盘却是 -0.83%。<br>
+    <b>所以「高开≥6%就持有」这个规则本身赚不到超额收益——真正要判断的是「能不能连板」。</b>
+    结合之前的连板环境研究，可加一个事前过滤：高开≥6% + 秒板/早盘封板 + 大盘站上20日线 + 板块联动≥2只，
+    这类条件下连板率显著更高，才值得持有博连板。
+  </div>
+</div>
+
+<div class="card">
+  <h2>五、策略建议</h2>
+  <ul>
+    <li><b>默认竞价卖</b>：平开、低开、以及无法确认连板的高开票，次日开盘价卖，这是数据上收益最高的稳健动作。</li>
+    <li><b>持有要带条件</b>：仅在「高开≥6% + 秒板/早盘首封 + 大盘站上20日线 + 板块联动」同时满足时才持有博连板；单纯高开不足以支撑持有。</li>
+    <li><b>持有也要设退出</b>：持有后若当日未能封板（连板失败），次日竞价无条件卖——未连板的持有收益为负，拖累明显。</li>
+    <li><b>高开2-4%的秒板持有</b>：样本 13 笔均收益 +3.06%，略高于非秒板竞价卖 +2.88%，但优势很小，可作为可选增强。</li>
+    <li><b>4-6%区间</b>：两种假设下策略收益 +0.78% / +0.95%，按竞价卖更优，倾向归入竞价卖。</li>
+  </ul>
+</div>
+
+<div class="foot">
+  数据来源：本地通达信日线 · 月股池首板回测 · 连板环境分析<br>
+  收益均为相对涨停买入价的百分比 · 未计交易成本与滑点<br>
+  免责声明：本研究为技术统计分析，不构成投资建议；市场有风险，投资需谨慎。
+</div>
+</div>
+</body>
+</html>

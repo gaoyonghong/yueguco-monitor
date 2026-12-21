@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>月股池 · 秒板炸板风险研究</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#0d1117;color:#e6edf3;line-height:1.7;padding:0 0 60px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+h1{font-size:24px;margin:32px 0 6px;color:#f0f6fc}
+.sub{color:#8b949e;font-size:13px;margin-bottom:24px}
+h2{font-size:18px;margin:34px 0 12px;padding-left:11px;border-left:4px solid #2f81f7;color:#f0f6fc}
+h3{font-size:14px;margin:20px 0 8px;color:#c9d1d9}
+p{font-size:13.5px;color:#c9d1d9;margin:10px 0}
+.up{color:#f85149}.down{color:#3fb950}.blue{color:#58a6ff}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:12px}
+th,td{border:1px solid #30363d;padding:6px 8px;text-align:center}
+th{background:#161b22;color:#8b949e;font-weight:600;font-size:11px}
+td.l,th:first-child{text-align:left}
+td b{font-weight:700}small{color:#8b949e;font-size:10px}
+.box{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px 18px;margin:14px 0}
+.key{background:linear-gradient(135deg,rgba(47,129,247,.14),rgba(63,185,80,.06));border:1px solid rgba(47,129,247,.4)}
+.warn{background:rgba(227,179,65,.08);border:1px solid rgba(227,179,65,.35)}
+.danger{background:rgba(248,81,73,.08);border:1px solid rgba(248,81,73,.35)}
+.box b{color:#f0f6fc}
+ul{margin:8px 0 8px 20px;font-size:13.5px;color:#c9d1d9}li{margin:5px 0}
+.foot{color:#8b949e;font-size:11px;margin-top:40px;padding-top:16px;border-top:1px solid #30363d}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;background:rgba(47,129,247,.15);color:#58a6ff;font-size:11px;margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px;text-align:center}
+.card .num{font-size:26px;font-weight:700;color:#58a6ff}
+.card .num.red{color:#f85149}.card .num.yel{color:#d29922}
+.card .lbl{font-size:11px;color:#8b949e;margin-top:4px}
+.rule{background:#161b22;border-left:3px solid #3fb950;padding:10px 14px;margin:10px 0;font-size:13px;color:#c9d1d9}
+</style></head><body><div class="wrap">
+
+<h1>月股池 · 早盘秒板炸板风险研究</h1>
+<div class="sub">样本窗口 2026-11-19 ~ 12-18（22个交易日）· 股池125只 · 5分钟分时识别 · 共 19 例「10点前秒板→尾盘炸板」 · 生成 2026-12-19</div>
+
+<div class="box key">
+<b>核心结论</b>
+<p>近一个月股池出现 <strong>19 例</strong>早盘10点前触及涨停、尾盘却炸板回落的情况，平均从涨停价回落 <strong class='up'>6.3%</strong>，63% 回落超5%。这类「秒板诱多」不是强势信号，而是<strong>资金借早盘脉冲出货</strong>的典型形态，打板追入当日即大面。</p>
+<p>三个可实时判定的高危组合：<strong>① 连板股高位秒板（连板+分位≥70%）</strong>、<strong>② 涨停基因过强+高乖离（20日涨停≥5次且乖离≥15%）</strong>、<strong>③ 大盘弱势日的开盘秒板（大盘下跌/破20日线）</strong>。命中任一组合，秒板炸板概率显著上升。</p>
+</div>
+
+<div class="grid">
+<div class="card"><div class="num">11/19</div><div class="lbl">09:35 开盘即秒板（58%）</div></div>
+<div class="card"><div class="num red">6.3%</div><div class="lbl">平均回落幅度</div></div>
+<div class="card"><div class="num yel">8/19</div><div class="lbl">连板股（42%）</div></div>
+</div>
+
+<h2>一、数据口径与识别方法</h2>
+<div class="box">
+<p>用新浪5分钟K线（覆盖22个交易日）逐股逐日扫描，按以下步骤识别炸板：</p>
+<ul>
+<li><strong>涨停价</strong> = 前收 ×(1+涨幅限制)，主板10%、创业/科创20%、ST 5%；</li>
+<li><strong>秒板</strong> = 当日首次触及涨停价（容差0.5%）的时间 ≤ 10:00；</li>
+<li><strong>炸板</strong> = 盘中触及涨停价，但收盘价低于涨停价1.5%以上（打开未封回）；</li>
+<li>前收取自日线序列上一交易日收盘，已用德生科技12/15（前收6.49→涨停7.14→收6.57）验证算法正确。</li>
+</ul>
+<p class='down'>口径说明：5分钟线的09:35第一根同时包含「一字/高开冲板未封住」与「早盘封板后打开」两种情形，二者都属于秒板诱多风险，规避逻辑一致。若需精确到秒级首封时刻，需1分钟线（仅覆盖近5日）。</p>
+</div>
+
+<h2>二、19 例秒板炸板明细</h2>
+<table><thead><tr><th>日期</th><th>个股</th><th>首触</th><th>开盘</th><th>身位</th><th>20日涨停</th><th>分位</th><th>乖离</th><th>大盘</th><th>回落</th></tr></thead>
+<tbody><tr><td>-1/1-20</td><td class='l'>毅昌科技 <small>002420</small></td><td>09:35</td><td>+10.0%</td><td><b class="up">2板</b></td><td>3</td><td>22%</td><td>-6%</td><td><span class='up'>-1.22%</span></td><td class='up'>-18.0%</td></tr>
+<tr><td>-1/1-24</td><td class='l'>豪尔赛 <small>002963</small></td><td>09:35</td><td>+3.5%</td><td>首板</td><td>2</td><td>15%</td><td>-8%</td><td><span class=''>+0.27%</span></td><td class='up'>-6.3%</td></tr>
+<tr><td>-1/1-24</td><td class='l'>泰晶科技 <small>603738</small></td><td>09:35</td><td>+5.8%</td><td>首板</td><td>1</td><td>9%</td><td>-13%</td><td><span class=''>+0.27%</span></td><td class='up'>-8.8%</td></tr>
+<tr><td>-1/1-24</td><td class='l'>利欧股份 <small>002131</small></td><td>09:50</td><td>+2.2%</td><td>首板</td><td>2</td><td>33%</td><td>-4%</td><td><span class=''>+0.27%</span></td><td class=''>-3.8%</td></tr>
+<tr><td>-1/1-30</td><td class='l'>艾布鲁 <small>301259</small></td><td>09:35</td><td>+19.9%</td><td><b class="up">2板</b></td><td>3</td><td>44%</td><td>+12%</td><td><span class=''>+1.89%</span></td><td class='up'>-7.2%</td></tr>
+<tr><td>-1/1-30</td><td class='l'>亚玛顿 <small>002623</small></td><td>09:55</td><td>-0.6%</td><td>首板</td><td>7</td><td>34%</td><td>-1%</td><td><span class=''>+1.89%</span></td><td class=''>-2.2%</td></tr>
+<tr><td>-1/2-01</td><td class='l'>中嘉博创 <small>000889</small></td><td>09:35</td><td>+5.5%</td><td><b class="up">3板</b></td><td>7</td><td>87%</td><td>+42%</td><td><span class='up'>-0.58%</span></td><td class='up'>-6.0%</td></tr>
+<tr><td>-1/2-01</td><td class='l'>ST海王 <small>000078</small></td><td>09:45</td><td>-0.9%</td><td>首板</td><td>4</td><td>26%</td><td>-2%</td><td><span class='up'>-0.58%</span></td><td class=''>-3.3%</td></tr>
+<tr><td>-1/2-02</td><td class='l'>中嘉博创 <small>000889</small></td><td>09:35</td><td>+6.3%</td><td><b class="up">3板</b></td><td>8</td><td>86%</td><td>+41%</td><td><span class=''>+0.40%</span></td><td class='up'>-6.7%</td></tr>
+<tr><td>-1/2-02</td><td class='l'>冠石科技 <small>605588</small></td><td>09:35</td><td>+6.7%</td><td>首板</td><td>3</td><td>39%</td><td>+7%</td><td><span class=''>+0.40%</span></td><td class=''>-3.8%</td></tr>
+<tr><td>-1/2-03</td><td class='l'>新余国科 <small>300722</small></td><td>09:35</td><td>+7.8%</td><td>首板</td><td>1</td><td>80%</td><td>+14%</td><td><span class='up'>-0.10%</span></td><td class='up'>-6.0%</td></tr>
+<tr><td>-1/2-08</td><td class='l'>迪贝电气 <small>603320</small></td><td>09:40</td><td>-0.3%</td><td>首板</td><td>1</td><td>30%</td><td>+0%</td><td><span class=''>+1.08%</span></td><td class=''>-2.9%</td></tr>
+<tr><td>-1/2-08</td><td class='l'>延华智能 <small>002178</small></td><td>09:55</td><td>-0.7%</td><td>首板</td><td>1</td><td>34%</td><td>+3%</td><td><span class=''>+1.08%</span></td><td class=''>-4.5%</td></tr>
+<tr><td>-1/2-09</td><td class='l'>利欧股份 <small>002131</small></td><td>09:40</td><td>+3.4%</td><td><b class="up">2板</b></td><td>4</td><td>77%</td><td>+18%</td><td><span class='up'>-0.12%</span></td><td class='up'>-7.8%</td></tr>
+<tr><td>-1/2-14</td><td class='l'>信雅达 <small>600571</small></td><td>09:35</td><td>+10.0%</td><td><b class="up">2板</b></td><td>5</td><td>72%</td><td>+25%</td><td><span class=''>+0.10%</span></td><td class='up'>-11.3%</td></tr>
+<tr><td>-1/2-14</td><td class='l'>竞业达 <small>003005</small></td><td>09:40</td><td>+0.5%</td><td>首板</td><td>5</td><td>57%</td><td>+12%</td><td><span class=''>+0.10%</span></td><td class='up'>-5.7%</td></tr>
+<tr><td>-1/2-14</td><td class='l'>亚玛顿 <small>002623</small></td><td>09:55</td><td>-1.2%</td><td><b class="up">3板</b></td><td>5</td><td>56%</td><td>+18%</td><td><span class=''>+0.10%</span></td><td class=''>-1.7%</td></tr>
+<tr><td>-1/2-15</td><td class='l'>德生科技 <small>002908</small></td><td>09:35</td><td>+5.4%</td><td>首板</td><td>1</td><td>35%</td><td>+8%</td><td><span class='up'>-0.14%</span></td><td class='up'>-8.0%</td></tr>
+<tr><td>-1/2-17</td><td class='l'>金圆股份 <small>000546</small></td><td>09:35</td><td>+7.1%</td><td><b class="up">2板</b></td><td>2</td><td>40%</td><td>+14%</td><td><span class='up'>-0.17%</span></td><td class='up'>-6.5%</td></tr></tbody></table>
+<small>注：开盘=开盘涨幅；身位=当日连板数；20日涨停=近20交易日涨停次数（涨停基因）；分位=60日价格分位；乖离=距20日均线偏离；回落=收盘较涨停价回撤。</small>
+
+<h2>三、三维归因分析</h2>
+
+<h3>1. 个股涨停基因（最强因子）</h3>
+<p><span class='tag'>连板</span>连板股占比 42%，其中3板以上 16%。<strong>连板越高、越容易秒板诱多</strong>——因为高位连板股早盘秒板多为「一致性高潮后的兑现」，封单看似强，实则获利盘集中，一有风吹草动即炸板。典型案例：中嘉博创12/01、12/02连续两日3板秒板均炸，回落6%、6.7%。</p>
+<p><span class='tag'>涨停基因</span>20日内涨停≥3次占 58%，≥5次占 32%。涨停基因过强（反复涨停）说明该股处于<strong>情绪票高频博弈期</strong>，筹码松动，秒板质量差。</p>
+<p><span class='tag'>位置</span>60日分位≥70%（高位）占 26%，20日乖离≥15%占 26%。乖离最大的中嘉博创达+41%（两日），信雅达+25%——<strong>远离均线的秒板是空中楼阁</strong>，回落幅度也最深（信雅达-11.4%）。</p>
+
+<h3>2. 板块联动</h3>
+<p>19例中 <strong>6 个交易日出现2例以上同日炸板</strong>（见下表），说明秒板炸板具有<strong>板块/情绪聚集性</strong>——当某题材早盘集体秒板，往往是板块脉冲而非基本面驱动，容易同步炸板。11/24（豪尔赛、泰晶科技、利欧股份）、12/14（信雅达、竞业达、亚玛顿）都是三例同日。</p>
+<table><thead><tr><th>日期</th><th>同日炸板个股</th><th>例数</th><th>大盘</th></tr></thead><tbody><tr><td>-1/1-24</td><td class='l'>豪尔赛、泰晶科技、利欧股份</td><td>3</td><td>+0.27%</td></tr>
+<tr><td>-1/1-30</td><td class='l'>艾布鲁、亚玛顿</td><td>2</td><td>+1.89%</td></tr>
+<tr><td>-1/2-01</td><td class='l'>中嘉博创、ST海王</td><td>2</td><td>-0.58%</td></tr>
+<tr><td>-1/2-02</td><td class='l'>中嘉博创、冠石科技</td><td>2</td><td>+0.40%</td></tr>
+<tr><td>-1/2-08</td><td class='l'>迪贝电气、延华智能</td><td>2</td><td>+1.08%</td></tr>
+<tr><td>-1/2-14</td><td class='l'>信雅达、竞业达、亚玛顿</td><td>3</td><td>+0.10%</td></tr></tbody></table>
+<div class="box warn"><b>开盘啦板块数据说明</b><p>开盘啦涨停原因榜（GetPlateInfo_w38）仅提供当日题材板块榜、无法回溯历史某日，因此19例的历史题材无法精确匹配。APP 已接入开盘啦当日涨停原因榜用于<strong>实时</strong>异动板块监控（见第五节），实盘可用板块共振做秒板质量过滤。</p></div>
+
+<h3>3. 大盘环境</h3>
+<p>大盘当日下跌占 37%（7/19），破20日线占 21%（4/19）。虽多数案例发生在平稳/上涨日（大盘并非唯一决定因素），但<strong>弱势日的秒板炸板回落更深</strong>：11/20毅昌科技（大盘-1.22%、破20日线）高开秒板后暴跌，回落17.99%为样本之最。大盘弱势时，秒板缺乏承接资金，炸板后无反抽。</p>
+
+<h2>四、分时回落形态（首触涨停后）</h2>
+<p>下图为回落最深的8例分时路径（蓝线=价格，红虚线=涨停价）。可见秒板炸板有两种典型路径：<strong>① 开盘冲板即回落</strong>（毅昌、信雅达）——最凶险，开盘价即最高点；<strong>② 早盘封板后渐进阴跌</strong>（德生、利欧）——全天缓慢出货，尾盘加速。</p>
+<table><thead><tr><th>个股</th><th>分时路径（首12个5分钟）</th><th>回落</th><th>首触</th></tr></thead><tbody><tr><td class='l'>-1/1-20 毅昌科技</td><td><svg width='120' height='36' viewBox='0 0 120 36'><line x1='0' y1='0' x2='120' y2='0' stroke='#f85149' stroke-width='1' stroke-dasharray='2,2' opacity='.5'/><polyline points='0,32 11,32 22,35 33,36 44,35 55,30 65,34 76,32 87,34 98,34 109,35 120,34' fill='none' stroke='#58a6ff' stroke-width='1.5'/></svg></td><td class='up'>-18.0%</td><td>09:35</td></tr>
+<tr><td class='l'>-1/2-14 信雅达</td><td><svg width='120' height='36' viewBox='0 0 120 36'><line x1='0' y1='0' x2='120' y2='0' stroke='#f85149' stroke-width='1' stroke-dasharray='2,2' opacity='.5'/><polyline points='0,13 11,21 22,21 33,24 44,31 55,18 65,28 76,30 87,33 98,33 109,36 120,24' fill='none' stroke='#58a6ff' stroke-width='1.5'/></svg></td><td class='up'>-11.3%</td><td>09:35</td></tr>
+<tr><td class='l'>-1/1-24 泰晶科技</td><td><svg width='120' height='36' viewBox='0 0 120 36'><line x1='0' y1='0' x2='120' y2='0' stroke='#f85149' stroke-width='1' stroke-dasharray='2,2' opacity='.5'/><polyline points='0,9 11,16 22,25 33,28 44,31 55,28 65,33 76,34 87,33 98,35 109,36 120,36' fill='none' stroke='#58a6ff' stroke-width='1.5'/></svg></td><td class='up'>-8.8%</td><td>09:35</td></tr>
+<tr><td class='l'>-1/2-15 德生科技</td><td><svg width='120' height='36' viewBox='0 0 120 36'><line x1='0' y1='0' x2='120' y2='0' stroke='#f85149' stroke-width='1' stroke-dasharray='2,2' opacity='.5'/><polyline points='0,0 11,31 22,31 33,30 44,32 55,33 65,34 76,34 87,36 98,35 109,32 120,34' fill='none' stroke='#58a6ff' stroke-width='1.5'/></svg></td><td class='up'>-8.0%</td><td>09:35</td></tr>
+<tr><td class='l'>-1/2-09 利欧股份</td><td><svg width='120' height='36' viewBox='0 0 120 36'><line x1='0' y1='0' x2='120' y2='0' stroke='#f85149' stroke-width='1' stroke-dasharray='2,2' opacity='.5'/><polyline points='0,21 11,17 22,30 33,28 44,36 55,32 65,31 76,33 87,32 98,33 109,33 120,33' fill='none' stroke='#58a6ff' stroke-width='1.5'/></svg></td><td class='up'>-7.8%</td><td>09:40</td></tr>
+<tr><td class='l'>-1/1-30 艾布鲁</td><td><svg width='120' height='36' viewBox='0 0 120 36'><line x1='0' y1='0' x2='120' y2='0' stroke='#f85149' stroke-width='1' stroke-dasharray='2,2' opacity='.5'/><polyline points='0,16 11,34 22,32 33,36 44,36 55,36 65,33 76,29 87,29 98,33 109,35 120,33' fill='none' stroke='#58a6ff' stroke-width='1.5'/></svg></td><td class='up'>-7.2%</td><td>09:35</td></tr>
+<tr><td class='l'>-1/2-02 中嘉博创</td><td><svg width='120' height='36' viewBox='0 0 120 36'><line x1='0' y1='0' x2='120' y2='0' stroke='#f85149' stroke-width='1' stroke-dasharray='2,2' opacity='.5'/><polyline points='0,0 11,36 22,30 33,32 44,30 55,30 65,32 76,32 87,25 98,19 109,20 120,25' fill='none' stroke='#58a6ff' stroke-width='1.5'/></svg></td><td class='up'>-6.7%</td><td>09:35</td></tr>
+<tr><td class='l'>-1/2-17 金圆股份</td><td><svg width='120' height='36' viewBox='0 0 120 36'><line x1='0' y1='0' x2='120' y2='0' stroke='#f85149' stroke-width='1' stroke-dasharray='2,2' opacity='.5'/><polyline points='0,0 11,0 22,24 33,27 44,34 55,33 65,34 76,36 87,30 98,33 109,34 120,34' fill='none' stroke='#58a6ff' stroke-width='1.5'/></svg></td><td class='up'>-6.5%</td><td>09:35</td></tr></tbody></table>
+
+<h2>五、规避风险措施（可落地）</h2>
+<div class="box danger">
+<b>核心原则：秒板不追，等回封确认。</b>
+<p>秒板炸板本质是「一致性高潮+获利兑现」，早盘第一次触板时买点最差。宁可等炸板后回封（二次封板）再介入，也不接第一次秒板——这与APP v25/v26 已落地的「高风险秒板拦截买入提醒」逻辑一致。</p>
+</div>
+
+<h3>措施1：秒板风险评分（已落地 v26）</h3>
+<p>触板瞬间用4因子评分：高开≥4%（+35）、开盘10分钟内秒板（+30）、开盘距涨停≤3%（+15）、60日分位≥70%（+20）。≥60分判高风险，<strong>自动拦截买入提醒、只保留风险提示</strong>。本次研究建议新增两个因子：</p>
+<div class="rule">新增因子A：<b>连板≥2板</b> +15分（本次42%样本为连板股）——高位连板秒板风险加倍</div>
+<div class="rule">新增因子B：<b>20日乖离≥15%</b> +20分（远离均线秒板回落最深）——透支型秒板直接判高危</div>
+
+<h3>措施2：大盘弱势一票否决</h3>
+<div class="rule">大盘当日下跌 或 跌破20日线时，秒板风险等级强制上调一级；高位股（分位≥70%）在弱势日秒板直接判高风险、禁止买入提醒。</div>
+
+<h3>措施3：板块情绪过滤（开盘啦异动板块）</h3>
+<div class="rule">当某板块早盘出现多只个股同步秒板（≥3只），判定为「板块脉冲高潮」，对该板块所有秒板股降级处理——集体秒板往往是板块见顶信号，而非共振买入点。</div>
+<p>APP 已接入开盘啦涨停原因榜用于异动板块监控；建议把「板块内秒板家数」作为实时情绪温度计，达到阈值时对板块内个股的买入提醒做抑制。</p>
+
+<h3>措施4：分时买点纪律</h3>
+<ul>
+<li>首次秒板不追，观察封单是否持续（封单快速减少=出货）；</li>
+<li>炸板后回封（二次封板）且封单更坚决，才是相对安全的打板点；</li>
+<li>开盘涨幅≥7%的秒板（高开透支）一律不追——开盘已透支打板空间；</li>
+<li>尾盘（14:30后）触及涨停的板，封板质量差、次日溢价低，谨慎。</li>
+</ul>
+
+<div class="box key">
+<b>一句话总结</b>
+<p>秒板炸板 = 高位/连板/高乖离个股，在缺乏板块健康共振时，借早盘脉冲出货。<strong>规避的核心是「打回封不打秒板、看封单不看涨幅、弱势高位一票否决」</strong>，并把连板身位与乖离纳入 v26 风险评分。</p>
+</div>
+
+<div class="foot">数据来源：新浪财经5分钟/日线K线、上证指数日线；开盘啦涨停原因榜（当日）。分析仅供研究参考，不构成投资建议。市场有风险，决策需谨慎。</div>
+</div></body></html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>月股池首板打板交易系统研究</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --up:#c62828; --down:#2e7d32; --ink:#1a2330; --sub:#5a6675;
+    --line:#e3e8ee; --bg:#f5f7fa; --card:#ffffff; --accent:#1a4d7a;
+    --gold:#b8860b;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.7;font-size:15px;}
+  .wrap{max-width:1140px;margin:0 auto;padding:32px 22px 80px;}
+  header.hero{background:linear-gradient(135deg,#15324f 0%,#245b86 100%);color:#fff;
+    border-radius:16px;padding:38px 42px;margin-bottom:26px;box-shadow:0 8px 28px rgba(20,50,80,.22);}
+  header.hero h1{margin:0 0 10px;font-size:30px;letter-spacing:.5px;}
+  header.hero .meta{opacity:.9;font-size:14px;}
+  header.hero .badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+    padding:4px 12px;border-radius:20px;font-size:12px;margin-right:8px;margin-top:14px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin-bottom:22px;
+    box-shadow:0 2px 10px rgba(30,50,70,.04);}
+  h2{font-size:21px;margin:0 0 18px;padding-left:12px;border-left:4px solid var(--accent);color:#12243a;}
+  h3{font-size:17px;margin:22px 0 10px;color:#1a3a5c;}
+  p{margin:10px 0;}
+  .tldr{background:linear-gradient(180deg,#fbfdff,#f4f9ff);border:1px solid #cfe0f0;}
+  .tldr .verdict{font-size:17px;font-weight:600;color:#0f3b63;line-height:1.9;}
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0 6px;}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 16px;text-align:center;}
+  .kpi .num{font-size:29px;font-weight:700;line-height:1.2;}
+  .kpi .lab{font-size:12px;color:var(--sub);margin-top:6px;}
+  .kpi .sub{font-size:11px;color:#98a4b3;margin-top:4px;}
+  .red{color:var(!--up);color:#c62828;} .green{color:#2e7d32;}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:center;}
+  th{background:#eef3f8;color:#26435f;font-weight:600;}
+  td.l,th.l{text-align:left;}
+  tr:nth-child(even) td{background:#fafbfd;}
+  .chart{width:100%;height:340px;}
+  .note{background:#fff9e9;border:1px solid #f0dca0;border-radius:10px;padding:12px 16px;font-size:13px;color:#7a5b12;margin:12px 0;}
+  .warn{background:#fdf0ef;border:1px solid #f0c4c0;border-radius:10px;padding:12px 16px;font-size:13px;color:#a2342b;margin:12px 0;}
+  .flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:14px 0;}
+  .step{flex:1;min-width:150px;background:#f7fafc;border:1px solid #d8e2ec;border-radius:10px;padding:14px;}
+  .step .n{display:inline-block;width:24px;height:24px;line-height:24px;background:var(--accent);color:#fff;
+    border-radius:50%;text-align:center;font-size:13px;margin-bottom:8px;}
+  .step .t{font-weight:600;color:#173a5b;font-size:14px;}
+  .step .d{font-size:12px;color:var(--sub);margin-top:5px;}
+  ul{margin:8px 0 8px 4px;padding-left:20px;}
+  li{margin:5px 0;}
+  .tag{display:inline-block;padding:2px 9px;border-radius:5px;font-size:12px;margin:0 4px 4px 0;}
+  .tag.g{background:#e7f5ea;color:#1e7030;}
+  .tag.r{background:#fbe9e9;color:#a52a2a;}
+  .tag.b{background:#e8f0fa;color:#1a4d7a;}
+  .rule-box{background:#f7fafc;border-left:4px solid var(--accent);padding:14px 18px;border-radius:0 10px 10px 0;margin:12px 0;}
+  .disc{background:#f2f4f7;border:1px solid #d8dee6;border-radius:10px;padding:18px 20px;font-size:12.5px;color:#59636f;margin-top:26px;}
+  .toggle{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px;}
+  .toggle button{border:0;background:#fff;padding:6px 16px;cursor:pointer;font-size:13px;color:#456;}
+  .toggle button.on{background:var(--accent);color:#fff;}
+  .hide{display:none;}
+  .src{font-size:12px;color:#8a97a6;margin-top:8px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:860px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>月股池 · 首板打板交易系统研究</h1>
+  <div class="meta">样本：通达信自定义板块「月股池」125只成分股 ｜ 回测区间：2025-12-08 至 2026-12-07（近一年）｜ 识别首板事件 536 笔</div>
+  <div>
+    <span class="badge">数据源：通达信本地日线 + 涨停专题</span>
+    <span class="badge">口径：首板当日涨停价买入 · T+1 卖出</span>
+    <span class="badge">红涨绿跌（A股惯例）</span>
+  </div>
+</header>
+
+<!-- ============ 结论先行 ============ -->
+<section class="card tldr">
+  <h2>核心结论（TL;DR）</h2>
+  <div class="verdict">
+    月股池成分股近一年共出现 <b>536 次首板</b>。全样本「次日高开卖出」胜率 <span class="red">58.4%</span>、平均收益 <span class="red">+1.45%</span>，
+    但持有到收盘胜率降至 <span class="green">49.8%</span>、持有 5 日胜率仅 <span class="green">42.4%</span>——<b>首板是超短隔日生意，赚的是隔夜溢价，不是趋势钱</b>。<br>
+    真正决定盈亏的是三个前置条件：<b>① 股价处于60日低位区（&lt;30%分位）② 大盘环境配合（20日线上 / 当日上涨）③ 分时强势（早盘首封、封单厚、不开板）</b>。
+    叠加前两条后，「低位 + 大盘小涨」组合胜率 <span class="red">80.0%</span>、平均 <span class="red">+2.97%</span>、盈亏比 7.56（样本40笔，需谨慎外推）。
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="num red">58.4%</div><div class="lab">次日高开卖出胜率</div><div class="sub">全样本 536 笔</div></div>
+    <div class="kpi"><div class="num red">+1.45%</div><div class="lab">次日高开平均收益</div><div class="sub">盈亏比 2.26</div></div>
+    <div class="kpi"><div class="num red">62.2%</div><div class="lab">低位首板胜率</div><div class="sub">60日分位&lt;30%，90笔</div></div>
+    <div class="kpi"><div class="num red">80.0%</div><div class="lab">最优组合胜率</div><div class="sub">低位+大盘小涨，40笔</div></div>
+  </div>
+  <div class="note">口径说明：买入价按首板当日涨停收盘价计（理想化假设，实盘存在打板排队、封单成交不确定性）；收益未扣除佣金与冲击成本。分时维度（首封时间/封单额）仅有当日截面数据，未纳入536笔历史回测，属逻辑推断而非统计验证。</div>
+</section>
+
+<!-- ============ 卖出方式 ============ -->
+<section class="card">
+  <h2>一、什么时候卖：决定生死的第一变量</h2>
+  <p>同一批首板，卖出时点不同，结果天差地别。下图把 536 笔首板的 7 种卖出方式放在一起对比——这是整套系统最硬的数据。</p>
+  <div class="toggle"><button id="btnSellChart" class="on">图</button><button id="btnSellTable">表</button></div>
+  <div id="sellChart" class="chart"></div>
+  <div id="sellTable" class="hide">
+    <table>
+      <tr><th class="l">卖出方式</th><th>胜率</th><th>平均收益</th><th class="l">交易含义</th></tr>
+      <tr><td class="l">次日最高价（理想上限）</td><td class="red">84.5%</td><td class="red">+4.99%</td><td class="l">无法稳定卖在最高，仅作收益天花板参考</td></tr>
+      <tr><td class="l"><b>次日开盘价</b></td><td class="red"><b>58.4%</b></td><td class="red"><b>+1.45%</b></td><td class="l"><b>可实现、可复制的最优卖点</b></td></tr>
+      <tr><td class="l">次日收盘价</td><td class="green">49.8%</td><td class="red">+0.90%</td><td class="l">隔夜溢价大半回吐，胜率跌破五成</td></tr>
+      <tr><td class="l">持有2日收盘</td><td class="green">46.9%</td><td class="red">+0.64%</td><td class="l">衰减开始</td></tr>
+      <tr><td class="l">持有3日收盘</td><td class="green">45.5%</td><td class="red">+0.56%</td><td class="l">继续衰减</td></tr>
+      <tr><td class="l">持有5日收盘</td><td class="green">42.4%</td><td class="green">−0.47%</td><td class="l">转为负期望，首板绝不能做波段</td></tr>
+    </table>
+  </div>
+  <p><b>结论：</b>次日开盘的隔夜溢价是首板策略的唯一稳定盈利来源。次日最高价虽有84.5%胜率，但那是不可精准捕获的理论值；真正能落袋的是"开盘冲高兑现"。持有过夜越久，溢价衰减越彻底，5日已是负期望。</p>
+  <div class="src">数据来源：通达信本地日线（未复权），回测区间 20251208–20261207，536笔首板事件。</div>
+</section>
+
+<!-- ============ 日线维度 ============ -->
+<section class="card">
+  <h2>二、日线维度：位置是胜负手</h2>
+  <p>把每笔首板按"涨停日在60日价格区间中的分位"分组，结果分化极其明显——这是全样本中最强的单一预测因子。</p>
+  <div id="posChart" class="chart"></div>
+  <table>
+    <tr><th class="l">60日位置分位</th><th>样本数</th><th>高开胜率</th><th>收盘胜率</th><th>收盘平均收益</th><th class="l">解读</th></tr>
+    <tr><td class="l"><b>低位 &lt;30%</b></td><td>90</td><td class="red"><b>62.2%</b></td><td class="red"><b>62.2%</b></td><td class="red"><b>+2.95%</b></td><td class="l">低位首板是最优质猎物，安全垫厚、溢价高</td></tr>
+    <tr><td class="l">中位 30–60%</td><td>131</td><td class="green">50.4%</td><td class="green">41.2%</td><td class="green">−0.12%</td><td class="l">最差区间，上不上、下不下，坚决回避</td></tr>
+    <tr><td class="l">高位 60–85%</td><td>106</td><td class="red">50.9%</td><td class="red">50.9%</td><td class="red">+0.97%</td><td class="l">中性偏可，需叠加其他条件</td></tr>
+    <tr><td class="l">极高位 &gt;85%</td><td>209</td><td class="green">49.3%</td><td class="green">49.3%</td><td class="red">+0.61%</td><td class="l">样本最多但收益薄，追高风险收益比差</td></tr>
+  </table>
+  <p>另外两个日线细节：涨停前一日<b>下跌</b>的首板，收盘胜率54.5%，高于前一日上涨的46%——"回调后首板"优于"连涨后首板"；20日乖离率&lt;5%（贴近均线）的首板盈亏比2.7，显著优于乖离&gt;10%的1.34。二者共同指向：<b>在低位、均线附近、回调后启动的票，打板赔率最好</b>。</p>
+  <div class="src">数据来源：通达信本地日线，位置分位 = (收盘−60日最低)/(60日最高−60日最低)。</div>
+</section>
+
+<!-- ============ 大盘维度 ============ -->
+<section class="card">
+  <h2>三、大盘环境：顺水推舟，逆水勿渡</h2>
+  <p>按首板当日上证指数涨跌幅分组，环境对胜率的放大作用一目了然。</p>
+  <div id="idxChart" class="chart"></div>
+  <table>
+    <tr><th class="l">大盘当日涨跌</th><th>样本数</th><th>收盘胜率</th><th>平均收益</th><th class="l">操作含义</th></tr>
+    <tr><td class="l">大涨 &gt;2%</td><td>24</td><td class="red">100.0%</td><td class="red">+6.48%</td><td class="l">情绪高潮日，首板几乎必给溢价（样本偏小）</td></tr>
+    <tr><td class="l">小涨 0.5–2%</td><td>165</td><td class="red">53.3%</td><td class="red">+1.51%</td><td class="l">最健康的打板环境，样本充足</td></tr>
+    <tr><td class="l">震荡 −0.5–0.5%</td><td>258</td><td class="green">45.0%</td><td class="red">+0.41%</td><td class="l">方向不明，收益薄，需严格选股</td></tr>
+    <tr><td class="l">小跌 −2–−0.5%</td><td>80</td><td class="green">45.0%</td><td class="green">−0.32%</td><td class="l">负期望，建议空仓</td></tr>
+    <tr><td class="l">大跌 &lt;−2%</td><td>9</td><td class="green">33.3%</td><td class="green">−0.36%</td><td class="l">禁手日</td></tr>
+  </table>
+  <p>指数站上20日均线时，首板收盘胜率50.5%、盈亏比1.52；跌破20日线时胜率48.9%、盈亏比1.46。<b>规则很简单：大盘在20日线上且当日收涨——放心打；指数收跌——尤其收跌超0.5%——当天放弃打板。</b></p>
+  <div class="warn">注意"大涨&gt;2%胜率100%"仅24笔样本，且集中在情绪极端日，存在幸存者偏差，不可作为常态预期，仅说明顺势环境的重要性。</div>
+  <div class="src">数据来源：通达信本地日线（上证指数 sh000001）与个股日线对齐计算。</div>
+</section>
+
+<!-- ============ 组合系统 ============ -->
+<section class="card">
+  <h2>四、组合条件回测：从58%到80%</h2>
+  <p>把"低位"与"大盘环境"两个因子叠加，看胜率与盈亏比如何跃升。下图对比各组合次日开盘卖出的胜率。</p>
+  <div id="comboChart" class="chart" style="height:420px;"></div>
+  <table>
+    <tr><th class="l">交易系统</th><th>样本</th><th>高开胜率</th><th>高开均值</th><th>收盘胜率</th><th>收盘均值</th><th>盈亏比</th></tr>
+    <tr><td class="l">全样本（无任何条件）</td><td>536</td><td>58.4%</td><td>+1.45%</td><td>49.8%</td><td>+0.90%</td><td>2.26</td></tr>
+    <tr><td class="l">系统A：低位 + 大盘20日线上</td><td>33</td><td class="red">72.7%</td><td class="red">+2.04%</td><td class="red">72.7%</td><td class="red">+4.10%</td><td>4.72</td></tr>
+    <tr style="background:#fffbe8!important;"><td class="l"><b>系统B：低位 + 大盘小涨(&gt;0.5%)</b></td><td><b>40</b></td><td class="red"><b>80.0%</b></td><td class="red"><b>+2.97%</b></td><td class="red"><b>77.5%</b></td><td class="red"><b>+4.94%</b></td><td><b>7.56</b></td></tr>
+    <tr><td class="l">系统D：低位 + 大盘线上 + 乖离&lt;5%</td><td>26</td><td class="red">65.4%</td><td class="red">+2.18%</td><td class="red">76.9%</td><td class="red">+4.08%</td><td>5.68</td></tr>
+    <tr><td class="l">系统E：低位 + 大盘线上 + 温和放量</td><td>16</td><td class="red">68.8%</td><td class="red">+1.69%</td><td class="red">81.2%</td><td class="red">+4.96%</td><td>5.40</td></tr>
+    <tr><td class="l">系统F：低位 + 大盘小涨 + 乖离&lt;5%</td><td>30</td><td class="red">76.7%</td><td class="red">+3.01%</td><td class="red">80.0%</td><td class="red">+5.34%</td><td>7.08</td></tr>
+    <tr><td class="l" style="color:#a52a2a;">反面：中位(30–60%)首板</td><td>131</td><td class="green">50.4%</td><td class="red">+0.82%</td><td class="green">41.2%</td><td class="green">−0.12%</td><td>—</td></tr>
+  </table>
+  <p><b>推荐主系统 = 系统B（低位 + 大盘小涨）为进攻档，系统A（低位 + 大盘站上20日线）为常规档。</b>系统F在样本30笔时收盘胜率80%、均值+5.34%，是系统B的收紧版，可作为精挑细选时的加强条件。</p>
+  <div class="warn"><b>样本诚实标注：</b>系统B仅40笔，且逐月分布不均——2026年11月一个月贡献14笔（该月大盘多次大涨，胜率92.9%、均值+4.04%），2026年7月仅3笔且胜率33%。这意味着系统B的高胜率部分依赖特定的强势市场环境，<b>不可视为全年稳定复现的固定胜率</b>，实盘应理解为"在满足条件的高胜率窗口集中出手、条件不满足时空仓"。系统A样本33笔、跨越6个月，稳健性略好，更适合作为基准。</div>
+  <div class="src">数据来源：同上回测样本。盈亏比 = 平均盈利 / |平均亏损|。</div>
+</section>
+
+<!-- ============ 分时维度 ============ -->
+<section class="card">
+  <h2>五、分时维度：盘口确认（逻辑框架 + 当日实证）</h2>
+  <p>分时数据无法回溯536笔历史，以下为通达信涨停专题当日（2026-12-08）实证案例 + 打板通用的盘口逻辑，用于构建"打板预警系统"的盘中确认环节。</p>
+  <h3>当日强势首板的盘口特征（真实数据）</h3>
+  <table>
+    <tr><th class="l">股票</th><th>代码</th><th>首封时间</th><th>开板次数</th><th>封单额</th><th>封成比</th><th class="l">题材</th></tr>
+    <tr><td class="l">利欧股份</td><td>002131</td><td class="red">09:42:36</td><td class="red">0</td><td>3.72亿</td><td>17.3</td><td class="l">AI营销+液冷+芯片</td></tr>
+    <tr><td class="l">欧菲光</td><td>002456</td><td class="red">09:54:48</td><td class="red">0</td><td>1.90亿</td><td>23.8</td><td class="l">人形机器人+无人驾驶</td></tr>
+    <tr><td class="l">泰嘉股份</td><td>002843</td><td class="red">09:33:15</td><td class="red">0</td><td>1.28亿</td><td>52.3</td><td class="l">储能+商业航天+华为</td></tr>
+    <tr><td class="l">博云新材</td><td>002297</td><td class="red">09:57:48</td><td class="red">0</td><td>1.18亿</td><td>31.5</td><td class="l">国企改革+商业航天+军工</td></tr>
+    <tr><td class="l">西安饮食</td><td>000721</td><td class="red">09:25:00</td><td class="red">0</td><td>1.21亿</td><td>202.5</td><td class="l">一字板（连板，非首板）</td></tr>
+  </table>
+  <div class="src">数据来源：通达信条件选股「首封时间早于10点、未开板、封单额&gt;1亿」，查询日 2026-12-08。西安饮食为2连板一字板，仅作对照。</div>
+  <h3>分时三要素的判定标准</h3>
+  <ul>
+    <li><b>首封时间：</b>优先 09:30–10:00 封板；10:30 之后首封的票，当日抛压通常更重，隔夜溢价打折。一字板（09:25）虽强但多为连板，并非首板猎物。</li>
+    <li><b>封单质量：</b>封单额 &gt; 1亿、封成比（封单额/涨停成交额）&gt; 20 为强封；封单持续增加优于快速衰减。封单薄、反复打开（开板次数≥2）是危险信号。</li>
+    <li><b>开板次数：</b>0 次最佳；开板≥1 次需观察回封速度，快速回封且封单加厚可接受，尾盘勉强回封应回避。</li>
+    <li><b>量价配合：</b>涨停日成交量温和放大（量比1.2–2）优于天量（量比&gt;4）。回测显示显著放量组（2–4倍）收盘胜率仅45.1%，反而低于温和放量组——<b>放量过猛往往是分歧信号</b>。</li>
+  </ul>
+</section>
+
+<!-- ============ 交易系统 ============ -->
+<section class="card">
+  <h2>六、稳定盈利交易系统（完整版）</h2>
+  <p>把以上所有结论组装成一套可执行系统。分四层：前置条件 → 打板预警 → 买入执行 → 卖出与风控。</p>
+
+  <h3>① 交易前置条件（盘前 + 盘中，一条不满足就不出手）</h3>
+  <div class="flow">
+    <div class="step"><div class="n">1</div><div class="t">大盘门槛</div><div class="d">上证指数站上20日线，且当日大盘收涨（小涨0.5–2%最佳）。指数收跌超0.5% → 当日空仓。</div></div>
+    <div class="step"><div class="n">2</div><div class="t">位置门槛</div><div class="d">目标股处于60日价格区间低位（分位&lt;30%）；优先回调后启动、贴近20日线（乖离&lt;5%）。</div></div>
+    <div class="step"><div class="n">3</div><div class="t">股票池</div><div class="d">仅在月股池125只成分股内选股；这些是反复活跃、有涨停基因的标的。</div></div>
+    <div class="step"><div class="n">4</div><div class="t">题材门槛</div><div class="d">所属题材为当日主线或有明确催化（政策/事件/业绩），避免无逻辑的纯情绪板。</div></div>
+  </div>
+
+  <h3>② 打板预警系统（盘中实时监控）</h3>
+  <div class="rule-box">
+    <b>预警触发条件（同时满足）：</b>
+    <ul>
+      <li>股价首次触及涨停（连续涨停天数=1，确认为首板而非连板）；</li>
+      <li>首封时间 ≤ 10:00，且封单额 &gt; 1亿元、封成比 &gt; 20；</li>
+      <li>涨停后开板次数 = 0，或短暂开板后快速回封且封单加厚；</li>
+      <li>当日量比 1.2–2（温和放量），非天量出货；</li>
+      <li>所属板块同步走强，非孤军奋战的独立涨停。</li>
+    </ul>
+    <b>预警等级：</b>
+    <span class="tag g">A级 = 低位+大盘配合+早封厚单 → 重点打</span>
+    <span class="tag b">B级 = 满足大部分条件 → 小仓试</span>
+    <span class="tag r">C级 = 高位/大盘跌/反复开板 → 放弃</span>
+  </div>
+
+  <h3>③ 买入执行</h3>
+  <ul>
+    <li><b>买点：</b>涨停封板瞬间排队，以涨停价买入；优先打"首次封板"而非"回封板"。</li>
+    <li><b>仓位：</b>试错仓 10–20%；A级信号可到 20–30%；<b>单票不超过总仓位30%，单日总打板仓位不超过50%</b>（首板策略胜率仅六成，必须分散）。</li>
+    <li><b>禁止：</b>不在大盘下跌日打板；不追已开板多次的票；不满仓单票。</li>
+  </ul>
+
+  <h3>④ 卖出规则（本系统的核心优势）</h3>
+  <div class="rule-box">
+    <b>主卖点 —— 次日开盘兑现（数据支持的最优解）：</b>
+    <ul>
+      <li>次日高开：开盘价附近直接卖出，锁定隔夜溢价（全样本高开胜率58.4%、均值+1.45%）；</li>
+      <li>高开 3% 以上：可先卖一半，剩余看是否强势封板再决定；</li>
+      <li>平开或低开：观察前15分钟，若不能快速翻红上攻，果断在 −2% 以内止损离场（避免演变为收盘的−3.75%平均亏损）；</li>
+      <li><b>绝不持有的情形：</b>次日低开低走、放量破位、板块转弱——立即走，因为持有到收盘胜率仅49.8%，持有5日转负期望。</li>
+    </ul>
+    <b>止损纪律（三维）：</b>
+    <ul>
+      <li>价格止损：次日跌破首板当日涨停价 −3% 或跌破5日线，无条件离场；</li>
+      <li>逻辑止损：所属题材龙头跌停、板块大跌超5%，放弃溢价预期立即走；</li>
+      <li>时间止损：买入后次日必须了结，不隔第二夜（这是超短系统，不是波段）。</li>
+    </ul>
+  </div>
+
+  <h3>⑤ 月度节奏（系统B的启示）</h3>
+  <p>系统B的高胜率集中在指数走强月份（如2026年11月，大盘多次大涨）。因此系统应内置"开关"：<b>强势月份积极出手，震荡/下跌月份主动空仓</b>。回测显示2026年8–10月首板收盘胜率仅38.6%/42.5%/43.8%，这些月份正是应当降低频率甚至停手的窗口。<span class="tag g">顺势重仓</span><span class="tag r">逆势空仓</span></p>
+
+  <h3>⑥ 月股池内涨停活跃标的（近一年首板次数TOP）</h3>
+  <table>
+    <tr><th class="l">股票</th><th>代码</th><th>首板次数</th><th class="l">股票</th><th>代码</th><th>首板次数</th></tr>
+    <tr><td class="l">中嘉博创</td><td>000889</td><td>15</td><td class="l">国安股份</td><td>000839</td><td>10</td></tr>
+    <tr><td class="l">泰晶科技</td><td>603738</td><td>15</td><td class="l">胜通能源</td><td>001331</td><td>10</td></tr>
+    <tr><td class="l">远东股份</td><td>600869</td><td>13</td><td class="l">百洋股份</td><td>002696</td><td>10</td></tr>
+    <tr><td class="l">奥瑞德</td><td>600666</td><td>12</td><td class="l">诺德股份</td><td>600110</td><td>10</td></tr>
+    <tr><td class="l">亚玛顿</td><td>002623</td><td>11</td><td class="l">快克智能</td><td>603203</td><td>10</td></tr>
+  </table>
+  <p style="font-size:13px;color:#5a6675;">这些高涨停频率标的构成打板的"常备弹药库"，但需注意：活跃度高≠每次都赚钱，仍须逐笔套用上述前置条件筛选。</p>
+</section>
+
+<!-- ============ 局限 ============ -->
+<section class="card">
+  <h2>七、方法局限与风险提示</h2>
+  <ul>
+    <li><b>买入价理想化：</b>按涨停收盘价成交计算，实盘打板存在排队无法成交、封单撤单等风险，真实收益会低于回测。</li>
+    <li><b>未计成本：</b>未扣除佣金、印花税（卖出0.05%）及冲击成本，实际净收益需再打折。</li>
+    <li><b>样本局限：</b>仅基于月股池125只成分股、近一年数据；最优系统样本仅30–40笔且集中于特定强势月份，统计显著性有限。</li>
+    <li><b>分时未回测：</b>首封时间、封单额等盘口条件仅当日截面实证，未做历史统计验证，属逻辑框架。</li>
+    <li><b>不复权数据：</b>若成分股期间有除权除息，可能影响历史价格连续性，但对涨停识别影响有限。</li>
+    <li><b>环境依赖：</b>策略高度依赖大盘环境，熊市/震荡市需主动降频空仓，否则胜率与收益会显著恶化。</li>
+  </ul>
+</section>
+
+<div class="disc">
+  <b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+</div>
+
+</div>
+
+<script>
+var DATA = {
+  months: ["2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],
+  monthWin: [48.5,46.7,48.0,58.7,50.0,46.3,64.6,48.3,38.6,42.5,43.8,62.5,28.6],
+  monthAvg: [0.67,1.34,-0.48,1.6,0.61,0.48,1.92,0.9,0.02,0.43,-0.02,2.93,-2.67],
+  sellNames: ["次日最高","次日开盘","次日收盘","持有2日","持有3日","持有5日"],
+  sellWin: [84.5,58.4,49.8,46.9,45.5,42.4],
+  sellAvg: [4.99,1.45,0.90,0.64,0.56,-0.47],
+  posNames: ["低位<30%","中位30-60%","高位60-85%","极高位>85%"],
+  posWin: [62.2,41.2,50.9,49.3],
+  posAvg: [2.95,-0.12,0.97,0.61],
+  idxNames: ["大跌<-2%","小跌-2~-0.5%","震荡±0.5%","小涨0.5~2%","大涨>2%"],
+  idxWin: [33.3,45.0,45.0,53.3,100.0],
+  idxAvg: [-0.36,-0.32,0.41,1.51,6.48],
+  comboNames: ["全样本","系统A 低位+线上","系统B 低位+大盘小涨","系统D 三条件","系统E 低位+线上+温和量","系统F 低位+小涨+乖离<5%","反面 中位首板"],
+  comboWin: [58.4,72.7,80.0,65.4,68.8,76.7,50.4],
+  comboAvg: [1.45,2.04,2.97,2.18,1.69,3.01,0.82]
+};
+
+var UP = "#c62828", DOWN = "#2e7d32", ACC = "#1a4d7a";
+function barColor(v){ return v >= 0 ? UP : DOWN; }
+
+// 卖出方式
+var cSell = echarts.init(document.getElementById('sellChart'));
+cSell.setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+  legend: { data: ['胜率','平均收益'], top: 0 },
+  grid: { left: 50, right: 55, top: 40, bottom: 30 },
+  xAxis: { type: 'category', data: DATA.sellNames, axisLabel: { interval: 0, fontSize: 11 } },
+  yAxis: [
+    { type: 'value', name: '胜率%', min: 0, max: 100 },
+    { type: 'value', name: '收益%', min: -2, max: 6 }
+  ],
+  series: [
+    { name: '胜率', type: 'bar', data: DATA.sellWin.map(function(v){ return {value:v, itemStyle:{color:ACC}}; }), label:{show:true,position:'top',formatter:'{c}%',fontSize:11} },
+    { name: '平均收益', type: 'line', yAxisIndex: 1, data: DATA.sellAvg, symbolSize: 8, lineStyle:{width:3,color:UP}, itemStyle:{color:UP}, label:{show:true,position:'top',formatter:'{c}%',fontSize:11} }
+  ]
+});
+
+// 位置
+var cPos = echarts.init(document.getElementById('posChart'));
+cPos.setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+  legend: { data: ['收盘胜率','收盘平均收益'], top: 0 },
+  grid: { left: 50, right: 55, top: 40, bottom: 30 },
+  xAxis: { type: 'category', data: DATA.posNames },
+  yAxis: [
+    { type: 'value', name: '胜率%', min: 0, max: 100 },
+    { type: 'value', name: '收益%', min: -2, max: 5 }
+  ],
+  series: [
+    { name: '收盘胜率', type: 'bar', data: DATA.posWin.map(function(v){ return {value:v, itemStyle:{color:ACC}}; }), label:{show:true,position:'top',formatter:'{c}%',fontSize:11} },
+    { name: '收盘平均收益', type: 'line', yAxisIndex: 1, data: DATA.posAvg, symbolSize: 9, lineStyle:{width:3,color:UP}, itemStyle:{color:UP}, label:{show:true,position:'top',formatter:'{c}%',fontSize:11} }
+  ]
+});
+
+// 大盘
+var cIdx = echarts.init(document.getElementById('idxChart'));
+cIdx.setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+  legend: { data: ['收盘胜率','平均收益'], top: 0 },
+  grid: { left: 50, right: 55, top: 40, bottom: 30 },
+  xAxis: { type: 'category', data: DATA.idxNames },
+  yAxis: [
+    { type: 'value', name: '胜率%', min: 0, max: 100 },
+    { type: 'value', name: '收益%', min: -2, max: 8 }
+  ],
+  series: [
+    { name: '收盘胜率', type: 'bar', data: DATA.idxWin.map(function(v){ return {value:v, itemStyle:{color:ACC}}; }), label:{show:true,position:'top',formatter:'{c}%',fontSize:11} },
+    { name: '平均收益', type: 'line', yAxisIndex: 1, data: DATA.idxAvg, symbolSize: 9, lineStyle:{width:3,color:UP}, itemStyle:{color:UP}, label:{show:true,position:'top',formatter:'{c}%',fontSize:11} }
+  ]
+});
+
+// 组合系统 横向条形
+var cCombo = echarts.init(document.getElementById('comboChart'));
+cCombo.setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+  legend: { data: ['高开胜率','收盘胜率'], top: 0 },
+  grid: { left: 190, right: 60, top: 40, bottom: 30 },
+  xAxis: { type: 'value', name: '胜率%', min: 0, max: 100 },
+  yAxis: { type: 'category', data: DATA.comboNames, axisLabel: { fontSize: 11 }, inverse: true },
+  series: [
+    { name: '高开胜率', type: 'bar', barGap: '10%', data: DATA.comboWin.map(function(v){ return {value:v, itemStyle:{color:ACC}}; }), label:{show:true,position:'right',formatter:'{c}%',fontSize:11} },
+    { name: '收盘胜率', type: 'bar', data: [49.8,72.7,77.5,76.9,81.2,80.0,41.2].map(function(v){ return {value:v, itemStyle:{color:UP}}; }), label:{show:true,position:'right',formatter:'{c}%',fontSize:11} }
+  ]
+});
+
+// 图/表切换
+var btnC = document.getElementById('btnSellChart');
+var btnT = document.getElementById('btnSellTable');
+var chartEl = document.getElementById('sellChart');
+var tableEl = document.getElementById('sellTable');
+btnC.onclick = function(){
+  btnC.className='on'; btnT.className='';
+  chartEl.classList.remove('hide'); tableEl.classList.add('hide');
+  cSell.resize();
+};
+btnT.onclick = function(){
+  btnT.className='on'; btnC.className='';
+  tableEl.classList.remove('hide'); chartEl.classList.add('hide');
+};
+
+window.addEventListener('resize', function(){
+  cSell.resize(); cPos.resize(); cIdx.resize(); cCombo.resize();
+});
+</script>
+</body>
+</html>

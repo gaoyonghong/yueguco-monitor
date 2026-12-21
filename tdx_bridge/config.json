@@ -1,0 +1,19 @@
+{
+  "port": 8765,
+  "cooldown_sec": 300,
+  "keep_max": 300,
+  "poll_interval": 1.0,
+  "tdx_block_dir": "D:/new_tdx/T0002/blocknew",
+  "block_names": {
+    "YGC": "月股池", "zxg": "自选股", "PCB": "PCB", "GMK": "光模块",
+    "BDT": "半导体", "JQR": "机器人", "WLAI": "人工智能", "WLLT": "算力",
+    "2026N": "2026N", "3YZTGZ": "三月涨停股", "BDTSB": "半导体设备",
+    "BKJDLT": "可控核聚变", "BLJB": "连续涨停", "DPRD": "低PE", "DY": "短剧",
+    "GCBKHW": "光伏设备", "LK": "锂矿", "YLHX": "医药"
+  },
+  "files": [
+    {"path": "D:/new_tdx/signals_rise.txt", "type": "rise", "label": "加速拉升"},
+    {"path": "D:/new_tdx/signals_near.txt", "type": "near_limit", "label": "临近封板"},
+    {"path": "D:/new_tdx/signals_seal.txt", "type": "seal_limit", "label": "触及封板"}
+  ]
+}

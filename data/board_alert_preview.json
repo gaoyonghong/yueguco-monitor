@@ -1,0 +1,68 @@
+{
+  "date": "20261218",
+  "target": {
+    "code": "BK1022",
+    "name": "职业教育",
+    "chg": -0.46,
+    "mainNet": -297353664
+  },
+  "boards": [
+    {
+      "code": "BK1022",
+      "name": "职业教育",
+      "chg": -0.46,
+      "mainNet": -297353664
+    },
+    {
+      "code": "BK0886",
+      "name": "智慧政务",
+      "chg": -0.94,
+      "mainNet": -665726736
+    },
+    {
+      "code": "BK0834",
+      "name": "乡村振兴",
+      "chg": -0.06,
+      "mainNet": -709500480
+    },
+    {
+      "code": "BK0556",
+      "name": "移动支付",
+      "chg": -0.42,
+      "mainNet": -756322048
+    },
+    {
+      "code": "BK1172",
+      "name": "AI语料",
+      "chg": -1.47,
+      "mainNet": -952395536
+    },
+    {
+      "code": "BK0883",
+      "name": "数字货币",
+      "chg": -0.64,
+      "mainNet": -996665040
+    },
+    {
+      "code": "BK1444",
+      "name": "IT服务Ⅲ",
+      "chg": -1.02,
+      "mainNet": -1474381056
+    },
+    {
+      "code": "BK1238",
+      "name": "IT服务Ⅱ",
+      "chg": -1.02,
+      "mainNet": -1474381056
+    }
+  ],
+  "tops": [],
+  "cores": [],
+  "detail": {
+    "firstSeal": null,
+    "cores": [],
+    "coreText": "",
+    "remark": ""
+  },
+  "ztCount": 50
+}

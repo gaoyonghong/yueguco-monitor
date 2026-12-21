@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>月股池 · 实时打板监控</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">板</span>
+    <div>
+      <h1>月股池监控</h1>
+      <p id="subtitle">系统B · 低位 + 大盘小涨</p>
+    </div>
+  </div>
+  <button id="powerBtn" class="power" aria-label="启动监控">
+    <span class="power-dot"></span><span id="powerText">启动</span>
+  </button>
+</header>
+
+<div id="initBar" class="initbar">
+  <span id="initText">正在加载月股池历史数据…</span>
+  <div class="progress"><div id="initProgress"></div></div>
+</div>
+
+<main id="pages">
+
+  <!-- ============ 监控台 ============ -->
+  <section class="page active" id="page-dashboard">
+    <div class="card index-card" id="indexCard">
+      <div class="card-head"><span class="card-title">大盘环境</span><span class="badge" id="indexBadge">加载中</span></div>
+      <div class="index-main">
+        <div><span class="index-name">上证指数</span><div class="index-price" id="idxPrice">--</div></div>
+        <div class="index-chg" id="idxChg">--</div>
+      </div>
+      <div class="index-meta">
+        <div><span>20日均线</span><b id="idxMa">--</b></div>
+        <div><span>站上20日线</span><b id="idxAbove">--</b></div>
+        <div><span>涨幅>0.5%</span><b id="idxUp">--</b></div>
+      </div>
+      <div class="env-note" id="envNote">等待行情数据…</div>
+    </div>
+
+    <div class="card index-card">
+      <div class="card-head"><span class="card-title">四大指数</span><span class="badge" id="majorIdxBadge">盘中实时</span></div>
+      <div class="major-grid" id="majorGrid">
+        <div class="major-item" data-code="000001"><span>上证指数</span><b class="mj-price">--</b><small class="mj-chg">--</small></div>
+        <div class="major-item" data-code="399001"><span>深证成指</span><b class="mj-price">--</b><small class="mj-chg">--</small></div>
+        <div class="major-item" data-code="399006"><span>创业板指</span><b class="mj-price">--</b><small class="mj-chg">--</small></div>
+        <div class="major-item" data-code="000688"><span>科创50</span><b class="mj-price">--</b><small class="mj-chg">--</small></div>
+      </div>
+    </div>
+
+    <div class="card system-card">
+      <div class="card-head"><span class="card-title">最优交易系统</span><span class="tag tag-gold">系统B</span></div>
+      <div class="sys-desc">60日分位 &lt; 30%　且　大盘涨幅 &gt; 0.5%</div>
+      <div class="sys-stats">
+        <div><span>样本</span><b>40笔</b></div>
+        <div><span>高开胜率</span><b class="up">80.0%</b></div>
+        <div><span>均收益</span><b class="up">+2.97%</b></div>
+        <div><span>盈亏比</span><b>7.56</b></div>
+      </div>
+      <div class="sys-warn">样本集中在强势月份，条件不满足时空仓，切勿机械复现。</div>
+    </div>
+
+    <div class="quote-status" id="quoteStatus">
+      <span class="qs-dot" id="qsDot"></span>
+      <span id="qsText">行情连接中…</span>
+      <button id="qsRefresh" class="qs-refresh" title="立即刷新">↻ 刷新</button>
+    </div>
+
+    <!-- ===== 首页个股推荐卖出模式 ===== -->
+    <div class="card home-sell-card">
+      <div class="card-head">
+        <span class="card-title">个股推荐卖出模式</span>
+        <span class="badge" id="homeSellBadge">策略推荐</span>
+      </div>
+      <div class="home-sell-pick">
+        <label for="homeSellMode">模式选择</label>
+        <select id="homeSellMode">
+          <option value="auto">策略推荐（默认）</option>
+          <option value="auction">全部竞价卖（保守）</option>
+          <option value="trail">移动止盈（按档位阈值，设置页可改）</option>
+          <option value="lian">条件博连板（激进）</option>
+        </select>
+      </div>
+      <div class="home-sell-tip" id="homeSellTip">根据所选模式，对最近一个交易日首板前两只给出 T+1 卖出建议；点个股看分时。</div>
+      <div id="homeSellList" class="sell-list"><div class="rec-empty">暂无待卖股，记录首板后 T+1 自动显示</div></div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat"><b id="statScan">0</b><span>监控股票</span></div>
+      <div class="stat"><b id="statCand">0</b><span>候选股</span></div>
+      <div class="stat"><b id="statAlert">0</b><span>今日预警</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">实时预警流</span><span class="live-dot"></span></div>
+      <div id="alertFeed" class="feed"><div class="empty">启动监控后，预警将实时出现在这里</div></div>
+    </div>
+  </section>
+
+  <!-- ============ 预警中心 ============ -->
+  <section class="page" id="page-alerts">
+    <div class="filter-row">
+      <button class="chip active" data-filter="all">全部</button>
+      <button class="chip" data-filter="critical">涨停预警</button>
+      <button class="chip" data-filter="warning">快速拉升</button>
+      <button class="chip" data-filter="system">系统信号</button>
+    </div>
+    <div id="alertList" class="feed full"><div class="empty">暂无预警记录</div></div>
+  </section>
+
+  <!-- ============ 月股池 ============ -->
+  <section class="page" id="page-pool">
+    <div class="search-row">
+      <input id="searchInput" type="search" placeholder="搜索代码 / 名称" autocomplete="off">
+      <select id="sortSelect">
+        <option value="chg">按涨幅</option>
+        <option value="pos60">按位置分位</option>
+        <option value="code">按代码</option>
+      </select>
+      <button id="poolRefresh" class="qs-refresh" title="强制拉取最新行情更新股池">↻ 更新</button>
+    </div>
+    <div class="pool-updated" id="poolUpdated" style="display:none"></div>
+    <div class="pool-head"><span>股票</span><span>现价 / 涨幅</span><span>分位</span></div>
+    <div id="poolList" class="pool-list"></div>
+  </section>
+
+  <!-- ============ 日志 ============ -->
+  <section class="page" id="page-log">
+    <div class="log-stats">
+      <div><b id="logTotal">0</b><span>累计日志</span></div>
+      <div><b id="logToday">0</b><span>今日</span></div>
+      <div><b id="logAlerts">0</b><span>预警</span></div>
+    </div>
+    <div class="filter-row">
+      <button class="chip active" data-logfilter="all">全部</button>
+      <button class="chip" data-logfilter="critical">涨停</button>
+      <button class="chip" data-logfilter="warning">拉升</button>
+      <button class="chip" data-logfilter="system">系统信号</button>
+      <button class="chip" data-logfilter="event">运行日志</button>
+    </div>
+    <div class="log-actions">
+      <button id="logExport" class="btn-mini">导出文本</button>
+      <button id="logClear" class="btn-mini danger">清空日志</button>
+    </div>
+    <div id="logList" class="log-list"><div class="empty">暂无日志记录</div></div>
+  </section>
+
+  <!-- ============ 首板记录 ============ -->
+  <section class="page" id="page-record">
+    <div class="log-stats">
+      <div><b id="recDays">0</b><span>记录天数</span></div>
+      <div><b id="recCount">0</b><span>首板笔数</span></div>
+      <div><b id="recWin">0%</b><span>竞价卖胜率</span></div>
+      <div><b id="recAvg">0%</b><span>均收益</span></div>
+    </div>
+    <div class="record-tip">已内置 347 笔历史回测记录（205 个交易日）。每日可记录月股池内首封最早的前两只首板，次日自动回填开盘价（竞价卖）收益。</div>
+    <div class="log-actions">
+      <button id="recCapture" class="btn-mini">记录今日首板</button>
+      <button id="recFill" class="btn-mini">结算收益</button>
+      <button id="recExport" class="btn-mini">导出CSV</button>
+    </div>
+
+    <!-- 卖出策略实时监控（分时交易收益率研究最终策略） -->
+    <div class="sell-head">
+      <div class="sell-head-l"><b>卖出策略监控</b><small>T+1 到点自动报警 · 低开峰值回落止盈 / 平开回落止盈 / 高开≥6%三条件齐博连板、否则峰值回落止盈（阈值设置页可改）</small></div>
+      <button id="sellToggle" class="sell-toggle on">监控中</button>
+    </div>
+    <div class="sell-stats">
+      <div><b id="sellWatchCount">0</b><span>待卖股</span></div>
+      <div><b id="sellSignalCount">0</b><span>已触发信号</span></div>
+      <div><b id="sellTrailStat">1/1/0.5%</b><span>回落(低/高/平)</span></div>
+      <div><b>6%</b><span>博连板起点</span></div>
+    </div>
+    <div class="sell-rule-tip">① 低开&lt;0 → 移动止盈，当日峰值回落1%卖出　② 平开0~6% → 峰值回落0.5%止盈　③ 高开≥6% → 仅当【大盘站20日线＋板块联动≥2＋早盘首封≤09:35】三条件齐才小仓博连板（封板持有·炸板即走）；否则移动止盈，当日峰值回落1%卖出。三档阈值均在「设置」页手动改写。</div>
+    <div id="sellWatchList" class="sell-list"><div class="rec-empty">暂无待卖股</div></div>
+
+    <div class="rec-subhead">历史记录</div>
+    <div id="recList" class="rec-list"><div class="empty">暂无记录，点「记录今日首板」开始</div></div>
+  </section>
+
+  <!-- ============ 竞价选股 ============ -->
+  <section class="page" id="page-auction">
+    <div class="filter-row">
+      <button class="chip" data-aucthr="3">开盘>3%</button>
+      <button class="chip active" data-aucthr="4">开盘>4%</button>
+      <button class="chip" data-aucthr="6">开盘>6%</button>
+      <button class="chip" data-aucthr="8">开盘>8%</button>
+    </div>
+    <div class="log-stats">
+      <div><b id="aucCount">0</b><span>竞价入选</span></div>
+      <div><b id="aucFirst">0</b><span>昨首板</span></div>
+      <div><b id="aucTime">--</b><span>扫描时间</span></div>
+    </div>
+    <div class="record-tip">按<strong>当日开盘价涨幅</strong>（开盘价 ÷ 昨收 − 1）筛选监控池内股票——这是9:25竞价定出的真实高开幅度，盘中不会随现价变化。并标记上交易日是「昨首板」「昨连板」还是「未涨停」。昨首板＋高开是重点观察对象。</div>
+    <div class="log-actions">
+      <button id="aucScan" class="btn-mini">立即扫描</button>
+      <button id="aucExport" class="btn-mini">导出CSV</button>
+    </div>
+    <div id="aucList" class="rec-list"><div class="empty">竞价后点「立即扫描」，或等待自动扫描（每5分钟）</div></div>
+  </section>
+
+  <!-- ============ 板块监控 ============ -->
+  <section class="page" id="page-boards">
+    <div class="filter-row">
+      <button class="chip active" data-boardtype="industry">行业板块</button>
+      <button class="chip" data-boardtype="concept">概念板块</button>
+      <button class="chip" data-boardtype="kpl">开盘啦题材</button>
+    </div>
+    <div class="board-tip">行业/概念：板块放量拉升+主力净流入预警，备注最先涨停股、核心大市值股与「联动核心个股」（当日同步放量上涨的成分股）。开盘啦题材：按当日涨停原因分类的题材板块，涨停家数达阈值即报题材异动并附催化原因。每60秒刷新。</div>
+    <div class="rec-tip" id="boardStatus" style="margin:8px 0;">板块数据加载中…</div>
+    <div id="boardList" class="board-list"><div class="empty">板块数据加载中…</div></div>
+  </section>
+
+  <!-- ============ 炸板风险打分 v32 ============ -->
+  <section class="page" id="page-risk">
+    <div class="risk-head">
+      <div>
+        <div class="rv-title">炸板风险打分 · V2</div>
+        <div class="rv-sub" id="riskSub">分时+日线双维度 · 116例触板样本 · 分数越高越危险</div>
+      </div>
+      <button id="riskRefresh" class="btn-mini" title="重新计算全池风险分">↻ 刷新</button>
+    </div>
+    <div class="risk-tip">基于近一月股池触板样本（封稳80/炸板36）提炼：板块涨停0家、60日分位≥85%、乖离≥15%、大幅高开为四大高危因子。已封板个股叠加「开板次数/守板占比」盘中过程信号。<b>分数≥60 不买或减半，板块涨停0家一票否决。</b>仅供技术研究，不构成投资建议。</div>
+    <div id="riskSummary" class="risk-summary"></div>
+    <div class="risk-legend">
+      <span><i class="rl-dot extreme"></i>极高≥80</span>
+      <span><i class="rl-dot high"></i>高60-79</span>
+      <span><i class="rl-dot medium"></i>中40-59</span>
+      <span><i class="rl-dot low"></i>低&lt;40</span>
+      <span class="risk-legend-seal">● 已触板/封板</span>
+    </div>
+    <div id="riskList" class="risk-list"><div class="empty">尚无行情数据，启动监控后自动计算全池风险分</div></div>
+  </section>
+
+  <!-- ============ 连板研究 ============ -->
+  <section class="page" id="page-lian2">
+    <div class="risk-head">
+      <div>
+        <div class="rv-title">首板进二板 · 连板预测</div>
+        <div class="rv-sub" id="lian2Sub">近三月首板研究 · 预测分+竞价+买点+二板风险</div>
+      </div>
+      <button id="lian2Refresh" class="btn-mini" title="重新加载研究数据">↻ 刷新</button>
+    </div>
+    <div class="risk-tip">两层模型：<b>①连板预测分</b>（首板日收盘可知：时段/封单/板块联动/位置/大盘）→ 预测连板概率；<b>②次日竞价验证</b>（竞价超预期程度）→ 接力买点（打板/半路/低吸/放弃）+ 二板炸板风险。高风险二板炸板92.3%，低风险仅11.1%。<b>待验证预测</b>＝最新交易日首板尚无次日数据，只给预测分与竞价分档预案。仅供技术研究，不构成投资建议。</div>
+    <div class="lian2-stats" id="lian2Stats"></div>
+    <div class="lian2-quick" id="lian2Quick">
+      <button class="qbtn active" data-quick="">全部</button>
+      <button class="qbtn" data-quick="week">最近一周</button>
+      <button class="qbtn" data-quick="last">上个交易日预测</button>
+    </div>
+    <div class="lian2-filters">
+      <select id="lian2Day"><option value="">全部交易日</option></select>
+      <select id="lian2Filter">
+        <option value="">全部买点</option>
+        <option value="打板">打板</option>
+        <option value="打板/排板">打板/排板</option>
+        <option value="半路">半路</option>
+        <option value="低吸">低吸</option>
+        <option value="观望">观望</option>
+        <option value="放弃">放弃</option>
+        <option value="待竞价">待竞价(预测)</option>
+      </select>
+      <select id="lian2Sort">
+        <option value="score">按预测分</option>
+        <option value="date">按日期</option>
+        <option value="ret_open">按竞价涨幅</option>
+        <option value="b2risk">按二板风险</option>
+      </select>
+    </div>
+    <div id="lian2List" class="lian2-list"><div class="empty">研究数据加载中…</div></div>
+  </section>
+
+  <!-- ============ 每日复盘 ============ -->
+  <section class="page" id="page-review">
+    <div class="review-head">
+      <div>
+        <div class="rv-title">每日复盘 · 天誉年框架</div>
+        <div class="rv-sub" id="rvDate">指数框架/情绪框架 · 天时地利人和</div>
+      </div>
+      <button id="rvGen" class="btn-mini" title="强制拉取最新行情重新复盘">↻ 刷新复盘</button>
+    </div>
+    <div class="rv-updated" id="rvUpdated" style="display:none"></div>
+    <div class="rv-disclaimer">方法来源：淘股吧「天誉年」复盘体系量化转译；数据维度参考「开盘啦」涨停天梯/板块强度/涨跌温度。仅供技术研究，不构成投资建议。</div>
+
+    <div id="rvEmpty" class="empty" style="padding:40px 12px;text-align:center">尚无复盘记录，点右上角「↻ 刷新复盘」（建议收盘后执行）</div>
+
+    <div id="rvBody" style="display:none">
+      <!-- 评分总览 -->
+      <div class="card rv-score-card">
+        <div class="card-head"><span class="card-title">环境评分</span><span class="rv-level" id="rvLevel">--</span></div>
+        <div class="rv-total-wrap">
+          <div class="rv-total" id="rvTotal">--</div>
+          <div class="rv-total-side">
+            <div>框架判定 <b id="rvFramework">--</b></div>
+            <div>建议仓位 <b class="gold" id="rvPosition">--</b></div>
+            <div class="rv-action" id="rvAction">--</div>
+          </div>
+        </div>
+        <div class="rv-bars" id="rvBars"></div>
+      </div>
+
+      <!-- 下一交易日策略 -->
+      <div class="card rv-next-card">
+        <div class="card-head"><span class="card-title">下一交易日 · 交易策略</span><span class="rv-cycle" id="rvCycle">--</span></div>
+        <div class="rv-next-focus" id="rvNextFocus"></div>
+        <div class="rv-rule-grid" id="rvNextRules"></div>
+      </div>
+
+      <!-- 天时：指数环境 -->
+      <div class="card">
+        <div class="card-head"><span class="card-title">① 天时 · 指数环境</span><span class="badge" id="rvIdxBadge">--</span></div>
+        <div class="rv-stat-grid" id="rvIndexStats"></div>
+        <div class="rv-text" id="rvIndexText"></div>
+      </div>
+
+      <!-- 地利：板块联动 -->
+      <div class="card">
+        <div class="card-head"><span class="card-title">② 地利 · 联动板块</span><span class="badge">与大盘联动</span></div>
+        <div class="rv-text rv-tip">按涨幅＋主力净流入＋涨停集群筛选；「同向」=与指数共振，「逆势」=指数跌它涨（抱团避风港）。</div>
+        <div id="rvBoards" class="rv-board-list"></div>
+      </div>
+
+      <!-- 人和：核心个股 -->
+      <div class="card">
+        <div class="card-head"><span class="card-title">③ 人和 · 核心个股</span><span class="badge">涨停天梯</span></div>
+        <div class="rv-text rv-tip">按身位（连板数）＋首封时间＋封单额＋题材地位打分，找出承载赚钱效应的核心票。</div>
+        <div id="rvCore" class="rv-core-list"></div>
+      </div>
+
+      <!-- 月股池推荐 -->
+      <div class="card">
+        <div class="card-head"><span class="card-title">推荐个股 · 月股池内</span><span class="tag tag-gold">低位核心</span></div>
+        <div class="rv-text rv-tip">月股池内命中涨停天梯，且符合低位/低乖离的标的；点个股看分时详情。</div>
+        <div id="rvRecommend" class="rv-rec-list"></div>
+      </div>
+
+      <!-- 交易策略 -->
+      <div class="card">
+        <div class="card-head"><span class="card-title">交易策略 · 执行清单</span></div>
+        <div id="rvStrategy" class="rv-strategy"></div>
+      </div>
+
+      <!-- 核心前10个股 -->
+      <div class="card">
+        <div class="card-head"><span class="card-title">核心前10 · 炒作逻辑与预期</span><span class="tag tag-gold">TOP 10</span></div>
+        <div class="rv-text rv-tip">按身位＋首封＋封单＋题材地位排序；每只附炒作逻辑与次日三档竞价预期锚点。</div>
+        <div id="rvTop10" class="rv-top10-list"></div>
+      </div>
+
+      <!-- 竞价观察与超预期判定 -->
+      <div class="card">
+        <div class="card-head"><span class="card-title">竞价观察 · 超预期判定</span><button id="rvAuctionBtn" class="btn-mini">拉取竞价判定</button></div>
+        <div class="rv-text rv-tip">9:15-9:25 竞价时段点击，按高开幅度＋量能＋竞价额判定"超预期/符合/不及"，并聚合超预期板块。非竞价时段显示的是静态预期锚点。</div>
+        <div id="rvAuctionLevel" class="rv-auction-level" style="display:none"></div>
+        <div id="rvAuctionSectors" class="rv-sec-list" style="display:none"></div>
+        <div id="rvAuctionWatch" class="rv-auction-list"></div>
+      </div>
+
+      <!-- 观察标的 -->
+      <div class="card">
+        <div class="card-head"><span class="card-title">明日观察标的 · 逻辑与联动</span><span class="badge">涨停原因 / 联动板块</span></div>
+        <div class="rv-text rv-tip">核心票与强势首板的涨停原因、炒作逻辑，以及近期联动最紧密的板块（个股所属板块与今日涨幅榜交叉得出）。</div>
+        <div id="rvWatchlist" class="rv-watch-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 条件设置 ============ -->
+  <section class="page" id="page-settings">
+    <div class="card">
+      <div class="card-head"><span class="card-title">监控条件</span><span class="tag" id="modeBadge">OR · 任一满足</span></div>
+      <div class="th-item mode-row" style="margin-bottom:10px">
+        <label>条件组合关系 <small class="mode-hint-inline">默认全部 OR（灰色）· 点此一键全设 AND（蓝）· 下方每条可单独选</small></label>
+        <button type="button" id="conditionModeBtn" class="mode-btn" data-mode="OR" aria-pressed="false">
+          <span class="mode-dot"></span><span id="conditionModeText">OR · 每条条件独立预警</span>
+        </button>
+      </div>
+      <div class="th-item" style="margin-bottom:10px">
+        <label>快速拉升 · 涨速取值口径</label>
+        <select id="riseSource">
+          <option value="tx">通达信分时涨速（东财f22 瞬时）</option>
+          <option value="min1">1分钟涨速</option>
+          <option value="min2">2分钟涨速</option>
+          <option value="min3">3分钟涨速（默认）</option>
+        </select>
+      </div>
+      <div class="card-note" id="modeNote">默认全部 OR（按钮灰色）：每条开启条件独立预警；点按钮变蓝即全部设为 AND，也可在下方每条条件右侧单独切换 AND/OR。AND 条件需整组同时命中才发一条共振预警。涨速口径决定"快速拉升"用哪种周期涨幅判断。</div>
+      <div id="ruleList" class="rule-list"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">阈值参数（均可手动改写）</span></div>
+      <div id="thresholdList" class="threshold-list"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">监控股池</span><span class="tag">通达信自定义板块</span></div>
+      <div class="th-item"><label>选择通达信板块</label>
+        <select id="blockSelect"></select>
+      </div>
+      <div class="card-note" id="blockInfo">默认「月股池」125只。切换后引擎将监控所选板块成分股。</div>
+      <div class="custom-add">
+        <input id="customCode" type="text" placeholder="临时添加代码到当前池" autocomplete="off">
+        <input id="customName" type="text" placeholder="名称(可选)" autocomplete="off">
+        <button id="customAdd" class="btn-mini">添加</button>
+      </div>
+      <div id="customList" class="custom-list"></div>
+    </div>
+    <div class="card" id="bridgeCard">
+      <div class="card-head"><span class="card-title">通达信桥接 · 股池同步 / 公式信号</span><span class="tag tag-gold">PC 中转</span></div>
+      <div class="card-note">PC 端运行 <b>tdx_bridge/bridge.py</b> 后，手机与 PC 同局域网即可：① 把通达信月股池的增删实时同步到APP；② 把通达信条件预警公式（选股/拉升/封板）信号推送到预警。桥接地址填 PC 局域网 IP，如 <b>http://192.168.1.10:8765</b>。</div>
+      <div class="th-item"><label>桥接地址（留空=不启用）</label>
+        <input id="bridgeUrl" type="text" placeholder="http://192.168.1.10:8765" autocomplete="off">
+      </div>
+      <div class="th-item"><label>同步板块</label>
+        <select id="bridgeBlock">
+          <option value="YGC">月股池 YGC</option>
+          <option value="zxg">自选股 zxg</option>
+          <option value="2026N">2026N</option>
+          <option value="XGRESULT">选股结果 XGRESULT</option>
+        </select>
+      </div>
+      <div class="bridge-actions">
+        <button id="bridgeSave" class="btn-mini">保存地址</button>
+        <button id="bridgeSync" class="btn-mini">⇅ 从通达信同步股池</button>
+        <button id="bridgeRestore" class="btn-mini">恢复内置</button>
+      </div>
+      <div class="card-note" id="bridgeStatus" style="margin-top:8px">未配置桥接。</div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">刷新与数据源</span></div>
+      <div class="th-item"><label>行情刷新周期</label>
+        <select id="pollSelect">
+          <option value="1000">1 秒</option>
+          <option value="2000">2 秒</option>
+          <option value="3000">3 秒</option>
+          <option value="5000" selected>5 秒</option>
+          <option value="10000">10 秒</option>
+          <option value="15000">15 秒</option>
+          <option value="30000">30 秒</option>
+          <option value="60000">60 秒</option>
+        </select>
+      </div>
+      <div class="th-item"><label>分时刷新周期 <small class="mode-hint-inline">默认1秒·抓脉冲板</small></label>
+        <select id="minuteSelect">
+          <option value="1000" selected>1 秒（最快）</option>
+          <option value="2000">2 秒</option>
+          <option value="3000">3 秒</option>
+          <option value="5000">5 秒</option>
+          <option value="10000">10 秒</option>
+          <option value="15000">15 秒</option>
+        </select>
+      </div>
+      <div class="card-note">分时刷新独立于行情：设为1秒时每秒拉一次候选股分时，更快捕捉1分钟内的脉冲拉升；行情仍按上方周期刷新。高频会增加流量，网络不稳定时可选2~3秒。</div>
+      <div class="th-item"><label>分时/日K数据源</label>
+        <select id="sourceSelect">
+          <option value="east">东方财富</option>
+          <option value="ths">同花顺</option>
+          <option value="tx">腾讯</option>
+        </select>
+      </div>
+      <div class="th-item"><label>预警历史</label>
+        <button id="alertClear" class="btn-mini danger">清空本地预警记录</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">提醒方式</span></div>
+      <div class="rule-list">
+        <label class="rule-item"><div class="rule-info"><b>系统通知</b><small>锁屏/通知栏显示预警</small></div><input type="checkbox" id="optNotify" checked><span class="switch"></span></label>
+        <label class="rule-item"><div class="rule-info"><b>提示音</b><small>分级提示音，紧急三声</small></div><input type="checkbox" id="optSound" checked><span class="switch"></span></label>
+        <label class="rule-item"><div class="rule-info"><b>震动</b><small>紧急预警长震动</small></div><input type="checkbox" id="optVibrate" checked><span class="switch"></span></label>
+      </div>
+      <button id="reqPerm" class="btn-outline">开启通知权限</button>
+    </div>
+  </section>
+
+  <!-- ============ 系统说明 ============ -->
+  <section class="page" id="page-about">
+    <div class="card about">
+      <h2>监控逻辑</h2>
+      <p><b>最优系统：</b>从月股池125只票近一年536笔首板回测中选出「系统B」——个股60日分位&lt;30% 且 上证指数当日涨幅&gt;0.5%，历史高开胜率80%、均收益+2.97%、盈亏比7.56。</p>
+      <h3>并行监控条件</h3>
+      <ul>
+        <li><b>前置层</b>：大盘站上20日线、大盘涨幅&gt;0.5%、个股60日分位&lt;30%</li>
+        <li><b>增强层</b>：20日乖离&lt;5%、温和放量1.2–2倍</li>
+        <li><b>分时层</b>：3分钟涨≥1.5% 或 5分钟涨≥2.5% 快速拉升；距涨停≤1% 即将封板；触及涨停封板强度</li>
+      </ul>
+      <h3>卖出规则</h3>
+      <p>次日高开兑现为主；平/低开观察15分钟不强则止损；跌破涨停价−3%或题材龙头跌停立即走；绝不隔第二夜。</p>
+      <h3>分时详情</h3>
+      <p>点击股池列表或任意预警中的股票，可打开分时详情：东方财富分时走势（价格线＋均价线＋成交量＋触摸十字光标）、五档盘口、关键指标，并叠加系统B信号判定。每15秒自动刷新。点「在同花顺中查看」可跳转同花顺App（股票代码自动复制）。</p>
+      <h3>监控股池</h3>
+      <p>设置页可切换通达信全部18个自定义板块（月股池、自选股、PCB、光模块、半导体、机器人等），也可临时添加个股。切换后引擎实时监控所选板块。</p>
+      <h3>四大指数与板块联动</h3>
+      <p>监控台展示上证/深证/创业板/科创50四大指数；「板块」页实时监控行业与概念板块涨幅榜，板块整体放量拉升且主力净流入为正时，对板块及核心个股发预警。预警信号时间持久化保存，重进APP不会重复弹报。</p>
+      <h3>数据来源</h3>
+      <p>股池来自通达信自定义板块（导出内置）；实时行情与板块来自东方财富；分时与日K可在设置页切换东方财富／同花顺／腾讯三源。需联网使用。</p>
+      <div class="disclaimer">免责声明：本APP基于公开数据与量化回测，仅供研究参考，不构成投资建议。市场有风险，投资需谨慎。过往表现不预示未来收益。</div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <button class="tab active" data-page="dashboard"><span class="ico">◈</span>监控台</button>
+  <button class="tab" data-page="alerts"><span class="ico">◉</span>预警<span id="tabAlertBadge" class="badge-dot"></span></button>
+  <button class="tab" data-page="log"><span class="ico">≡</span>日志</button>
+  <button class="tab" data-page="record"><span class="ico">▤</span>首板</button>
+  <button class="tab" data-page="auction"><span class="ico">◐</span>竞价</button>
+  <button class="tab" data-page="boards"><span class="ico">▦</span>板块</button>
+  <button class="tab" data-page="risk"><span class="ico">⚖</span>风控</button>
+  <button class="tab" data-page="lian2"><span class="ico">⇗</span>连板</button>
+  <button class="tab" data-page="review"><span class="ico">◎</span>复盘</button>
+  <button class="tab" data-page="pool"><span class="ico">☷</span>股池</button>
+  <button class="tab" data-page="settings"><span class="ico">⚙</span>设置</button>
+  <button class="tab" data-page="about"><span class="ico">ⓘ</span>说明</button>
+</nav>
+
+<!-- ============ 分时详情弹层 ============ -->
+<div id="detailMask" class="detail-mask">
+  <div class="detail-sheet">
+    <div class="detail-head">
+      <div class="detail-title">
+        <b id="dName">--</b><span id="dCode">--</span>
+        <span id="dTag" class="d-tag"></span>
+      </div>
+      <button id="detailClose" class="detail-close" aria-label="关闭">✕</button>
+    </div>
+    <div class="detail-quote">
+      <div class="dq-left">
+        <div id="dPrice" class="dq-price">--</div>
+        <div class="dq-chg"><span id="dChg">--</span><span id="dPct">--</span></div>
+      </div>
+      <div class="dq-grid">
+        <div><span>今开</span><b id="dOpen">--</b></div>
+        <div><span>最高</span><b id="dHigh">--</b></div>
+        <div><span>昨收</span><b id="dPrev">--</b></div>
+        <div><span>最低</span><b id="dLow">--</b></div>
+        <div><span>成交量</span><b id="dVol">--</b></div>
+        <div><span>换手</span><b id="dTurn">--</b></div>
+      </div>
+    </div>
+    <div class="detail-chart-wrap">
+      <canvas id="detailChart"></canvas>
+      <div id="chartHint" class="chart-hint">触摸/拖动查看分时明细</div>
+    </div>
+    <div id="chartCursor" class="chart-cursor"></div>
+    <div class="depth-wrap">
+      <div class="depth-title">五档盘口 <span id="depthStatus"></span></div>
+      <div class="depth-grid">
+        <div class="depth-asks" id="depthAsks"></div>
+        <div class="depth-bids" id="depthBids"></div>
+      </div>
+    </div>
+    <div class="detail-signal" id="detailSignal"></div>
+    <div class="detail-actions">
+      <button id="tdxOpen" class="btn-primary">在同花顺中查看</button>
+      <button id="detailRefresh" class="btn-outline">刷新分时</button>
+    </div>
+    <!-- v31：详情分时数据源独立可选 -->
+    <div class="dsrc-row">
+      <span>分时源</span>
+      <button class="dsrc-chip active" data-dsrc="east">东财</button>
+      <button class="dsrc-chip" data-dsrc="ths">同花顺</button>
+      <button class="dsrc-chip" data-dsrc="tx">腾讯</button>
+    </div>
+    <div class="detail-src" id="detailSrc">分时数据：东方财富 · 每15秒自动刷新</div>
+  </div>
+</div>
+
+<!-- ============ v29 板块详情弹层：点击预警中的板块 → 涨幅前十个股 ============ -->
+<div id="boardDetailMask" class="detail-mask board-detail-mask">
+  <div class="detail-sheet board-detail-sheet">
+    <div class="detail-head">
+      <div class="detail-title">
+        <b id="bdName">--</b><span id="bdCode">--</span>
+        <span id="bdTag" class="d-tag">板块涨幅前十</span>
+      </div>
+      <button id="boardDetailClose" class="detail-close" aria-label="关闭">✕</button>
+    </div>
+    <div class="bd-summary" id="bdSummary">板块数据加载中…</div>
+    <div class="bd-remark" id="bdRemark"></div>
+    <div class="bd-list-head"><span>排名 / 个股</span><span>涨幅</span><span>市值</span></div>
+    <div class="bd-list" id="bdList"><div class="empty">加载中…</div></div>
+    <div class="detail-actions">
+      <button id="boardDetailRefresh" class="btn-outline">↻ 刷新</button>
+      <button id="boardDetailThs" class="btn-primary">在同花顺中查看板块</button>
+    </div>
+    <div class="detail-src">成分股：东方财富 · 点击任一行查看该股分时</div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="blocks.js"></script>
+<script src="lian2_data.js"></script>
+<script src="api.js"></script>
+<script src="logger.js"></script>
+<script src="engine.js"></script>
+<script src="notify.js"></script>
+<script src="chart.js"></script>
+<script src="detail.js"></script>
+<script src="history_records.js"></script>
+<script src="record.js"></script>
+<script src="sellmonitor.js"></script>
+<script src="auction.js"></script>
+<script src="review.js"></script>
+<script src="ui.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- 上升折线（白色），居中安全区 -->
+    <path android:fillColor="#FFFFFF" android:pathData="M30,70 L48,52 L60,62 L80,38 L80,50 L60,74 L48,64 L30,82 Z"/>
+</vector>

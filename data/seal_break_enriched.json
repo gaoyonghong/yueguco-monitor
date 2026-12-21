@@ -1,0 +1,630 @@
+[
+ {
+  "code": "002420",
+  "name": "毅昌科技",
+  "date": "2026-11-20",
+  "prevClose": 6.42,
+  "limitPrice": 7.06,
+  "limitRate": 0.1,
+  "firstTouch": "09:35",
+  "close": 5.79,
+  "high": 7.06,
+  "fallFromLimit": 17.99,
+  "chgClose": -9.81,
+  "open": 7.06,
+  "market": {
+   "chg": -1.22,
+   "close": 3533.79,
+   "ma20": 3636.54,
+   "above": false
+  },
+  "gene": {
+   "up60": 4,
+   "up20": 3,
+   "lian": 2,
+   "prevUp": true,
+   "pos60": 21.6,
+   "bias20": -6.1,
+   "recentUpDates": [
+    "2026-10-26",
+    "2026-11-19",
+    "2026-11-20"
+   ]
+  }
+ },
+ {
+  "code": "002963",
+  "name": "豪尔赛",
+  "date": "2026-11-24",
+  "prevClose": 14.52,
+  "limitPrice": 15.97,
+  "limitRate": 0.1,
+  "firstTouch": "09:35",
+  "close": 14.96,
+  "high": 15.97,
+  "fallFromLimit": 6.32,
+  "chgClose": 3.03,
+  "open": 15.03,
+  "market": {
+   "chg": 0.27,
+   "close": 3548.37,
+   "ma20": 3623.62,
+   "above": false
+  },
+  "gene": {
+   "up60": 3,
+   "up20": 2,
+   "lian": 1,
+   "prevUp": false,
+   "pos60": 15.0,
+   "bias20": -7.9,
+   "recentUpDates": [
+    "2026-10-29",
+    "2026-11-24"
+   ]
+  }
+ },
+ {
+  "code": "603738",
+  "name": "泰晶科技",
+  "date": "2026-11-24",
+  "prevClose": 20.79,
+  "limitPrice": 22.87,
+  "limitRate": 0.1,
+  "firstTouch": "09:35",
+  "close": 20.86,
+  "high": 22.8,
+  "fallFromLimit": 8.79,
+  "chgClose": 0.34,
+  "open": 22.0,
+  "market": {
+   "chg": 0.27,
+   "close": 3548.37,
+   "ma20": 3623.62,
+   "above": false
+  },
+  "gene": {
+   "up60": 2,
+   "up20": 1,
+   "lian": 1,
+   "prevUp": false,
+   "pos60": 8.7,
+   "bias20": -12.6,
+   "recentUpDates": [
+    "2026-11-24"
+   ]
+  }
+ },
+ {
+  "code": "002131",
+  "name": "利欧股份",
+  "date": "2026-11-24",
+  "prevClose": 3.63,
+  "limitPrice": 3.99,
+  "limitRate": 0.1,
+  "firstTouch": "09:50",
+  "close": 3.84,
+  "high": 3.99,
+  "fallFromLimit": 3.76,
+  "chgClose": 5.79,
+  "open": 3.71,
+  "market": {
+   "chg": 0.27,
+   "close": 3548.37,
+   "ma20": 3623.62,
+   "above": false
+  },
+  "gene": {
+   "up60": 2,
+   "up20": 2,
+   "lian": 1,
+   "prevUp": false,
+   "pos60": 33.1,
+   "bias20": -3.8,
+   "recentUpDates": [
+    "2026-11-05",
+    "2026-11-24"
+   ]
+  }
+ },
+ {
+  "code": "301259",
+  "name": "艾布鲁",
+  "date": "2026-11-30",
+  "prevClose": 14.6,
+  "limitPrice": 17.52,
+  "limitRate": 0.2,
+  "firstTouch": "09:35",
+  "close": 16.25,
+  "high": 17.52,
+  "fallFromLimit": 7.25,
+  "chgClose": 11.3,
+  "open": 17.5,
+  "market": {
+   "chg": 1.89,
+   "close": 3674.49,
+   "ma20": 3606.84,
+   "above": true
+  },
+  "gene": {
+   "up60": 3,
+   "up20": 3,
+   "lian": 2,
+   "prevUp": true,
+   "pos60": 44.4,
+   "bias20": 12.3,
+   "recentUpDates": [
+    "2026-11-18",
+    "2026-11-27",
+    "2026-11-30"
+   ]
+  }
+ },
+ {
+  "code": "002623",
+  "name": "亚玛顿",
+  "date": "2026-11-30",
+  "prevClose": 18.18,
+  "limitPrice": 20.0,
+  "limitRate": 0.1,
+  "firstTouch": "09:55",
+  "close": 19.56,
+  "high": 20.0,
+  "fallFromLimit": 2.2,
+  "chgClose": 7.59,
+  "open": 18.08,
+  "market": {
+   "chg": 1.89,
+   "close": 3674.49,
+   "ma20": 3606.84,
+   "above": true
+  },
+  "gene": {
+   "up60": 10,
+   "up20": 7,
+   "lian": 1,
+   "prevUp": false,
+   "pos60": 34.4,
+   "bias20": -1.0,
+   "recentUpDates": [
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-23",
+    "2026-11-30"
+   ]
+  }
+ },
+ {
+  "code": "000889",
+  "name": "中嘉博创",
+  "date": "2026-12-01",
+  "prevClose": 4.73,
+  "limitPrice": 5.2,
+  "limitRate": 0.1,
+  "firstTouch": "09:35",
+  "close": 4.89,
+  "high": 5.2,
+  "fallFromLimit": 5.96,
+  "chgClose": 3.38,
+  "open": 4.99,
+  "market": {
+   "chg": -0.58,
+   "close": 3653.22,
+   "ma20": 3609.09,
+   "above": true
+  },
+  "gene": {
+   "up60": 7,
+   "up20": 7,
+   "lian": 3,
+   "prevUp": true,
+   "pos60": 86.9,
+   "bias20": 41.5,
+   "recentUpDates": [
+    "2026-11-19",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01"
+   ]
+  }
+ },
+ {
+  "code": "000078",
+  "name": "ST海王",
+  "date": "2026-12-01",
+  "prevClose": 1.16,
+  "limitPrice": 1.22,
+  "limitRate": 0.05,
+  "firstTouch": "09:45",
+  "close": 1.18,
+  "high": 1.25,
+  "fallFromLimit": 3.28,
+  "chgClose": 1.72,
+  "open": 1.15,
+  "market": {
+   "chg": -0.58,
+   "close": 3653.22,
+   "ma20": 3609.09,
+   "above": true
+  },
+  "gene": {
+   "up60": 5,
+   "up20": 4,
+   "lian": 1,
+   "prevUp": false,
+   "pos60": 26.3,
+   "bias20": -1.7,
+   "recentUpDates": [
+    "2026-11-03",
+    "2026-11-10",
+    "2026-11-25",
+    "2026-12-01"
+   ]
+  }
+ },
+ {
+  "code": "000889",
+  "name": "中嘉博创",
+  "date": "2026-12-02",
+  "prevClose": 4.89,
+  "limitPrice": 5.38,
+  "limitRate": 0.1,
+  "firstTouch": "09:35",
+  "close": 5.02,
+  "high": 5.38,
+  "fallFromLimit": 6.69,
+  "chgClose": 2.66,
+  "open": 5.2,
+  "market": {
+   "chg": 0.4,
+   "close": 3667.76,
+   "ma20": 3608.17,
+   "above": true
+  },
+  "gene": {
+   "up60": 8,
+   "up20": 8,
+   "lian": 3,
+   "prevUp": true,
+   "pos60": 85.9,
+   "bias20": 41.2,
+   "recentUpDates": [
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02"
+   ]
+  }
+ },
+ {
+  "code": "605588",
+  "name": "冠石科技",
+  "date": "2026-12-02",
+  "prevClose": 36.0,
+  "limitPrice": 39.6,
+  "limitRate": 0.1,
+  "firstTouch": "09:35",
+  "close": 38.11,
+  "high": 39.6,
+  "fallFromLimit": 3.76,
+  "chgClose": 5.86,
+  "open": 38.43,
+  "market": {
+   "chg": 0.4,
+   "close": 3667.76,
+   "ma20": 3608.17,
+   "above": true
+  },
+  "gene": {
+   "up60": 3,
+   "up20": 3,
+   "lian": 1,
+   "prevUp": false,
+   "pos60": 38.8,
+   "bias20": 7.0,
+   "recentUpDates": [
+    "2026-11-19",
+    "2026-11-27",
+    "2026-12-02"
+   ]
+  }
+ },
+ {
+  "code": "300722",
+  "name": "新余国科",
+  "date": "2026-12-03",
+  "prevClose": 19.66,
+  "limitPrice": 23.59,
+  "limitRate": 0.2,
+  "firstTouch": "09:35",
+  "close": 22.17,
+  "high": 23.59,
+  "fallFromLimit": 6.02,
+  "chgClose": 12.77,
+  "open": 21.2,
+  "market": {
+   "chg": -0.1,
+   "close": 3664.02,
+   "ma20": 3606.88,
+   "above": true
+  },
+  "gene": {
+   "up60": 1,
+   "up20": 1,
+   "lian": 1,
+   "prevUp": false,
+   "pos60": 79.8,
+   "bias20": 13.7,
+   "recentUpDates": [
+    "2026-12-03"
+   ]
+  }
+ },
+ {
+  "code": "603320",
+  "name": "迪贝电气",
+  "date": "2026-12-08",
+  "prevClose": 13.3,
+  "limitPrice": 14.63,
+  "limitRate": 0.1,
+  "firstTouch": "09:40",
+  "close": 14.2,
+  "high": 14.6,
+  "fallFromLimit": 2.94,
+  "chgClose": 6.77,
+  "open": 13.26,
+  "market": {
+   "chg": 1.08,
+   "close": 3639.59,
+   "ma20": 3601.14,
+   "above": true
+  },
+  "gene": {
+   "up60": 1,
+   "up20": 1,
+   "lian": 1,
+   "prevUp": false,
+   "pos60": 30.4,
+   "bias20": 0.2,
+   "recentUpDates": [
+    "2026-12-08"
+   ]
+  }
+ },
+ {
+  "code": "002178",
+  "name": "延华智能",
+  "date": "2026-12-08",
+  "prevClose": 4.22,
+  "limitPrice": 4.64,
+  "limitRate": 0.1,
+  "firstTouch": "09:55",
+  "close": 4.43,
+  "high": 4.64,
+  "fallFromLimit": 4.53,
+  "chgClose": 4.98,
+  "open": 4.19,
+  "market": {
+   "chg": 1.08,
+   "close": 3639.59,
+   "ma20": 3601.14,
+   "above": true
+  },
+  "gene": {
+   "up60": 5,
+   "up20": 1,
+   "lian": 1,
+   "prevUp": false,
+   "pos60": 33.5,
+   "bias20": 3.4,
+   "recentUpDates": [
+    "2026-12-08"
+   ]
+  }
+ },
+ {
+  "code": "002131",
+  "name": "利欧股份",
+  "date": "2026-12-09",
+  "prevClose": 4.64,
+  "limitPrice": 5.1,
+  "limitRate": 0.1,
+  "firstTouch": "09:40",
+  "close": 4.7,
+  "high": 5.09,
+  "fallFromLimit": 7.84,
+  "chgClose": 1.29,
+  "open": 4.8,
+  "market": {
+   "chg": -0.12,
+   "close": 3635.07,
+   "ma20": 3598.86,
+   "above": true
+  },
+  "gene": {
+   "up60": 5,
+   "up20": 4,
+   "lian": 2,
+   "prevUp": true,
+   "pos60": 76.8,
+   "bias20": 17.6,
+   "recentUpDates": [
+    "2026-11-24",
+    "2026-12-03",
+    "2026-12-08",
+    "2026-12-09"
+   ]
+  }
+ },
+ {
+  "code": "600571",
+  "name": "信雅达",
+  "date": "2026-12-14",
+  "prevClose": 11.94,
+  "limitPrice": 13.13,
+  "limitRate": 0.1,
+  "firstTouch": "09:35",
+  "close": 11.64,
+  "high": 13.13,
+  "fallFromLimit": 11.35,
+  "chgClose": -2.51,
+  "open": 13.13,
+  "market": {
+   "chg": 0.1,
+   "close": 3632.59,
+   "ma20": 3599.94,
+   "above": true
+  },
+  "gene": {
+   "up60": 5,
+   "up20": 5,
+   "lian": 2,
+   "prevUp": true,
+   "pos60": 72.1,
+   "bias20": 25.4,
+   "recentUpDates": [
+    "2026-11-27",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-11",
+    "2026-12-14"
+   ]
+  }
+ },
+ {
+  "code": "003005",
+  "name": "竞业达",
+  "date": "2026-12-14",
+  "prevClose": 13.21,
+  "limitPrice": 14.53,
+  "limitRate": 0.1,
+  "firstTouch": "09:40",
+  "close": 13.7,
+  "high": 14.53,
+  "fallFromLimit": 5.71,
+  "chgClose": 3.71,
+  "open": 13.28,
+  "market": {
+   "chg": 0.1,
+   "close": 3632.59,
+   "ma20": 3599.94,
+   "above": true
+  },
+  "gene": {
+   "up60": 5,
+   "up20": 5,
+   "lian": 1,
+   "prevUp": false,
+   "pos60": 57.2,
+   "bias20": 11.6,
+   "recentUpDates": [
+    "2026-11-18",
+    "2026-11-27",
+    "2026-12-07",
+    "2026-12-09",
+    "2026-12-14"
+   ]
+  }
+ },
+ {
+  "code": "002623",
+  "name": "亚玛顿",
+  "date": "2026-12-14",
+  "prevClose": 20.34,
+  "limitPrice": 22.37,
+  "limitRate": 0.1,
+  "firstTouch": "09:55",
+  "close": 21.98,
+  "high": 22.37,
+  "fallFromLimit": 1.74,
+  "chgClose": 8.06,
+  "open": 20.1,
+  "market": {
+   "chg": 0.1,
+   "close": 3632.59,
+   "ma20": 3599.94,
+   "above": true
+  },
+  "gene": {
+   "up60": 13,
+   "up20": 5,
+   "lian": 3,
+   "prevUp": true,
+   "pos60": 55.8,
+   "bias20": 17.7,
+   "recentUpDates": [
+    "2026-11-23",
+    "2026-11-30",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-14"
+   ]
+  }
+ },
+ {
+  "code": "002908",
+  "name": "德生科技",
+  "date": "2026-12-15",
+  "prevClose": 6.49,
+  "limitPrice": 7.14,
+  "limitRate": 0.1,
+  "firstTouch": "09:35",
+  "close": 6.57,
+  "high": 7.14,
+  "fallFromLimit": 7.98,
+  "chgClose": 1.23,
+  "open": 6.84,
+  "market": {
+   "chg": -0.14,
+   "close": 3627.56,
+   "ma20": 3602.09,
+   "above": true
+  },
+  "gene": {
+   "up60": 3,
+   "up20": 1,
+   "lian": 1,
+   "prevUp": false,
+   "pos60": 35.1,
+   "bias20": 8.1,
+   "recentUpDates": [
+    "2026-12-15"
+   ]
+  }
+ },
+ {
+  "code": "000546",
+  "name": "金圆股份",
+  "date": "2026-12-17",
+  "prevClose": 3.93,
+  "limitPrice": 4.32,
+  "limitRate": 0.1,
+  "firstTouch": "09:35",
+  "close": 4.04,
+  "high": 4.32,
+  "fallFromLimit": 6.48,
+  "chgClose": 2.8,
+  "open": 4.21,
+  "market": {
+   "chg": -0.17,
+   "close": 3616.04,
+   "ma20": 3605.73,
+   "above": true
+  },
+  "gene": {
+   "up60": 3,
+   "up20": 2,
+   "lian": 2,
+   "prevUp": true,
+   "pos60": 39.7,
+   "bias20": 13.8,
+   "recentUpDates": [
+    "2026-12-16",
+    "2026-12-17"
+   ]
+  }
+ }
+]

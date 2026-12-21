@@ -1,0 +1,502 @@
+[
+ {
+  "code": "688797",
+  "setcode": "1"
+ },
+ {
+  "code": "603276",
+  "setcode": "1"
+ },
+ {
+  "code": "603122",
+  "setcode": "1"
+ },
+ {
+  "code": "600592",
+  "setcode": "1"
+ },
+ {
+  "code": "300480",
+  "setcode": "0"
+ },
+ {
+  "code": "002799",
+  "setcode": "0"
+ },
+ {
+  "code": "002476",
+  "setcode": "0"
+ },
+ {
+  "code": "002204",
+  "setcode": "0"
+ },
+ {
+  "code": "000017",
+  "setcode": "0"
+ },
+ {
+  "code": "000045",
+  "setcode": "0"
+ },
+ {
+  "code": "000078",
+  "setcode": "0"
+ },
+ {
+  "code": "000407",
+  "setcode": "0"
+ },
+ {
+  "code": "000546",
+  "setcode": "0"
+ },
+ {
+  "code": "000572",
+  "setcode": "0"
+ },
+ {
+  "code": "000626",
+  "setcode": "0"
+ },
+ {
+  "code": "000677",
+  "setcode": "0"
+ },
+ {
+  "code": "000788",
+  "setcode": "0"
+ },
+ {
+  "code": "000830",
+  "setcode": "0"
+ },
+ {
+  "code": "000839",
+  "setcode": "0"
+ },
+ {
+  "code": "000889",
+  "setcode": "0"
+ },
+ {
+  "code": "001331",
+  "setcode": "0"
+ },
+ {
+  "code": "001335",
+  "setcode": "0"
+ },
+ {
+  "code": "002025",
+  "setcode": "0"
+ },
+ {
+  "code": "002030",
+  "setcode": "0"
+ },
+ {
+  "code": "002059",
+  "setcode": "0"
+ },
+ {
+  "code": "002116",
+  "setcode": "0"
+ },
+ {
+  "code": "002131",
+  "setcode": "0"
+ },
+ {
+  "code": "002178",
+  "setcode": "0"
+ },
+ {
+  "code": "002182",
+  "setcode": "0"
+ },
+ {
+  "code": "002189",
+  "setcode": "0"
+ },
+ {
+  "code": "002278",
+  "setcode": "0"
+ },
+ {
+  "code": "002313",
+  "setcode": "0"
+ },
+ {
+  "code": "002366",
+  "setcode": "0"
+ },
+ {
+  "code": "002370",
+  "setcode": "0"
+ },
+ {
+  "code": "002420",
+  "setcode": "0"
+ },
+ {
+  "code": "002549",
+  "setcode": "0"
+ },
+ {
+  "code": "002589",
+  "setcode": "0"
+ },
+ {
+  "code": "002593",
+  "setcode": "0"
+ },
+ {
+  "code": "002623",
+  "setcode": "0"
+ },
+ {
+  "code": "002629",
+  "setcode": "0"
+ },
+ {
+  "code": "002632",
+  "setcode": "0"
+ },
+ {
+  "code": "002644",
+  "setcode": "0"
+ },
+ {
+  "code": "002658",
+  "setcode": "0"
+ },
+ {
+  "code": "002696",
+  "setcode": "0"
+ },
+ {
+  "code": "002702",
+  "setcode": "0"
+ },
+ {
+  "code": "002748",
+  "setcode": "0"
+ },
+ {
+  "code": "002778",
+  "setcode": "0"
+ },
+ {
+  "code": "002805",
+  "setcode": "0"
+ },
+ {
+  "code": "002824",
+  "setcode": "0"
+ },
+ {
+  "code": "002863",
+  "setcode": "0"
+ },
+ {
+  "code": "002878",
+  "setcode": "0"
+ },
+ {
+  "code": "002908",
+  "setcode": "0"
+ },
+ {
+  "code": "002919",
+  "setcode": "0"
+ },
+ {
+  "code": "002942",
+  "setcode": "0"
+ },
+ {
+  "code": "002953",
+  "setcode": "0"
+ },
+ {
+  "code": "002963",
+  "setcode": "0"
+ },
+ {
+  "code": "003005",
+  "setcode": "0"
+ },
+ {
+  "code": "003010",
+  "setcode": "0"
+ },
+ {
+  "code": "300189",
+  "setcode": "0"
+ },
+ {
+  "code": "300491",
+  "setcode": "0"
+ },
+ {
+  "code": "300528",
+  "setcode": "0"
+ },
+ {
+  "code": "300536",
+  "setcode": "0"
+ },
+ {
+  "code": "300643",
+  "setcode": "0"
+ },
+ {
+  "code": "300695",
+  "setcode": "0"
+ },
+ {
+  "code": "300722",
+  "setcode": "0"
+ },
+ {
+  "code": "300798",
+  "setcode": "0"
+ },
+ {
+  "code": "300897",
+  "setcode": "0"
+ },
+ {
+  "code": "301038",
+  "setcode": "0"
+ },
+ {
+  "code": "301129",
+  "setcode": "0"
+ },
+ {
+  "code": "301259",
+  "setcode": "0"
+ },
+ {
+  "code": "301377",
+  "setcode": "0"
+ },
+ {
+  "code": "600110",
+  "setcode": "1"
+ },
+ {
+  "code": "600163",
+  "setcode": "1"
+ },
+ {
+  "code": "600448",
+  "setcode": "1"
+ },
+ {
+  "code": "600475",
+  "setcode": "1"
+ },
+ {
+  "code": "600509",
+  "setcode": "1"
+ },
+ {
+  "code": "600571",
+  "setcode": "1"
+ },
+ {
+  "code": "600666",
+  "setcode": "1"
+ },
+ {
+  "code": "600694",
+  "setcode": "1"
+ },
+ {
+  "code": "600724",
+  "setcode": "1"
+ },
+ {
+  "code": "600793",
+  "setcode": "1"
+ },
+ {
+  "code": "600825",
+  "setcode": "1"
+ },
+ {
+  "code": "600851",
+  "setcode": "1"
+ },
+ {
+  "code": "600860",
+  "setcode": "1"
+ },
+ {
+  "code": "600869",
+  "setcode": "1"
+ },
+ {
+  "code": "601117",
+  "setcode": "1"
+ },
+ {
+  "code": "601179",
+  "setcode": "1"
+ },
+ {
+  "code": "601368",
+  "setcode": "1"
+ },
+ {
+  "code": "601500",
+  "setcode": "1"
+ },
+ {
+  "code": "601606",
+  "setcode": "1"
+ },
+ {
+  "code": "601789",
+  "setcode": "1"
+ },
+ {
+  "code": "603010",
+  "setcode": "1"
+ },
+ {
+  "code": "603109",
+  "setcode": "1"
+ },
+ {
+  "code": "603123",
+  "setcode": "1"
+ },
+ {
+  "code": "603125",
+  "setcode": "1"
+ },
+ {
+  "code": "603173",
+  "setcode": "1"
+ },
+ {
+  "code": "603176",
+  "setcode": "1"
+ },
+ {
+  "code": "603203",
+  "setcode": "1"
+ },
+ {
+  "code": "603215",
+  "setcode": "1"
+ },
+ {
+  "code": "603268",
+  "setcode": "1"
+ },
+ {
+  "code": "603280",
+  "setcode": "1"
+ },
+ {
+  "code": "603308",
+  "setcode": "1"
+ },
+ {
+  "code": "603320",
+  "setcode": "1"
+ },
+ {
+  "code": "603327",
+  "setcode": "1"
+ },
+ {
+  "code": "603380",
+  "setcode": "1"
+ },
+ {
+  "code": "603421",
+  "setcode": "1"
+ },
+ {
+  "code": "603590",
+  "setcode": "1"
+ },
+ {
+  "code": "603648",
+  "setcode": "1"
+ },
+ {
+  "code": "603712",
+  "setcode": "1"
+ },
+ {
+  "code": "603719",
+  "setcode": "1"
+ },
+ {
+  "code": "603738",
+  "setcode": "1"
+ },
+ {
+  "code": "603798",
+  "setcode": "1"
+ },
+ {
+  "code": "605028",
+  "setcode": "1"
+ },
+ {
+  "code": "605033",
+  "setcode": "1"
+ },
+ {
+  "code": "605122",
+  "setcode": "1"
+ },
+ {
+  "code": "605180",
+  "setcode": "1"
+ },
+ {
+  "code": "605286",
+  "setcode": "1"
+ },
+ {
+  "code": "605298",
+  "setcode": "1"
+ },
+ {
+  "code": "605366",
+  "setcode": "1"
+ },
+ {
+  "code": "605399",
+  "setcode": "1"
+ },
+ {
+  "code": "605588",
+  "setcode": "1"
+ },
+ {
+  "code": "688041",
+  "setcode": "1"
+ },
+ {
+  "code": "688048",
+  "setcode": "1"
+ },
+ {
+  "code": "688353",
+  "setcode": "1"
+ },
+ {
+  "code": "002264",
+  "setcode": "0"
+ }
+]
