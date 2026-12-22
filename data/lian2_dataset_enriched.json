@@ -18,7 +18,7 @@
   "pos60": 19.4,
   "bias20": -4.8,
   "prev_chg": -2.3,
-  "amount_yi": 13.11,
+  "amount_yi": 676.35,
   "first_time": "13:25:11",
   "first_sec": 48311,
   "seal_fund": 1533.1,
@@ -36,10 +36,10 @@
    "高端装备",
    "先进封装"
   ],
-  "idx_chg": 3.73,
-  "idx_ma20": 0.0005,
-  "idx_ret5": 2.06,
-  "idx_ret20": 0.21,
+  "idx_chg": -1.77,
+  "idx_ma20": 0.0193,
+  "idx_ret5": 0.08,
+  "idx_ret20": 5.07,
   "idx_above_ma20": 1,
   "day_lian_count": 19,
   "board": "电子",
@@ -51,7 +51,7 @@
   "pool_rank_time": 11,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 72,
+  "score": 60,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -82,14 +82,14 @@
     "v": 3
    },
    {
-    "name": "大盘大涨(≥2%)",
-    "v": 6
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
-  "level": "极高",
+  "level": "高",
   "auction": "符合预期",
-  "buy_point": "低吸",
-  "buy_reason": "符合预期但预测分高; 分歧低吸, 盯板块联动与封单",
+  "buy_point": "观望",
+  "buy_reason": "平开+预测分低; 连板概率低, 放弃",
   "first_time_5m": "13:25",
   "first_min": 805,
   "breaks": 0,
@@ -124,7 +124,7 @@
   "pos60": 44.2,
   "bias20": 19.1,
   "prev_chg": -0.24,
-  "amount_yi": 13.22,
+  "amount_yi": 1683.54,
   "first_time": "10:30:00",
   "first_sec": 37800,
   "seal_fund": 0,
@@ -142,11 +142,11 @@
    "高端装备",
    "先进封装"
   ],
-  "idx_chg": 0.49,
-  "idx_ma20": 0.015,
-  "idx_ret5": -0.31,
-  "idx_ret20": -0.09,
-  "idx_above_ma20": 1,
+  "idx_chg": 0.08,
+  "idx_ma20": -0.0083,
+  "idx_ret5": -0.08,
+  "idx_ret20": 2.54,
+  "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "半导体材料",
   "board_zt_n": 1,
@@ -157,7 +157,7 @@
   "pool_rank_time": 3,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 50,
+  "score": 47,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -190,6 +190,10 @@
    {
     "name": "大盘红盘",
     "v": 2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "中",
@@ -230,7 +234,7 @@
   "pos60": 100.0,
   "bias20": 7.7,
   "prev_chg": -1.4,
-  "amount_yi": 12.93,
+  "amount_yi": 1.53,
   "first_time": "13:03:32",
   "first_sec": 47012,
   "seal_fund": 446.7,
@@ -247,10 +251,10 @@
    "破发股",
    "节能环保"
   ],
-  "idx_chg": 0.71,
-  "idx_ma20": -0.0082,
-  "idx_ret5": -1.52,
-  "idx_ret20": -0.07,
+  "idx_chg": -1.04,
+  "idx_ma20": -0.9714,
+  "idx_ret5": 0.0,
+  "idx_ret20": -99.71,
   "idx_above_ma20": 0,
   "day_lian_count": 5,
   "board": "锂电池概念",
@@ -262,7 +266,7 @@
   "pool_rank_time": 4,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 43,
+  "score": 35,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -293,8 +297,8 @@
     "v": 8
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    },
    {
     "name": "大盘破20日线",
@@ -333,7 +337,7 @@
   "pos60": 100.0,
   "bias20": 7.5,
   "prev_chg": 1.07,
-  "amount_yi": 13.06,
+  "amount_yi": 4.4,
   "first_time": "10:36:32",
   "first_sec": 38192,
   "seal_fund": 2732.8,
@@ -350,10 +354,10 @@
    "SPD概念",
    "体外诊断概念"
   ],
-  "idx_chg": -0.3,
-  "idx_ma20": -0.002,
-  "idx_ret5": -0.56,
-  "idx_ret20": -0.25,
+  "idx_chg": 0.09,
+  "idx_ma20": -0.9941,
+  "idx_ret5": 2.11,
+  "idx_ret20": -99.7,
   "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "超跌股",
@@ -365,7 +369,7 @@
   "pool_rank_time": 2,
   "auction_tag": "超预期",
   "buy_hint_base": "半路",
-  "score": 54,
+  "score": 58,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -396,18 +400,18 @@
     "v": 0
    },
    {
-    "name": "大盘小跌",
-    "v": -2
+    "name": "大盘红盘",
+    "v": 2
    },
    {
     "name": "大盘破20日线",
     "v": -3
    }
   ],
-  "level": "中",
+  "level": "高",
   "auction": "超预期",
-  "buy_point": "低吸/观望",
-  "buy_reason": "超预期但预测分一般; 低吸博承接, 不追高",
+  "buy_point": "半路",
+  "buy_reason": "超预期+预测分高; 等回踩不破开盘价半路介入, 冲高不追",
   "first_time_5m": "",
   "m5_bars": 0,
   "d1_fall_from_high": 6.7,
@@ -436,7 +440,7 @@
   "pos60": 41.0,
   "bias20": 2.0,
   "prev_chg": -2.15,
-  "amount_yi": 13.05,
+  "amount_yi": 4.06,
   "first_time": "09:36:14",
   "first_sec": 34574,
   "seal_fund": 5711,
@@ -453,10 +457,10 @@
    "SPD概念",
    "体外诊断概念"
   ],
-  "idx_chg": 0.71,
-  "idx_ma20": -0.0082,
-  "idx_ret5": -1.52,
-  "idx_ret20": -0.07,
+  "idx_chg": -1.04,
+  "idx_ma20": -0.9714,
+  "idx_ret5": 0.0,
+  "idx_ret20": -99.71,
   "idx_above_ma20": 0,
   "day_lian_count": 5,
   "board": "医药流通",
@@ -468,7 +472,7 @@
   "pool_rank_time": 1,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 67,
+  "score": 59,
   "scoreDetail": [
    {
     "name": "早盘(9:35-9:50)",
@@ -499,8 +503,8 @@
     "v": 3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    },
    {
     "name": "大盘破20日线",
@@ -509,8 +513,8 @@
   ],
   "level": "高",
   "auction": "符合预期",
-  "buy_point": "低吸",
-  "buy_reason": "符合预期但预测分高; 分歧低吸, 盯板块联动与封单",
+  "buy_point": "观望",
+  "buy_reason": "平开+预测分低; 连板概率低, 放弃",
   "first_time_5m": "",
   "m5_bars": 0,
   "d1_fall_from_high": 9.2,
@@ -539,7 +543,7 @@
   "pos60": 62.4,
   "bias20": 6.6,
   "prev_chg": -4.69,
-  "amount_yi": 13.11,
+  "amount_yi": 6.57,
   "first_time": "09:50:44",
   "first_sec": 35444,
   "seal_fund": 5173.8,
@@ -556,10 +560,10 @@
    "SPD概念",
    "体外诊断概念"
   ],
-  "idx_chg": 0.94,
+  "idx_chg": 0.79,
   "idx_ma20": -0.0026,
-  "idx_ret5": 0.61,
-  "idx_ret20": 0.17,
+  "idx_ret5": -0.35,
+  "idx_ret20": 2.6,
   "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "医药流通",
@@ -642,7 +646,7 @@
   "pos60": 100.0,
   "bias20": 14.1,
   "prev_chg": -2.37,
-  "amount_yi": 13.17,
+  "amount_yi": 10.71,
   "first_time": "14:24:41",
   "first_sec": 51881,
   "seal_fund": 2334.9,
@@ -659,12 +663,12 @@
    "SPD概念",
    "体外诊断概念"
   ],
-  "idx_chg": -1.22,
-  "idx_ma20": -0.0106,
-  "idx_ret5": 0.33,
-  "idx_ret20": -1.72,
+  "idx_chg": -0.45,
+  "idx_ma20": -0.0177,
+  "idx_ret5": -0.54,
+  "idx_ret20": -0.36,
   "idx_above_ma20": 0,
-  "day_lian_count": 1,
+  "day_lian_count": 2,
   "board": "医药流通",
   "board_zt_n": 1,
   "board_co_zt": 0,
@@ -674,7 +678,7 @@
   "pool_rank_time": 1,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 24,
+  "score": 28,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -705,8 +709,8 @@
     "v": 3
    },
    {
-    "name": "大盘大跌(<-1%)",
-    "v": -6
+    "name": "大盘小跌",
+    "v": -2
    },
    {
     "name": "大盘破20日线",
@@ -745,7 +749,7 @@
   "pos60": 23.5,
   "bias20": -4.2,
   "prev_chg": 0.77,
-  "amount_yi": 13.08,
+  "amount_yi": 4.93,
   "first_time": "10:36:54",
   "first_sec": 38214,
   "seal_fund": 410.6,
@@ -762,11 +766,11 @@
    "SPD概念",
    "体外诊断概念"
   ],
-  "idx_chg": -2.03,
-  "idx_ma20": -0.0406,
-  "idx_ret5": -3.1,
-  "idx_ret20": -5.57,
-  "idx_above_ma20": 0,
+  "idx_chg": 0.81,
+  "idx_ma20": 0.0422,
+  "idx_ret5": 1.64,
+  "idx_ret20": 9.64,
+  "idx_above_ma20": 1,
   "day_lian_count": 2,
   "board": "医药流通",
   "board_zt_n": 2,
@@ -777,7 +781,7 @@
   "pool_rank_time": 2,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 46,
+  "score": 57,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -808,12 +812,8 @@
     "v": 0
    },
    {
-    "name": "大盘大跌(<-1%)",
-    "v": -6
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘红盘",
+    "v": 2
    }
   ],
   "level": "中",
@@ -854,7 +854,7 @@
   "pos60": 29.3,
   "bias20": 6.3,
   "prev_chg": 4.59,
-  "amount_yi": 13.09,
+  "amount_yi": 5.39,
   "first_time": "13:11:45",
   "first_sec": 47505,
   "seal_fund": 4077.3,
@@ -871,22 +871,22 @@
    "SPD概念",
    "体外诊断概念"
   ],
-  "idx_chg": -0.12,
-  "idx_ma20": 0.0094,
-  "idx_ret5": -0.89,
-  "idx_ret20": -1.24,
-  "idx_above_ma20": 1,
+  "idx_chg": -0.9,
+  "idx_ma20": -0.0076,
+  "idx_ret5": -0.25,
+  "idx_ret20": 3.16,
+  "idx_above_ma20": 0,
   "day_lian_count": 5,
   "board": "外资背景",
   "board_zt_n": 1,
   "board_co_zt": 1,
   "board_rank_time": 2,
   "board_rank_fund": 2,
-  "board_rank_amt": 1,
+  "board_rank_amt": 2,
   "pool_rank_time": 4,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 61,
+  "score": 58,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -919,6 +919,10 @@
    {
     "name": "大盘小跌",
     "v": -2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "高",
@@ -959,7 +963,7 @@
   "pos60": 100.0,
   "bias20": 8.9,
   "prev_chg": 0.34,
-  "amount_yi": 13.01,
+  "amount_yi": 2.91,
   "first_time": "10:00:44",
   "first_sec": 36044,
   "seal_fund": 6448.4,
@@ -978,11 +982,11 @@
    "高铁",
    "大飞机"
   ],
-  "idx_chg": 0.31,
-  "idx_ma20": -0.018,
-  "idx_ret5": -2.78,
-  "idx_ret20": -3.46,
-  "idx_above_ma20": 0,
+  "idx_chg": 1.94,
+  "idx_ma20": 0.0069,
+  "idx_ret5": 0.95,
+  "idx_ret20": -0.87,
+  "idx_above_ma20": 1,
   "day_lian_count": 2,
   "board": "通用设备",
   "board_zt_n": 1,
@@ -993,7 +997,7 @@
   "pool_rank_time": 2,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 35,
+  "score": 38,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -1026,10 +1030,6 @@
    {
     "name": "大盘红盘",
     "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
    }
   ],
   "level": "低",
@@ -1064,7 +1064,7 @@
   "pos60": 100.0,
   "bias20": 16.7,
   "prev_chg": 5.25,
-  "amount_yi": 12.99,
+  "amount_yi": 2.43,
   "first_time": "09:30:14",
   "first_sec": 34214,
   "seal_fund": 9483.9,
@@ -1083,11 +1083,11 @@
    "高铁",
    "大飞机"
   ],
-  "idx_chg": -0.82,
-  "idx_ma20": -0.03,
-  "idx_ret5": -0.18,
-  "idx_ret20": -7.24,
-  "idx_above_ma20": 0,
+  "idx_chg": 2.03,
+  "idx_ma20": 0.0077,
+  "idx_ret5": 2.12,
+  "idx_ret20": 1.67,
+  "idx_above_ma20": 1,
   "day_lian_count": 1,
   "board": "通用设备",
   "board_zt_n": 1,
@@ -1098,7 +1098,7 @@
   "pool_rank_time": 1,
   "auction_tag": "大超预期",
   "buy_hint_base": "低吸",
-  "score": 32,
+  "score": 43,
   "scoreDetail": [
    {
     "name": "早秒板(9:35前)",
@@ -1129,12 +1129,8 @@
     "v": -3
    },
    {
-    "name": "大盘小跌",
-    "v": -2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘大涨(≥2%)",
+    "v": 6
    }
   ],
   "level": "低",
@@ -1169,7 +1165,7 @@
   "pos60": 32.7,
   "bias20": -0.0,
   "prev_chg": -3.87,
-  "amount_yi": 12.94,
+  "amount_yi": 1.73,
   "first_time": "11:02:18",
   "first_sec": 39738,
   "seal_fund": 4013.3,
@@ -1188,10 +1184,10 @@
    "高铁",
    "大飞机"
   ],
-  "idx_chg": 1.08,
-  "idx_ma20": 0.0103,
-  "idx_ret5": -0.37,
-  "idx_ret20": -0.66,
+  "idx_chg": 0.08,
+  "idx_ma20": 0.0028,
+  "idx_ret5": 0.25,
+  "idx_ret20": 2.78,
   "idx_above_ma20": 1,
   "day_lian_count": 9,
   "board": "新能源车",
@@ -1276,7 +1272,7 @@
   "pos60": 68.3,
   "bias20": 18.1,
   "prev_chg": 2.75,
-  "amount_yi": 13.11,
+  "amount_yi": 6.86,
   "first_time": "13:05:00",
   "first_sec": 47100,
   "seal_fund": 0,
@@ -1295,11 +1291,11 @@
    "高铁",
    "大飞机"
   ],
-  "idx_chg": -0.15,
-  "idx_ma20": 0.0056,
-  "idx_ret5": -0.36,
-  "idx_ret20": 0.96,
-  "idx_above_ma20": 1,
+  "idx_chg": -0.5,
+  "idx_ma20": -0.0266,
+  "idx_ret5": -1.9,
+  "idx_ret20": -2.87,
+  "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "最近多板",
   "board_zt_n": 3,
@@ -1310,7 +1306,7 @@
   "pool_rank_time": 3,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 48,
+  "score": 45,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -1343,6 +1339,10 @@
    {
     "name": "大盘小跌",
     "v": -2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "中",
@@ -1383,7 +1383,7 @@
   "pos60": 37.5,
   "bias20": 4.4,
   "prev_chg": 0.42,
-  "amount_yi": 13.08,
+  "amount_yi": 4.95,
   "first_time": "14:02:42",
   "first_sec": 50562,
   "seal_fund": 279.2,
@@ -1405,10 +1405,10 @@
    "高端装备",
    "专精特新"
   ],
-  "idx_chg": 3.73,
-  "idx_ma20": 0.0005,
-  "idx_ret5": 2.06,
-  "idx_ret20": 0.21,
+  "idx_chg": -1.77,
+  "idx_ma20": 0.0193,
+  "idx_ret5": 0.08,
+  "idx_ret20": 5.07,
   "idx_above_ma20": 1,
   "day_lian_count": 19,
   "board": "电子",
@@ -1416,11 +1416,11 @@
   "board_co_zt": 5,
   "board_rank_time": 4,
   "board_rank_fund": 4,
-  "board_rank_amt": 3,
+  "board_rank_amt": 4,
   "pool_rank_time": 13,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 53,
+  "score": 41,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -1451,11 +1451,11 @@
     "v": 3
    },
    {
-    "name": "大盘大涨(≥2%)",
-    "v": 6
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
-  "level": "中",
+  "level": "低",
   "auction": "符合预期",
   "buy_point": "观望",
   "buy_reason": "平开+预测分低; 连板概率低, 放弃",
@@ -1493,7 +1493,7 @@
   "pos60": 100.0,
   "bias20": 9.5,
   "prev_chg": 0.59,
-  "amount_yi": 12.91,
+  "amount_yi": 1.21,
   "first_time": "10:07:03",
   "first_sec": 36423,
   "seal_fund": 2916.5,
@@ -1514,10 +1514,10 @@
    "2026中报扭亏",
    "抖音概念(字节概念)"
   ],
-  "idx_chg": 0.18,
-  "idx_ma20": -0.0229,
-  "idx_ret5": -3.02,
-  "idx_ret20": -3.91,
+  "idx_chg": 0.44,
+  "idx_ma20": -0.0127,
+  "idx_ret5": -1.14,
+  "idx_ret20": -1.05,
   "idx_above_ma20": 0,
   "day_lian_count": 1,
   "board": "纸包装",
@@ -1600,7 +1600,7 @@
   "pos60": 100.0,
   "bias20": 10.9,
   "prev_chg": 0.75,
-  "amount_yi": 13.07,
+  "amount_yi": 4.88,
   "first_time": "10:18:18",
   "first_sec": 37098,
   "seal_fund": 12442.5,
@@ -1623,10 +1623,10 @@
    "高端装备",
    "东北振兴"
   ],
-  "idx_chg": -0.43,
-  "idx_ma20": -0.0005,
-  "idx_ret5": -0.2,
-  "idx_ret20": 0.19,
+  "idx_chg": 1.31,
+  "idx_ma20": -0.9902,
+  "idx_ret5": -0.26,
+  "idx_ret20": -99.7,
   "idx_above_ma20": 0,
   "day_lian_count": 1,
   "board": "能源及重型设备",
@@ -1638,7 +1638,7 @@
   "pool_rank_time": 1,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 35,
+  "score": 39,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -1669,8 +1669,8 @@
     "v": 8
    },
    {
-    "name": "大盘小跌",
-    "v": -2
+    "name": "大盘红盘",
+    "v": 2
    },
    {
     "name": "大盘破20日线",
@@ -1709,7 +1709,7 @@
   "pos60": 16.5,
   "bias20": -2.6,
   "prev_chg": 1.75,
-  "amount_yi": 12.94,
+  "amount_yi": 1.76,
   "first_time": "",
   "first_sec": 99999,
   "seal_fund": 0,
@@ -1723,11 +1723,11 @@
    "深圳特区",
    "黄金概念"
   ],
-  "idx_chg": 2.16,
-  "idx_ma20": -0.0079,
-  "idx_ret5": 0.13,
-  "idx_ret20": -4.06,
-  "idx_above_ma20": 0,
+  "idx_chg": -0.25,
+  "idx_ma20": 0.0199,
+  "idx_ret5": 3.8,
+  "idx_ret20": 1.47,
+  "idx_above_ma20": 1,
   "day_lian_count": 3,
   "board": "钟表珠宝",
   "board_zt_n": 1,
@@ -1738,7 +1738,7 @@
   "pool_rank_time": 2,
   "auction_tag": "大超预期",
   "buy_hint_base": "低吸",
-  "score": 56,
+  "score": 51,
   "scoreDetail": [
    {
     "name": "首封时段未知",
@@ -1769,12 +1769,8 @@
     "v": 3
    },
    {
-    "name": "大盘大涨(≥2%)",
-    "v": 6
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘小跌",
+    "v": -2
    }
   ],
   "level": "中",
@@ -1809,7 +1805,7 @@
   "pos60": 18.6,
   "bias20": 1.5,
   "prev_chg": -0.96,
-  "amount_yi": 12.93,
+  "amount_yi": 1.51,
   "first_time": "09:55:00",
   "first_sec": 35700,
   "seal_fund": 0,
@@ -1823,10 +1819,10 @@
    "深圳特区",
    "黄金概念"
   ],
-  "idx_chg": 1.08,
-  "idx_ma20": 0.0103,
-  "idx_ret5": -0.37,
-  "idx_ret20": -0.66,
+  "idx_chg": 0.08,
+  "idx_ma20": 0.0028,
+  "idx_ret5": 0.25,
+  "idx_ret20": 2.78,
   "idx_above_ma20": 1,
   "day_lian_count": 9,
   "board": "股东户数增加",
@@ -1911,7 +1907,7 @@
   "pos60": 100.0,
   "bias20": 8.5,
   "prev_chg": 1.4,
-  "amount_yi": 13.0,
+  "amount_yi": 2.6,
   "first_time": "09:30:00",
   "first_sec": 34200,
   "seal_fund": 910.5,
@@ -1931,10 +1927,10 @@
    "增持计划",
    "2026中报首亏"
   ],
-  "idx_chg": 0.07,
-  "idx_ma20": -0.0012,
-  "idx_ret5": -1.34,
-  "idx_ret20": -0.85,
+  "idx_chg": -1.63,
+  "idx_ma20": -0.9936,
+  "idx_ret5": -0.17,
+  "idx_ret20": -99.71,
   "idx_above_ma20": 0,
   "day_lian_count": 2,
   "board": "风险提示",
@@ -1942,11 +1938,11 @@
   "board_co_zt": 1,
   "board_rank_time": 1,
   "board_rank_fund": 2,
-  "board_rank_amt": 1,
+  "board_rank_amt": 2,
   "pool_rank_time": 1,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 48,
+  "score": 40,
   "scoreDetail": [
    {
     "name": "早秒板(9:35前)",
@@ -1977,15 +1973,15 @@
     "v": 3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    },
    {
     "name": "大盘破20日线",
     "v": -3
    }
   ],
-  "level": "中",
+  "level": "低",
   "auction": "符合预期",
   "buy_point": "观望",
   "buy_reason": "平开+预测分低; 连板概率低, 放弃",
@@ -2017,7 +2013,7 @@
   "pos60": 25.4,
   "bias20": -3.4,
   "prev_chg": -0.93,
-  "amount_yi": 12.92,
+  "amount_yi": 1.35,
   "first_time": "10:33:06",
   "first_sec": 37986,
   "seal_fund": 85.0,
@@ -2037,11 +2033,11 @@
    "增持计划",
    "2026中报首亏"
   ],
-  "idx_chg": -2.03,
-  "idx_ma20": -0.0406,
-  "idx_ret5": -3.1,
-  "idx_ret20": -5.57,
-  "idx_above_ma20": 0,
+  "idx_chg": 0.81,
+  "idx_ma20": 0.0422,
+  "idx_ret5": 1.64,
+  "idx_ret20": 9.64,
+  "idx_above_ma20": 1,
   "day_lian_count": 2,
   "board": "医药流通",
   "board_zt_n": 2,
@@ -2052,7 +2048,7 @@
   "pool_rank_time": 1,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 47,
+  "score": 58,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -2083,15 +2079,11 @@
     "v": 0
    },
    {
-    "name": "大盘大跌(<-1%)",
-    "v": -6
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘红盘",
+    "v": 2
    }
   ],
-  "level": "中",
+  "level": "高",
   "auction": "不及预期",
   "buy_point": "放弃",
   "buy_reason": "低开+预测分低; 走弱确认, 放弃",
@@ -2126,10 +2118,10 @@
   "ret_low": -3.45,
   "is_lian": 0,
   "vol_ratio": 4.57,
-  "pos60": 84.3,
+  "pos60": 86.1,
   "bias20": 9.4,
   "prev_chg": -1.25,
-  "amount_yi": 13.04,
+  "amount_yi": 3.81,
   "first_time": "10:17:33",
   "first_sec": 37053,
   "seal_fund": 1658.0,
@@ -2140,10 +2132,10 @@
    "油气资源",
    "天然气"
   ],
-  "idx_chg": 0.46,
-  "idx_ma20": 0.0003,
-  "idx_ret5": -0.15,
-  "idx_ret20": -2.3,
+  "idx_chg": -1.26,
+  "idx_ma20": 0.0142,
+  "idx_ret5": -0.26,
+  "idx_ret20": 1.83,
   "idx_above_ma20": 1,
   "day_lian_count": 5,
   "board": "油气资源",
@@ -2155,7 +2147,7 @@
   "pool_rank_time": 4,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 70,
+  "score": 50,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -2174,8 +2166,8 @@
     "v": 3
    },
    {
-    "name": "中高位(70-85%)",
-    "v": 2
+    "name": "高位(分位≥85%)",
+    "v": -10
    },
    {
     "name": "乖离8-15%(偏高)",
@@ -2186,14 +2178,14 @@
     "v": 8
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
-  "level": "极高",
+  "level": "中",
   "auction": "不及预期",
-  "buy_point": "低吸",
-  "buy_reason": "低开但预测分高+板块共振; 恐慌低吸博反包, 严格止损",
+  "buy_point": "放弃",
+  "buy_reason": "低开+预测分低; 走弱确认, 放弃",
   "first_time_5m": "",
   "m5_bars": 0,
   "d1_fall_from_high": 3.5,
@@ -2222,7 +2214,7 @@
   "pos60": 83.3,
   "bias20": 5.6,
   "prev_chg": 0.23,
-  "amount_yi": 12.89,
+  "amount_yi": 1.13,
   "first_time": "10:50:48",
   "first_sec": 39048,
   "seal_fund": 3662.1,
@@ -2245,11 +2237,11 @@
    "金属铜",
    "锂矿概念"
   ],
-  "idx_chg": 0.05,
-  "idx_ma20": -0.0219,
-  "idx_ret5": -1.92,
-  "idx_ret20": -3.25,
-  "idx_above_ma20": 0,
+  "idx_chg": -1.61,
+  "idx_ma20": 0.0086,
+  "idx_ret5": 2.57,
+  "idx_ret20": -0.35,
+  "idx_above_ma20": 1,
   "day_lian_count": 3,
   "board": "环保",
   "board_zt_n": 1,
@@ -2260,7 +2252,7 @@
   "pool_rank_time": 2,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 48,
+  "score": 43,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -2291,15 +2283,11 @@
     "v": 0
    },
    {
-    "name": "大盘红盘",
-    "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
-  "level": "中",
+  "level": "低",
   "auction": "符合预期",
   "buy_point": "观望",
   "buy_reason": "平开+预测分低; 连板概率低, 放弃",
@@ -2331,7 +2319,7 @@
   "pos60": 33.7,
   "bias20": 10.4,
   "prev_chg": -1.38,
-  "amount_yi": 12.84,
+  "amount_yi": 0.66,
   "first_time": "09:55:00",
   "first_sec": 35700,
   "seal_fund": 0,
@@ -2354,11 +2342,11 @@
    "金属铜",
    "锂矿概念"
   ],
-  "idx_chg": -0.15,
-  "idx_ma20": 0.0056,
-  "idx_ret5": -0.36,
-  "idx_ret20": 0.96,
-  "idx_above_ma20": 1,
+  "idx_chg": -0.5,
+  "idx_ma20": -0.0266,
+  "idx_ret5": -1.9,
+  "idx_ret20": -2.87,
+  "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "最近多板",
   "board_zt_n": 3,
@@ -2369,7 +2357,7 @@
   "pool_rank_time": 1,
   "auction_tag": "大超预期",
   "buy_hint_base": "半路",
-  "score": 56,
+  "score": 53,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -2402,6 +2390,10 @@
    {
     "name": "大盘小跌",
     "v": -2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "中",
@@ -2442,7 +2434,7 @@
   "pos60": 100.0,
   "bias20": 7.9,
   "prev_chg": -2.23,
-  "amount_yi": 12.98,
+  "amount_yi": 2.21,
   "first_time": "09:35:57",
   "first_sec": 34557,
   "seal_fund": 8221.6,
@@ -2466,10 +2458,10 @@
    "自由贸易港",
    "汽车整车"
   ],
-  "idx_chg": -0.07,
-  "idx_ma20": -0.0126,
-  "idx_ret5": -1.2,
-  "idx_ret20": -2.44,
+  "idx_chg": 0.96,
+  "idx_ma20": -0.9855,
+  "idx_ret5": 1.31,
+  "idx_ret20": -99.71,
   "idx_above_ma20": 0,
   "day_lian_count": 2,
   "board": "综合乘用车",
@@ -2481,7 +2473,7 @@
   "pool_rank_time": 2,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 45,
+  "score": 49,
   "scoreDetail": [
    {
     "name": "早盘(9:35-9:50)",
@@ -2512,8 +2504,8 @@
     "v": 3
    },
    {
-    "name": "大盘小跌",
-    "v": -2
+    "name": "大盘红盘",
+    "v": 2
    },
    {
     "name": "大盘破20日线",
@@ -2552,7 +2544,7 @@
   "pos60": 23.6,
   "bias20": 8.7,
   "prev_chg": 0.36,
-  "amount_yi": 13.04,
+  "amount_yi": 3.7,
   "first_time": "09:55:00",
   "first_sec": 35700,
   "seal_fund": 0,
@@ -2576,11 +2568,11 @@
    "自由贸易港",
    "汽车整车"
   ],
-  "idx_chg": 0.1,
-  "idx_ma20": 0.0095,
-  "idx_ret5": 0.89,
-  "idx_ret20": 0.83,
-  "idx_above_ma20": 1,
+  "idx_chg": -1.16,
+  "idx_ma20": -0.0203,
+  "idx_ret5": -1.81,
+  "idx_ret20": -2.76,
+  "idx_above_ma20": 0,
   "day_lian_count": 2,
   "board": "氢能源",
   "board_zt_n": 2,
@@ -2591,7 +2583,7 @@
   "pool_rank_time": 1,
   "auction_tag": "大超预期",
   "buy_hint_base": "半路",
-  "score": 71,
+  "score": 60,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -2622,11 +2614,15 @@
     "v": 8
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘大跌(<-1%)",
+    "v": -6
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
-  "level": "极高",
+  "level": "高",
   "auction": "大超预期",
   "buy_point": "打板",
   "buy_reason": "高分开盘+预测分高+板块共振; 打回封确认, 切忌追高秒板",
@@ -2646,7 +2642,7 @@
   "d2_open_ret_from_2board": -4.99
  },
  {
-  "pending": 1,
+  "pending": 0,
   "first_src": "5m",
   "code": "000572",
   "name": "海马汽车",
@@ -2655,16 +2651,16 @@
   "buy": 3.5,
   "open": 3.28,
   "close": 3.5,
-  "ret_open": null,
-  "ret_close": null,
-  "ret_high": null,
-  "ret_low": null,
-  "is_lian": null,
+  "ret_open": 1.43,
+  "ret_close": 1.43,
+  "ret_high": 5.14,
+  "ret_low": -2.86,
+  "is_lian": 0,
   "vol_ratio": 1.24,
   "pos60": 48.4,
   "bias20": 20.1,
   "prev_chg": -1.24,
-  "amount_yi": 13.1,
+  "amount_yi": 5.96,
   "first_time": "10:00:00",
   "first_sec": 36000,
   "seal_fund": 0,
@@ -2688,22 +2684,22 @@
    "自由贸易港",
    "汽车整车"
   ],
-  "idx_chg": 0.1,
-  "idx_ma20": 0.0039,
-  "idx_ret5": -0.26,
-  "idx_ret20": 2.43,
-  "idx_above_ma20": 1,
+  "idx_chg": -0.68,
+  "idx_ma20": -0.0365,
+  "idx_ret5": -3.31,
+  "idx_ret20": -4.26,
+  "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "海南自贸",
-  "board_zt_n": 1,
+  "board_zt_n": 2,
   "board_co_zt": 1,
   "board_rank_time": 2,
   "board_rank_fund": 1,
   "board_rank_amt": 1,
   "pool_rank_time": 3,
-  "auction_tag": "待竞价",
-  "buy_hint_base": "待验证",
-  "score": 66,
+  "auction_tag": "符合预期",
+  "buy_hint_base": "低吸",
+  "score": 59,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -2734,15 +2730,18 @@
     "v": 3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘小跌",
+    "v": -2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "高",
-  "auction": "待竞价",
-  "auction_plan": "预测分66(高)，板块联动1只。次日竞价≥5%→打板；3~5%→半路；0~3%→低吸(预测分高可分歧低吸)；低开→仅恐慌低吸博反包,严格止损",
-  "buy_point": "待竞价",
-  "buy_reason": "预测分66(高)，板块联动1只。次日竞价≥5%→打板；3~5%→半路；0~3%→低吸(预测分高可分歧低吸)；低开→仅恐慌低吸博反包,严格止损",
+  "auction": "符合预期",
+  "buy_point": "观望",
+  "buy_reason": "平开+预测分低; 连板概率低, 放弃",
   "first_time_5m": "10:00",
   "first_min": 600,
   "breaks": 0,
@@ -2750,7 +2749,13 @@
   "seal_volx": 0.89,
   "early_ratio": 89.9,
   "sealed_end": 1,
-  "m5_bars": 48
+  "m5_bars": 48,
+  "d1_fall_from_high": 3.5,
+  "d1_amplitude": 8.0,
+  "d1_touch_2board": 0,
+  "d1_sealed_2board": 0,
+  "d1_broken_2board": 0,
+  "d2_open_ret_from_2board": null
  },
  {
   "pending": 0,
@@ -2768,10 +2773,10 @@
   "ret_low": -9.95,
   "is_lian": 0,
   "vol_ratio": 2.92,
-  "pos60": 40.0,
-  "bias20": 1.9,
+  "pos60": 44.3,
+  "bias20": 2.7,
   "prev_chg": -5.02,
-  "amount_yi": 13.03,
+  "amount_yi": 3.5,
   "first_time": "09:30:00",
   "first_sec": 34200,
   "seal_fund": 7492.1,
@@ -2787,10 +2792,10 @@
    "跨境电商",
    "供销社概念"
   ],
-  "idx_chg": -1.59,
-  "idx_ma20": -0.0422,
-  "idx_ret5": -2.74,
-  "idx_ret20": -6.18,
+  "idx_chg": -0.78,
+  "idx_ma20": -0.0077,
+  "idx_ret5": -3.14,
+  "idx_ret20": -0.36,
   "idx_above_ma20": 0,
   "day_lian_count": 2,
   "board": "贸易Ⅱ",
@@ -2802,7 +2807,7 @@
   "pool_rank_time": 1,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 60,
+  "score": 64,
   "scoreDetail": [
    {
     "name": "早秒板(9:35前)",
@@ -2833,8 +2838,8 @@
     "v": 0
    },
    {
-    "name": "大盘大跌(<-1%)",
-    "v": -6
+    "name": "大盘小跌",
+    "v": -2
    },
    {
     "name": "大盘破20日线",
@@ -2861,19 +2866,19 @@
   "name": "北大医药",
   "date": "20261021",
   "limit": 10,
-  "buy": 5.86,
-  "open": 5.36,
-  "close": 5.86,
+  "buy": 5.84,
+  "open": 5.34,
+  "close": 5.84,
   "ret_open": -1.71,
-  "ret_close": -2.73,
-  "ret_high": 0.85,
-  "ret_low": -5.12,
+  "ret_close": -2.74,
+  "ret_high": 0.86,
+  "ret_low": -5.14,
   "is_lian": 0,
   "vol_ratio": 4.72,
   "pos60": 100.0,
   "bias20": 7.6,
   "prev_chg": 0.57,
-  "amount_yi": 13.02,
+  "amount_yi": 3.23,
   "first_time": "13:04:51",
   "first_sec": 47091,
   "seal_fund": 4664.7,
@@ -2889,10 +2894,10 @@
    "西部大开发",
    "成渝特区"
   ],
-  "idx_chg": -0.6,
-  "idx_ma20": -0.0311,
-  "idx_ret5": -1.44,
-  "idx_ret20": -3.91,
+  "idx_chg": -0.26,
+  "idx_ma20": -0.007,
+  "idx_ret5": -0.78,
+  "idx_ret20": -1.39,
   "idx_above_ma20": 0,
   "day_lian_count": 1,
   "board": "化学制剂",
@@ -2954,7 +2959,7 @@
   "d1_touch_2board": 0,
   "d1_sealed_2board": 0,
   "d1_broken_2board": 0,
-  "d2_open_ret_from_2board": -12.04
+  "d2_open_ret_from_2board": -11.74
  },
  {
   "pending": 0,
@@ -2972,10 +2977,10 @@
   "ret_low": -3.7,
   "is_lian": 0,
   "vol_ratio": 2.79,
-  "pos60": 41.6,
+  "pos60": 42.1,
   "bias20": 2.4,
   "prev_chg": 0.0,
-  "amount_yi": 12.94,
+  "amount_yi": 1.69,
   "first_time": "13:00:00",
   "first_sec": 46800,
   "seal_fund": 822.2,
@@ -2991,10 +2996,10 @@
    "西部大开发",
    "成渝特区"
   ],
-  "idx_chg": -0.1,
-  "idx_ma20": 0.0155,
-  "idx_ret5": 5.38,
-  "idx_ret20": -0.7,
+  "idx_chg": -0.08,
+  "idx_ma20": 0.0,
+  "idx_ret5": -2.81,
+  "idx_ret20": 3.95,
   "idx_above_ma20": 1,
   "day_lian_count": 4,
   "board": "化学制剂",
@@ -3076,10 +3081,10 @@
   "ret_low": -2.64,
   "is_lian": 0,
   "vol_ratio": 1.93,
-  "pos60": 74.0,
+  "pos60": 74.9,
   "bias20": 14.2,
   "prev_chg": 3.19,
-  "amount_yi": 13.0,
+  "amount_yi": 2.6,
   "first_time": "13:35:39",
   "first_sec": 48939,
   "seal_fund": 2500.8,
@@ -3095,10 +3100,10 @@
    "西部大开发",
    "成渝特区"
   ],
-  "idx_chg": 1.08,
-  "idx_ma20": 0.0103,
-  "idx_ret5": -0.37,
-  "idx_ret20": -0.66,
+  "idx_chg": 0.08,
+  "idx_ma20": 0.0028,
+  "idx_ret5": 0.25,
+  "idx_ret20": 2.78,
   "idx_above_ma20": 1,
   "day_lian_count": 9,
   "board": "西部大开发",
@@ -3183,7 +3188,7 @@
   "pos60": 91.3,
   "bias20": 9.4,
   "prev_chg": -1.05,
-  "amount_yi": 13.09,
+  "amount_yi": 5.55,
   "first_time": "09:30:00",
   "first_sec": 34200,
   "seal_fund": 15786.1,
@@ -3199,10 +3204,10 @@
    "小盘股",
    "小盘成长"
   ],
-  "idx_chg": -0.07,
-  "idx_ma20": -0.0126,
-  "idx_ret5": -1.2,
-  "idx_ret20": -2.44,
+  "idx_chg": 0.96,
+  "idx_ma20": -0.9855,
+  "idx_ret5": 1.31,
+  "idx_ret20": -99.71,
   "idx_above_ma20": 0,
   "day_lian_count": 2,
   "board": "通信服务",
@@ -3214,7 +3219,7 @@
   "pool_rank_time": 1,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 38,
+  "score": 42,
   "scoreDetail": [
    {
     "name": "早秒板(9:35前)",
@@ -3245,8 +3250,8 @@
     "v": 3
    },
    {
-    "name": "大盘小跌",
-    "v": -2
+    "name": "大盘红盘",
+    "v": 2
    },
    {
     "name": "大盘破20日线",
@@ -3285,7 +3290,7 @@
   "pos60": 28.4,
   "bias20": 0.2,
   "prev_chg": 1.71,
-  "amount_yi": 12.95,
+  "amount_yi": 1.8,
   "first_time": "14:15:39",
   "first_sec": 51339,
   "seal_fund": 3143.7,
@@ -3304,11 +3309,11 @@
    "高市净率",
    "2026中报扭亏"
   ],
-  "idx_chg": 0.1,
-  "idx_ma20": -0.0048,
-  "idx_ret5": 1.05,
-  "idx_ret20": -3.2,
-  "idx_above_ma20": 0,
+  "idx_chg": -0.85,
+  "idx_ma20": 0.0105,
+  "idx_ret5": 0.87,
+  "idx_ret20": -1.19,
+  "idx_above_ma20": 1,
   "day_lian_count": 3,
   "board": "通信",
   "board_zt_n": 2,
@@ -3319,7 +3324,7 @@
   "pool_rank_time": 2,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 65,
+  "score": 64,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -3350,12 +3355,8 @@
     "v": 3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘小跌",
+    "v": -2
    }
   ],
   "level": "高",
@@ -3390,7 +3391,7 @@
   "pos60": 35.5,
   "bias20": 6.9,
   "prev_chg": -1.92,
-  "amount_yi": 12.95,
+  "amount_yi": 1.81,
   "first_time": "09:45:57",
   "first_sec": 35157,
   "seal_fund": 7820.1,
@@ -3409,11 +3410,11 @@
    "高市净率",
    "2026中报扭亏"
   ],
-  "idx_chg": 0.09,
-  "idx_ma20": -0.0183,
-  "idx_ret5": -2.52,
-  "idx_ret20": -3.37,
-  "idx_above_ma20": 0,
+  "idx_chg": -0.41,
+  "idx_ma20": 0.0448,
+  "idx_ret5": 4.18,
+  "idx_ret20": 6.92,
+  "idx_above_ma20": 1,
   "day_lian_count": 1,
   "board": "通信服务",
   "board_zt_n": 1,
@@ -3424,7 +3425,7 @@
   "pool_rank_time": 1,
   "auction_tag": "大超预期",
   "buy_hint_base": "低吸",
-  "score": 62,
+  "score": 61,
   "scoreDetail": [
    {
     "name": "早盘(9:35-9:50)",
@@ -3455,12 +3456,8 @@
     "v": 3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘小跌",
+    "v": -2
    }
   ],
   "level": "高",
@@ -3495,7 +3492,7 @@
   "pos60": 69.7,
   "bias20": 18.8,
   "prev_chg": -5.33,
-  "amount_yi": 13.14,
+  "amount_yi": 8.73,
   "first_time": "09:51:39",
   "first_sec": 35499,
   "seal_fund": 1849.8,
@@ -3514,11 +3511,11 @@
    "高市净率",
    "2026中报扭亏"
   ],
-  "idx_chg": 0.01,
-  "idx_ma20": -0.0378,
-  "idx_ret5": -2.82,
-  "idx_ret20": -4.78,
-  "idx_above_ma20": 0,
+  "idx_chg": 0.4,
+  "idx_ma20": 0.0416,
+  "idx_ret5": 3.41,
+  "idx_ret20": 7.89,
+  "idx_above_ma20": 1,
   "day_lian_count": 3,
   "board": "华为概念",
   "board_zt_n": 1,
@@ -3529,7 +3526,7 @@
   "pool_rank_time": 2,
   "auction_tag": "大超预期",
   "buy_hint_base": "半路",
-  "score": 67,
+  "score": 70,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -3562,13 +3559,9 @@
    {
     "name": "大盘红盘",
     "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
    }
   ],
-  "level": "高",
+  "level": "极高",
   "auction": "大超预期",
   "buy_point": "打板",
   "buy_reason": "高分开盘+预测分高+板块共振; 打回封确认, 切忌追高秒板",
@@ -3606,7 +3599,7 @@
   "pos60": 49.4,
   "bias20": 7.4,
   "prev_chg": -8.6,
-  "amount_yi": 13.08,
+  "amount_yi": 5.06,
   "first_time": "09:48:03",
   "first_sec": 35283,
   "seal_fund": 8274.3,
@@ -3625,10 +3618,10 @@
    "高市净率",
    "2026中报扭亏"
   ],
-  "idx_chg": 1.08,
-  "idx_ma20": 0.0103,
-  "idx_ret5": -0.37,
-  "idx_ret20": -0.66,
+  "idx_chg": 0.08,
+  "idx_ma20": 0.0028,
+  "idx_ret5": 0.25,
+  "idx_ret20": 2.78,
   "idx_above_ma20": 1,
   "day_lian_count": 9,
   "board": "区块链",
@@ -3713,7 +3706,7 @@
   "pos60": 33.1,
   "bias20": -6.1,
   "prev_chg": -1.09,
-  "amount_yi": 13.06,
+  "amount_yi": 4.59,
   "first_time": "10:26:51",
   "first_sec": 37611,
   "seal_fund": 6422.0,
@@ -3728,10 +3721,10 @@
    "小盘股",
    "天然气"
   ],
-  "idx_chg": 0.19,
-  "idx_ma20": -0.028,
-  "idx_ret5": -0.9,
-  "idx_ret20": -5.48,
+  "idx_chg": 0.89,
+  "idx_ma20": -0.0146,
+  "idx_ret5": -3.0,
+  "idx_ret20": -1.32,
   "idx_above_ma20": 0,
   "day_lian_count": 4,
   "board": "2026中报首亏",
@@ -3814,7 +3807,7 @@
   "pos60": 22.5,
   "bias20": -5.3,
   "prev_chg": -4.59,
-  "amount_yi": 12.96,
+  "amount_yi": 1.95,
   "first_time": "09:41:33",
   "first_sec": 34893,
   "seal_fund": 7283.2,
@@ -3829,11 +3822,11 @@
    "小盘股",
    "天然气"
   ],
-  "idx_chg": 0.32,
-  "idx_ma20": -0.0088,
-  "idx_ret5": 0.63,
-  "idx_ret20": -3.59,
-  "idx_above_ma20": 0,
+  "idx_chg": 0.68,
+  "idx_ma20": 0.0318,
+  "idx_ret5": 3.03,
+  "idx_ret20": 1.36,
+  "idx_above_ma20": 1,
   "day_lian_count": 1,
   "board": "燃气Ⅲ",
   "board_zt_n": 1,
@@ -3844,7 +3837,7 @@
   "pool_rank_time": 1,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 54,
+  "score": 57,
   "scoreDetail": [
    {
     "name": "早盘(9:35-9:50)",
@@ -3877,10 +3870,6 @@
    {
     "name": "大盘红盘",
     "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
    }
   ],
   "level": "中",
@@ -3915,7 +3904,7 @@
   "pos60": 41.7,
   "bias20": 6.9,
   "prev_chg": 2.3,
-  "amount_yi": 13.03,
+  "amount_yi": 3.58,
   "first_time": "10:08:18",
   "first_sec": 36498,
   "seal_fund": 10315.5,
@@ -3930,10 +3919,10 @@
    "小盘股",
    "天然气"
   ],
-  "idx_chg": 0.46,
-  "idx_ma20": 0.0003,
-  "idx_ret5": -0.15,
-  "idx_ret20": -2.3,
+  "idx_chg": -1.26,
+  "idx_ma20": 0.0142,
+  "idx_ret5": -0.26,
+  "idx_ret20": 1.83,
   "idx_above_ma20": 1,
   "day_lian_count": 5,
   "board": "油气资源",
@@ -3945,7 +3934,7 @@
   "pool_rank_time": 3,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 66,
+  "score": 58,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -3976,14 +3965,14 @@
     "v": -3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
   "level": "高",
   "auction": "符合预期",
-  "buy_point": "低吸",
-  "buy_reason": "符合预期但预测分高; 分歧低吸, 盯板块联动与封单",
+  "buy_point": "观望",
+  "buy_reason": "平开+预测分低; 连板概率低, 放弃",
   "first_time_5m": "",
   "m5_bars": 0,
   "d1_fall_from_high": 5.1,
@@ -4012,7 +4001,7 @@
   "pos60": 15.5,
   "bias20": -11.8,
   "prev_chg": -8.04,
-  "amount_yi": 13.02,
+  "amount_yi": 3.35,
   "first_time": "13:44:24",
   "first_sec": 49464,
   "seal_fund": 2994.6,
@@ -4027,11 +4016,11 @@
    "小盘股",
    "天然气"
   ],
-  "idx_chg": 0.15,
-  "idx_ma20": -0.0268,
-  "idx_ret5": -1.77,
-  "idx_ret20": -4.29,
-  "idx_above_ma20": 0,
+  "idx_chg": 0.98,
+  "idx_ma20": 0.0454,
+  "idx_ret5": 0.33,
+  "idx_ret20": 9.2,
+  "idx_above_ma20": 1,
   "day_lian_count": 4,
   "board": "私募重仓",
   "board_zt_n": 3,
@@ -4042,7 +4031,7 @@
   "pool_rank_time": 3,
   "auction_tag": "超预期",
   "buy_hint_base": "半路",
-  "score": 60,
+  "score": 63,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -4075,10 +4064,6 @@
    {
     "name": "大盘红盘",
     "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
    }
   ],
   "level": "高",
@@ -4119,7 +4104,7 @@
   "pos60": 28.9,
   "bias20": 3.5,
   "prev_chg": 0.66,
-  "amount_yi": 13.1,
+  "amount_yi": 5.88,
   "first_time": "13:00:00",
   "first_sec": 46800,
   "seal_fund": 4570.6,
@@ -4146,10 +4131,10 @@
    "智算中心（AIDC）",
    "数据中心"
   ],
-  "idx_chg": 3.73,
-  "idx_ma20": 0.0005,
-  "idx_ret5": 2.06,
-  "idx_ret20": 0.21,
+  "idx_chg": -1.77,
+  "idx_ma20": 0.0193,
+  "idx_ret5": 0.08,
+  "idx_ret20": 5.07,
   "idx_above_ma20": 1,
   "day_lian_count": 19,
   "board": "数据中心",
@@ -4161,7 +4146,7 @@
   "pool_rank_time": 6,
   "auction_tag": "超预期",
   "buy_hint_base": "半路",
-  "score": 74,
+  "score": 62,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -4192,11 +4177,11 @@
     "v": 3
    },
    {
-    "name": "大盘大涨(≥2%)",
-    "v": 6
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
-  "level": "极高",
+  "level": "高",
   "auction": "超预期",
   "buy_point": "半路",
   "buy_reason": "超预期+预测分高; 等回踩不破开盘价半路介入, 冲高不追",
@@ -4234,7 +4219,7 @@
   "pos60": 100.0,
   "bias20": 4.8,
   "prev_chg": 0,
-  "amount_yi": 13.03,
+  "amount_yi": 3.55,
   "first_time": "09:50:27",
   "first_sec": 35427,
   "seal_fund": 4210.8,
@@ -4249,11 +4234,11 @@
    "文娱消费",
    "风险提示"
   ],
-  "idx_chg": -0.97,
-  "idx_ma20": 0.0022,
-  "idx_ret5": 0.74,
-  "idx_ret20": 1.62,
-  "idx_above_ma20": 1,
+  "idx_chg": -0.09,
+  "idx_ma20": -0.9951,
+  "idx_ret5": 1.57,
+  "idx_ret20": -99.7,
+  "idx_above_ma20": 0,
   "day_lian_count": 5,
   "board": "西部大开发",
   "board_zt_n": 2,
@@ -4264,7 +4249,7 @@
   "pool_rank_time": 5,
   "auction_tag": "大超预期",
   "buy_hint_base": "半路",
-  "score": 64,
+  "score": 61,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -4297,6 +4282,10 @@
    {
     "name": "大盘小跌",
     "v": -2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "高",
@@ -4331,7 +4320,7 @@
   "pos60": 22.5,
   "bias20": 11.1,
   "prev_chg": 0.54,
-  "amount_yi": 13.03,
+  "amount_yi": 3.38,
   "first_time": "10:10:00",
   "first_sec": 36600,
   "seal_fund": 0,
@@ -4346,11 +4335,11 @@
    "文娱消费",
    "风险提示"
   ],
-  "idx_chg": 0.49,
-  "idx_ma20": 0.015,
-  "idx_ret5": -0.31,
-  "idx_ret20": -0.09,
-  "idx_above_ma20": 1,
+  "idx_chg": 0.08,
+  "idx_ma20": -0.0083,
+  "idx_ret5": -0.08,
+  "idx_ret20": 2.54,
+  "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "西部大开发",
   "board_zt_n": 1,
@@ -4361,7 +4350,7 @@
   "pool_rank_time": 2,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 70,
+  "score": 67,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -4394,9 +4383,13 @@
    {
     "name": "大盘红盘",
     "v": 2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
-  "level": "极高",
+  "level": "高",
   "auction": "符合预期",
   "buy_point": "低吸",
   "buy_reason": "符合预期但预测分高; 分歧低吸, 盯板块联动与封单",
@@ -4431,10 +4424,10 @@
   "ret_low": -3.42,
   "is_lian": 0,
   "vol_ratio": 1.99,
-  "pos60": 48.4,
-  "bias20": 6.9,
+  "pos60": 48.6,
+  "bias20": 7.0,
   "prev_chg": 3.91,
-  "amount_yi": 13.25,
+  "amount_yi": 21.02,
   "first_time": "",
   "first_sec": 99999,
   "seal_fund": 0,
@@ -4475,11 +4468,11 @@
    "新能源车",
    "AI语料"
   ],
-  "idx_chg": 0.1,
-  "idx_ma20": -0.0048,
-  "idx_ret5": 1.05,
-  "idx_ret20": -3.2,
-  "idx_above_ma20": 0,
+  "idx_chg": -0.85,
+  "idx_ma20": 0.0105,
+  "idx_ret5": 0.87,
+  "idx_ret20": -1.19,
+  "idx_above_ma20": 1,
   "day_lian_count": 3,
   "board": "百度概念",
   "board_zt_n": 2,
@@ -4490,7 +4483,7 @@
   "pool_rank_time": 3,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 72,
+  "score": 71,
   "scoreDetail": [
    {
     "name": "首封时段未知",
@@ -4521,12 +4514,8 @@
     "v": 3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘小跌",
+    "v": -2
    }
   ],
   "level": "极高",
@@ -4558,10 +4547,10 @@
   "ret_low": -2.05,
   "is_lian": 0,
   "vol_ratio": 1.8,
-  "pos60": 61.5,
+  "pos60": 61.7,
   "bias20": 10.5,
   "prev_chg": 3.36,
-  "amount_yi": 13.27,
+  "amount_yi": 24.97,
   "first_time": "09:40:00",
   "first_sec": 34800,
   "seal_fund": 0,
@@ -4602,10 +4591,10 @@
    "新能源车",
    "AI语料"
   ],
-  "idx_chg": -0.1,
-  "idx_ma20": 0.0155,
-  "idx_ret5": 5.38,
-  "idx_ret20": -0.7,
+  "idx_chg": -0.08,
+  "idx_ma20": 0.0,
+  "idx_ret5": -2.81,
+  "idx_ret20": 3.95,
   "idx_above_ma20": 1,
   "day_lian_count": 4,
   "board": "2026中报预减",
@@ -4687,10 +4676,10 @@
   "ret_low": 0.43,
   "is_lian": 0,
   "vol_ratio": 0.74,
-  "pos60": 85.4,
+  "pos60": 85.7,
   "bias20": 15.7,
   "prev_chg": -8.06,
-  "amount_yi": 13.25,
+  "amount_yi": 20.5,
   "first_time": "09:45:00",
   "first_sec": 35100,
   "seal_fund": 0,
@@ -4731,10 +4720,10 @@
    "新能源车",
    "AI语料"
   ],
-  "idx_chg": 1.08,
-  "idx_ma20": 0.0103,
-  "idx_ret5": -0.37,
-  "idx_ret20": -0.66,
+  "idx_chg": 0.08,
+  "idx_ma20": 0.0028,
+  "idx_ret5": 0.25,
+  "idx_ret20": 2.78,
   "idx_above_ma20": 1,
   "day_lian_count": 9,
   "board": "新能源车",
@@ -4801,6 +4790,134 @@
   "d2_open_ret_from_2board": -8.11
  },
  {
+  "pending": 1,
+  "first_src": "5m",
+  "code": "002131",
+  "name": "利欧股份",
+  "date": "20261221",
+  "limit": 10,
+  "buy": 4.35,
+  "open": 3.94,
+  "close": 4.35,
+  "ret_open": null,
+  "ret_close": null,
+  "ret_high": null,
+  "ret_low": null,
+  "is_lian": null,
+  "vol_ratio": 1.55,
+  "pos60": 56.0,
+  "bias20": 5.6,
+  "prev_chg": -1.74,
+  "amount_yi": 20.91,
+  "first_time": "11:20:00",
+  "first_sec": 40800,
+  "seal_fund": 0,
+  "boards": [
+   "传媒",
+   "营销代理",
+   "广告营销",
+   "百度概念",
+   "小米概念",
+   "区块链",
+   "AI智能体",
+   "人工智能",
+   "海绵城市",
+   "中证500",
+   "基因测序",
+   "华为概念",
+   "水利建设",
+   "长江三角",
+   "核能核电",
+   "深成500",
+   "创投",
+   "互联网服务",
+   "2026中报预减",
+   "股东户数增加",
+   "股权分散",
+   "破增发价股",
+   "中盘成长",
+   "中盘股",
+   "AI应用",
+   "小红书概念",
+   "液冷服务器",
+   "AIGC概念",
+   "IGBT概念",
+   "快手概念",
+   "第三代半导体",
+   "网红经济",
+   "抖音概念(字节概念)",
+   "新能源车",
+   "AI语料"
+  ],
+  "idx_chg": 0.6,
+  "idx_ma20": -0.0286,
+  "idx_ret5": -1.59,
+  "idx_ret20": -4.62,
+  "idx_above_ma20": 0,
+  "day_lian_count": 4,
+  "board": "百度概念",
+  "board_zt_n": 1,
+  "board_co_zt": 2,
+  "board_rank_time": 3,
+  "board_rank_fund": 1,
+  "board_rank_amt": 1,
+  "pool_rank_time": 4,
+  "auction_tag": "待竞价",
+  "buy_hint_base": "待验证",
+  "score": 63,
+  "scoreDetail": [
+   {
+    "name": "封板偏晚(10:30后)",
+    "v": -6
+   },
+   {
+    "name": "封单未知",
+    "v": 0
+   },
+   {
+    "name": "板块2-3只联动",
+    "v": 3
+   },
+   {
+    "name": "板块前排",
+    "v": 3
+   },
+   {
+    "name": "中位(40-70%)最佳",
+    "v": 8
+   },
+   {
+    "name": "乖离温和(0-8%)",
+    "v": 3
+   },
+   {
+    "name": "量比1-2",
+    "v": 3
+   },
+   {
+    "name": "大盘红盘",
+    "v": 2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
+   }
+  ],
+  "level": "高",
+  "auction": "待竞价",
+  "auction_plan": "预测分63(高)，板块联动2只。次日竞价≥5%→打板；3~5%→半路；0~3%→观望(该档二板炸板64%)；低开→放弃(低开组二板炸板100%)",
+  "buy_point": "待竞价",
+  "buy_reason": "预测分63(高)，板块联动2只。次日竞价≥5%→打板；3~5%→半路；0~3%→观望(该档二板炸板64%)；低开→放弃(低开组二板炸板100%)",
+  "first_time_5m": "11:20",
+  "first_min": 680,
+  "breaks": 0,
+  "hold_ratio": 100.0,
+  "seal_volx": 22.87,
+  "early_ratio": 32.6,
+  "sealed_end": 1,
+  "m5_bars": 48
+ },
+ {
   "pending": 0,
   "first_src": "tdx",
   "code": "002178",
@@ -4819,7 +4936,7 @@
   "pos60": 100.0,
   "bias20": 7.8,
   "prev_chg": -0.22,
-  "amount_yi": 12.98,
+  "amount_yi": 2.28,
   "first_time": "09:33:48",
   "first_sec": 34428,
   "seal_fund": 725.5,
@@ -4843,11 +4960,11 @@
    "智能医疗",
    "数据中心"
   ],
-  "idx_chg": 0.97,
-  "idx_ma20": 0.007,
-  "idx_ret5": 1.66,
-  "idx_ret20": 1.75,
-  "idx_above_ma20": 1,
+  "idx_chg": 0.26,
+  "idx_ma20": -0.0013,
+  "idx_ret5": -1.03,
+  "idx_ret20": 1.5,
+  "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "长江三角",
   "board_zt_n": 1,
@@ -4858,7 +4975,7 @@
   "pool_rank_time": 2,
   "auction_tag": "超预期",
   "buy_hint_base": "半路",
-  "score": 62,
+  "score": 59,
   "scoreDetail": [
    {
     "name": "早秒板(9:35前)",
@@ -4891,6 +5008,10 @@
    {
     "name": "大盘红盘",
     "v": 2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "高",
@@ -4925,7 +5046,7 @@
   "pos60": 78.4,
   "bias20": 7.2,
   "prev_chg": -1.22,
-  "amount_yi": 12.96,
+  "amount_yi": 1.94,
   "first_time": "09:34:51",
   "first_sec": 34491,
   "seal_fund": 5973.3,
@@ -4949,10 +5070,10 @@
    "智能医疗",
    "数据中心"
   ],
-  "idx_chg": 0.19,
-  "idx_ma20": -0.028,
-  "idx_ret5": -0.9,
-  "idx_ret20": -5.48,
+  "idx_chg": 0.89,
+  "idx_ma20": -0.0146,
+  "idx_ret5": -3.0,
+  "idx_ret20": -1.32,
   "idx_above_ma20": 0,
   "day_lian_count": 4,
   "board": "2026中报首亏",
@@ -5035,7 +5156,7 @@
   "pos60": 52.3,
   "bias20": 7.5,
   "prev_chg": 0.97,
-  "amount_yi": 13.02,
+  "amount_yi": 3.32,
   "first_time": "09:35:30",
   "first_sec": 34530,
   "seal_fund": 3928.5,
@@ -5064,10 +5185,10 @@
    "高端装备",
    "商业航天"
   ],
-  "idx_chg": 0.46,
-  "idx_ma20": 0.0003,
-  "idx_ret5": -0.15,
-  "idx_ret20": -2.3,
+  "idx_chg": -1.26,
+  "idx_ma20": 0.0142,
+  "idx_ret5": -0.26,
+  "idx_ret20": 1.83,
   "idx_above_ma20": 1,
   "day_lian_count": 5,
   "board": "油气资源",
@@ -5079,7 +5200,7 @@
   "pool_rank_time": 2,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 88,
+  "score": 80,
   "scoreDetail": [
    {
     "name": "早盘(9:35-9:50)",
@@ -5110,8 +5231,8 @@
     "v": 8
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
   "level": "极高",
@@ -5146,7 +5267,7 @@
   "pos60": 100.0,
   "bias20": 8.6,
   "prev_chg": 1.81,
-  "amount_yi": 12.94,
+  "amount_yi": 1.61,
   "first_time": "09:54:42",
   "first_sec": 35682,
   "seal_fund": 7476.2,
@@ -5175,11 +5296,11 @@
    "汽车电子",
    "车联网(车路云)"
   ],
-  "idx_chg": 0.06,
-  "idx_ma20": 0.0067,
-  "idx_ret5": 2.27,
-  "idx_ret20": 1.61,
-  "idx_above_ma20": 1,
+  "idx_chg": -0.17,
+  "idx_ma20": -0.0037,
+  "idx_ret5": -0.95,
+  "idx_ret20": 1.06,
+  "idx_above_ma20": 0,
   "day_lian_count": 2,
   "board": "通信设备",
   "board_zt_n": 1,
@@ -5190,7 +5311,7 @@
   "pool_rank_time": 1,
   "auction_tag": "超预期",
   "buy_hint_base": "低吸",
-  "score": 38,
+  "score": 31,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -5221,8 +5342,12 @@
     "v": 0
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘小跌",
+    "v": -2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "低",
@@ -5257,7 +5382,7 @@
   "pos60": 50.0,
   "bias20": 3.2,
   "prev_chg": 0.5,
-  "amount_yi": 12.92,
+  "amount_yi": 1.32,
   "first_time": "09:40:09",
   "first_sec": 34809,
   "seal_fund": 6278.6,
@@ -5286,10 +5411,10 @@
    "汽车电子",
    "车联网(车路云)"
   ],
-  "idx_chg": 0.12,
-  "idx_ma20": -0.0272,
-  "idx_ret5": -1.72,
-  "idx_ret20": -3.86,
+  "idx_chg": -1.8,
+  "idx_ma20": -0.0051,
+  "idx_ret5": -1.12,
+  "idx_ret20": -1.39,
   "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "破增发价股",
@@ -5301,7 +5426,7 @@
   "pool_rank_time": 1,
   "auction_tag": "大超预期",
   "buy_hint_base": "半路",
-  "score": 81,
+  "score": 73,
   "scoreDetail": [
    {
     "name": "早盘(9:35-9:50)",
@@ -5332,8 +5457,8 @@
     "v": 3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    },
    {
     "name": "大盘破20日线",
@@ -5372,7 +5497,7 @@
   "pos60": 57.9,
   "bias20": 4.6,
   "prev_chg": 4.01,
-  "amount_yi": 13.01,
+  "amount_yi": 2.71,
   "first_time": "10:52:03",
   "first_sec": 39123,
   "seal_fund": 418.8,
@@ -5401,11 +5526,11 @@
    "汽车电子",
    "车联网(车路云)"
   ],
-  "idx_chg": 0.1,
-  "idx_ma20": -0.0048,
-  "idx_ret5": 1.05,
-  "idx_ret20": -3.2,
-  "idx_above_ma20": 0,
+  "idx_chg": -0.85,
+  "idx_ma20": 0.0105,
+  "idx_ret5": 0.87,
+  "idx_ret20": -1.19,
+  "idx_above_ma20": 1,
   "day_lian_count": 3,
   "board": "通信",
   "board_zt_n": 2,
@@ -5416,7 +5541,7 @@
   "pool_rank_time": 1,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 57,
+  "score": 56,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -5447,12 +5572,8 @@
     "v": 3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘小跌",
+    "v": -2
    }
   ],
   "level": "中",
@@ -5487,7 +5608,7 @@
   "pos60": 70.4,
   "bias20": 9.1,
   "prev_chg": 0.36,
-  "amount_yi": 13.03,
+  "amount_yi": 3.36,
   "first_time": "10:08:54",
   "first_sec": 36534,
   "seal_fund": 3494.8,
@@ -5516,11 +5637,11 @@
    "汽车电子",
    "车联网(车路云)"
   ],
-  "idx_chg": 0.08,
-  "idx_ma20": -0.0062,
-  "idx_ret5": 1.54,
-  "idx_ret20": -3.61,
-  "idx_above_ma20": 0,
+  "idx_chg": -0.25,
+  "idx_ma20": 0.0285,
+  "idx_ret5": 0.76,
+  "idx_ret20": 2.51,
+  "idx_above_ma20": 1,
   "day_lian_count": 4,
   "board": "智能家居",
   "board_zt_n": 2,
@@ -5531,7 +5652,7 @@
   "pool_rank_time": 1,
   "auction_tag": "大超预期",
   "buy_hint_base": "半路",
-  "score": 66,
+  "score": 65,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -5562,12 +5683,8 @@
     "v": 3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘小跌",
+    "v": -2
    }
   ],
   "level": "高",
@@ -5602,7 +5719,7 @@
   "pos60": 85.2,
   "bias20": 4.5,
   "prev_chg": -2.99,
-  "amount_yi": 12.79,
+  "amount_yi": 0.48,
   "first_time": "09:25:00",
   "first_sec": 33900,
   "seal_fund": 49606.7,
@@ -5620,11 +5737,11 @@
    "破发股",
    "低空经济"
   ],
-  "idx_chg": -0.28,
-  "idx_ma20": -0.0194,
-  "idx_ret5": -2.14,
-  "idx_ret20": -2.2,
-  "idx_above_ma20": 0,
+  "idx_chg": -1.31,
+  "idx_ma20": 0.0276,
+  "idx_ret5": 2.12,
+  "idx_ret20": 6.55,
+  "idx_above_ma20": 1,
   "day_lian_count": 1,
   "board": "综合Ⅱ",
   "board_zt_n": 1,
@@ -5635,7 +5752,7 @@
   "pool_rank_time": 1,
   "auction_tag": "大超预期",
   "buy_hint_base": "低吸",
-  "score": 41,
+  "score": 40,
   "scoreDetail": [
    {
     "name": "秒板(9:25-9:35)",
@@ -5666,26 +5783,16 @@
     "v": -3
    },
    {
-    "name": "大盘小跌",
-    "v": -2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
   "level": "低",
   "auction": "一字/接近涨停",
   "buy_point": "无法买入(一字板)",
   "buy_reason": "竞价一字封死, 只能等开板或次日; 追高风险极大",
-  "first_time_5m": "13:50",
-  "first_min": 830,
-  "breaks": 0,
-  "hold_ratio": 100.0,
-  "seal_volx": 0,
-  "early_ratio": 28.1,
-  "sealed_end": 1,
-  "m5_bars": 15,
+  "first_time_5m": "",
+  "m5_bars": 0,
   "d1_fall_from_high": 18.0,
   "d1_amplitude": 19.9,
   "d1_touch_2board": 1,
@@ -5712,7 +5819,7 @@
   "pos60": 87.4,
   "bias20": 7.9,
   "prev_chg": 5.11,
-  "amount_yi": 13.14,
+  "amount_yi": 8.7,
   "first_time": "09:54:06",
   "first_sec": 35646,
   "seal_fund": 14478.1,
@@ -5734,11 +5841,11 @@
    "2026中报预减",
    "碳交易"
   ],
-  "idx_chg": 0.1,
-  "idx_ma20": -0.0219,
-  "idx_ret5": -0.77,
-  "idx_ret20": -3.35,
-  "idx_above_ma20": 0,
+  "idx_chg": -1.36,
+  "idx_ma20": 0.0066,
+  "idx_ret5": 1.94,
+  "idx_ret20": 1.04,
+  "idx_above_ma20": 1,
   "day_lian_count": 4,
   "board": "环保",
   "board_zt_n": 1,
@@ -5749,7 +5856,7 @@
   "pool_rank_time": 1,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 38,
+  "score": 33,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -5780,12 +5887,8 @@
     "v": 0
    },
    {
-    "name": "大盘红盘",
-    "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
   "level": "低",
@@ -5820,7 +5923,7 @@
   "pos60": 58.0,
   "bias20": 11.0,
   "prev_chg": 1.69,
-  "amount_yi": 13.14,
+  "amount_yi": 8.66,
   "first_time": "10:18:33",
   "first_sec": 37113,
   "seal_fund": 9789.8,
@@ -5842,10 +5945,10 @@
    "2026中报预减",
    "碳交易"
   ],
-  "idx_chg": -0.1,
-  "idx_ma20": 0.0155,
-  "idx_ret5": 5.38,
-  "idx_ret20": -0.7,
+  "idx_chg": -0.08,
+  "idx_ma20": 0.0,
+  "idx_ret5": -2.81,
+  "idx_ret20": 3.95,
   "idx_above_ma20": 1,
   "day_lian_count": 4,
   "board": "光刻机",
@@ -5930,7 +6033,7 @@
   "pos60": 61.7,
   "bias20": 2.7,
   "prev_chg": 0.68,
-  "amount_yi": 13.02,
+  "amount_yi": 3.05,
   "first_time": "09:35:03",
   "first_sec": 34503,
   "seal_fund": 4822.2,
@@ -5954,10 +6057,10 @@
    "智能医疗",
    "内贸流通"
   ],
-  "idx_chg": 0.94,
+  "idx_chg": 0.79,
   "idx_ma20": -0.0026,
-  "idx_ret5": 0.61,
-  "idx_ret20": 0.17,
+  "idx_ret5": -0.35,
+  "idx_ret20": 2.6,
   "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "医药流通",
@@ -6040,7 +6143,7 @@
   "pos60": 83.3,
   "bias20": 9.7,
   "prev_chg": 4.85,
-  "amount_yi": 12.98,
+  "amount_yi": 2.31,
   "first_time": "09:31:06",
   "first_sec": 34266,
   "seal_fund": 4872.3,
@@ -6056,10 +6159,10 @@
    "一带一路",
    "物联网"
   ],
-  "idx_chg": 0.46,
-  "idx_ma20": 0.0003,
-  "idx_ret5": -0.15,
-  "idx_ret20": -2.3,
+  "idx_chg": -1.26,
+  "idx_ma20": 0.0142,
+  "idx_ret5": -0.26,
+  "idx_ret20": 1.83,
   "idx_above_ma20": 1,
   "day_lian_count": 5,
   "board": "中俄贸易概念",
@@ -6071,7 +6174,7 @@
   "pool_rank_time": 1,
   "auction_tag": "大超预期",
   "buy_hint_base": "半路",
-  "score": 74,
+  "score": 66,
   "scoreDetail": [
    {
     "name": "早秒板(9:35前)",
@@ -6102,11 +6205,11 @@
     "v": 0
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
-  "level": "极高",
+  "level": "高",
   "auction": "大超预期",
   "buy_point": "打板",
   "buy_reason": "高分开盘+预测分高+板块共振; 打回封确认, 切忌追高秒板",
@@ -6138,7 +6241,7 @@
   "pos60": 100.0,
   "bias20": 13.7,
   "prev_chg": 0.48,
-  "amount_yi": 13.02,
+  "amount_yi": 3.07,
   "first_time": "10:10:48",
   "first_sec": 36648,
   "seal_fund": 2403.2,
@@ -6156,10 +6259,10 @@
    "私募重仓",
    "新能源"
   ],
-  "idx_chg": 0.94,
+  "idx_chg": 0.79,
   "idx_ma20": -0.0026,
-  "idx_ret5": 0.61,
-  "idx_ret20": 0.17,
+  "idx_ret5": -0.35,
+  "idx_ret20": 2.6,
   "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "光伏辅材",
@@ -6242,7 +6345,7 @@
   "pos60": 77.6,
   "bias20": 9.3,
   "prev_chg": 0.63,
-  "amount_yi": 12.98,
+  "amount_yi": 2.27,
   "first_time": "14:28:45",
   "first_sec": 52125,
   "seal_fund": 8356.4,
@@ -6260,11 +6363,11 @@
    "私募重仓",
    "新能源"
   ],
-  "idx_chg": 0.1,
-  "idx_ma20": -0.0219,
-  "idx_ret5": -0.77,
-  "idx_ret20": -3.35,
-  "idx_above_ma20": 0,
+  "idx_chg": -1.36,
+  "idx_ma20": 0.0066,
+  "idx_ret5": 1.94,
+  "idx_ret20": 1.04,
+  "idx_above_ma20": 1,
   "day_lian_count": 4,
   "board": "光伏辅材",
   "board_zt_n": 1,
@@ -6275,7 +6378,7 @@
   "pool_rank_time": 4,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 42,
+  "score": 37,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -6306,12 +6409,8 @@
     "v": 3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
   "level": "低",
@@ -6346,7 +6445,7 @@
   "pos60": 66.7,
   "bias20": 2.3,
   "prev_chg": -0.93,
-  "amount_yi": 12.98,
+  "amount_yi": 2.32,
   "first_time": "13:19:18",
   "first_sec": 47958,
   "seal_fund": 4279.0,
@@ -6364,11 +6463,11 @@
    "私募重仓",
    "新能源"
   ],
-  "idx_chg": -1.33,
-  "idx_ma20": -0.0382,
-  "idx_ret5": -2.33,
-  "idx_ret20": -7.64,
-  "idx_above_ma20": 0,
+  "idx_chg": 1.5,
+  "idx_ma20": 0.0009,
+  "idx_ret5": 0.26,
+  "idx_ret20": -0.1,
+  "idx_above_ma20": 1,
   "day_lian_count": 1,
   "board": "光伏辅材",
   "board_zt_n": 1,
@@ -6379,7 +6478,7 @@
   "pool_rank_time": 1,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 49,
+  "score": 60,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -6410,15 +6509,11 @@
     "v": 3
    },
    {
-    "name": "大盘大跌(<-1%)",
-    "v": -6
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘红盘",
+    "v": 2
    }
   ],
-  "level": "中",
+  "level": "高",
   "auction": "不及预期",
   "buy_point": "放弃",
   "buy_reason": "低开+预测分低; 走弱确认, 放弃",
@@ -6450,7 +6545,7 @@
   "pos60": 76.3,
   "bias20": 5.8,
   "prev_chg": -4.36,
-  "amount_yi": 12.94,
+  "amount_yi": 1.66,
   "first_time": "09:32:27",
   "first_sec": 34347,
   "seal_fund": 5866.5,
@@ -6468,11 +6563,11 @@
    "私募重仓",
    "新能源"
   ],
-  "idx_chg": 1.08,
-  "idx_ma20": -0.0262,
-  "idx_ret5": -1.61,
-  "idx_ret20": -4.85,
-  "idx_above_ma20": 0,
+  "idx_chg": -0.86,
+  "idx_ma20": 0.0054,
+  "idx_ret5": 2.12,
+  "idx_ret20": 2.12,
+  "idx_above_ma20": 1,
   "day_lian_count": 1,
   "board": "光伏辅材",
   "board_zt_n": 1,
@@ -6483,7 +6578,7 @@
   "pool_rank_time": 1,
   "auction_tag": "大超预期",
   "buy_hint_base": "低吸",
-  "score": 59,
+  "score": 58,
   "scoreDetail": [
    {
     "name": "早秒板(9:35前)",
@@ -6514,12 +6609,8 @@
     "v": -3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘小跌",
+    "v": -2
    }
   ],
   "level": "高",
@@ -6554,7 +6645,7 @@
   "pos60": 28.0,
   "bias20": -5.5,
   "prev_chg": -2.03,
-  "amount_yi": 12.97,
+  "amount_yi": 2.26,
   "first_time": "13:07:03",
   "first_sec": 47223,
   "seal_fund": 4643.2,
@@ -6572,11 +6663,11 @@
    "私募重仓",
    "新能源"
   ],
-  "idx_chg": 0.15,
-  "idx_ma20": -0.0268,
-  "idx_ret5": -1.77,
-  "idx_ret20": -4.29,
-  "idx_above_ma20": 0,
+  "idx_chg": 0.98,
+  "idx_ma20": 0.0454,
+  "idx_ret5": 0.33,
+  "idx_ret20": 9.2,
+  "idx_above_ma20": 1,
   "day_lian_count": 4,
   "board": "私募重仓",
   "board_zt_n": 3,
@@ -6587,7 +6678,7 @@
   "pool_rank_time": 1,
   "auction_tag": "大超预期",
   "buy_hint_base": "半路",
-  "score": 55,
+  "score": 58,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -6620,16 +6711,12 @@
    {
     "name": "大盘红盘",
     "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
    }
   ],
-  "level": "中",
+  "level": "高",
   "auction": "大超预期",
-  "buy_point": "半路",
-  "buy_reason": "大高开但预测分一般; 观察回踩均价线承接, 半路参与, 破位即走",
+  "buy_point": "打板",
+  "buy_reason": "高分开盘+预测分高+板块共振; 打回封确认, 切忌追高秒板",
   "first_time_5m": "13:10",
   "first_min": 790,
   "breaks": 0,
@@ -6664,7 +6751,7 @@
   "pos60": 43.2,
   "bias20": 6.9,
   "prev_chg": 5.6,
-  "amount_yi": 13.03,
+  "amount_yi": 3.71,
   "first_time": "09:55:00",
   "first_sec": 35700,
   "seal_fund": 0,
@@ -6682,11 +6769,11 @@
    "私募重仓",
    "新能源"
   ],
-  "idx_chg": -0.65,
-  "idx_ma20": 0.0084,
-  "idx_ret5": 0.29,
-  "idx_ret20": -0.14,
-  "idx_above_ma20": 1,
+  "idx_chg": 0.08,
+  "idx_ma20": -0.0087,
+  "idx_ret5": -0.74,
+  "idx_ret20": 0.25,
+  "idx_above_ma20": 0,
   "day_lian_count": 2,
   "board": "光伏辅材",
   "board_zt_n": 1,
@@ -6697,7 +6784,7 @@
   "pool_rank_time": 2,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 60,
+  "score": 61,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -6728,8 +6815,12 @@
     "v": 3
    },
    {
-    "name": "大盘小跌",
-    "v": -2
+    "name": "大盘红盘",
+    "v": 2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "高",
@@ -6770,7 +6861,7 @@
   "pos60": 100.0,
   "bias20": 4.8,
   "prev_chg": 0,
-  "amount_yi": 13.03,
+  "amount_yi": 3.52,
   "first_time": "09:30:15",
   "first_sec": 34215,
   "seal_fund": 5945.3,
@@ -6794,11 +6885,11 @@
    "超跌股",
    "破增发价股"
   ],
-  "idx_chg": -0.97,
-  "idx_ma20": 0.0022,
-  "idx_ret5": 0.74,
-  "idx_ret20": 1.62,
-  "idx_above_ma20": 1,
+  "idx_chg": -0.09,
+  "idx_ma20": -0.9951,
+  "idx_ret5": 1.57,
+  "idx_ret20": -99.7,
+  "idx_above_ma20": 0,
   "day_lian_count": 5,
   "board": "锂电池概念",
   "board_zt_n": 2,
@@ -6809,7 +6900,7 @@
   "pool_rank_time": 2,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 66,
+  "score": 63,
   "scoreDetail": [
    {
     "name": "早秒板(9:35前)",
@@ -6842,6 +6933,10 @@
    {
     "name": "大盘小跌",
     "v": -2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "高",
@@ -6876,7 +6971,7 @@
   "pos60": 61.9,
   "bias20": 7.2,
   "prev_chg": 1.06,
-  "amount_yi": 12.97,
+  "amount_yi": 2.12,
   "first_time": "14:22:12",
   "first_sec": 51732,
   "seal_fund": 3298.4,
@@ -6898,11 +6993,11 @@
    "2026中报首亏",
    "预制菜概念"
   ],
-  "idx_chg": 0.05,
-  "idx_ma20": -0.0219,
-  "idx_ret5": -1.92,
-  "idx_ret20": -3.25,
-  "idx_above_ma20": 0,
+  "idx_chg": -1.61,
+  "idx_ma20": 0.0086,
+  "idx_ret5": 2.57,
+  "idx_ret20": -0.35,
+  "idx_above_ma20": 1,
   "day_lian_count": 3,
   "board": "一带一路",
   "board_zt_n": 2,
@@ -6913,7 +7008,7 @@
   "pool_rank_time": 3,
   "auction_tag": "大超预期",
   "buy_hint_base": "半路",
-  "score": 70,
+  "score": 65,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -6944,15 +7039,11 @@
     "v": 3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
-  "level": "极高",
+  "level": "高",
   "auction": "大超预期",
   "buy_point": "打板",
   "buy_reason": "高分开盘+预测分高+板块共振; 打回封确认, 切忌追高秒板",
@@ -6984,7 +7075,7 @@
   "pos60": 75.3,
   "bias20": 26.1,
   "prev_chg": -10.04,
-  "amount_yi": 13.14,
+  "amount_yi": 8.69,
   "first_time": "13:40:51",
   "first_sec": 49251,
   "seal_fund": 5495.9,
@@ -7006,10 +7097,10 @@
    "2026中报首亏",
    "预制菜概念"
   ],
-  "idx_chg": 0.12,
-  "idx_ma20": -0.0272,
-  "idx_ret5": -1.72,
-  "idx_ret20": -3.86,
+  "idx_chg": -1.8,
+  "idx_ma20": -0.0051,
+  "idx_ret5": -1.12,
+  "idx_ret20": -1.39,
   "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "破增发价股",
@@ -7021,7 +7112,7 @@
   "pool_rank_time": 2,
   "auction_tag": "超预期",
   "buy_hint_base": "半路",
-  "score": 51,
+  "score": 43,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -7052,15 +7143,15 @@
     "v": 3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    },
    {
     "name": "大盘破20日线",
     "v": -3
    }
   ],
-  "level": "中",
+  "level": "低",
   "auction": "超预期",
   "buy_point": "低吸/观望",
   "buy_reason": "超预期但预测分一般; 低吸博承接, 不追高",
@@ -7092,7 +7183,7 @@
   "pos60": 94.8,
   "bias20": 35.7,
   "prev_chg": 4.49,
-  "amount_yi": 13.15,
+  "amount_yi": 9.23,
   "first_time": "10:29:27",
   "first_sec": 37767,
   "seal_fund": 5710.2,
@@ -7114,10 +7205,10 @@
    "2026中报首亏",
    "预制菜概念"
   ],
-  "idx_chg": 0.19,
-  "idx_ma20": -0.028,
-  "idx_ret5": -0.9,
-  "idx_ret20": -5.48,
+  "idx_chg": 0.89,
+  "idx_ma20": -0.0146,
+  "idx_ret5": -3.0,
+  "idx_ret20": -1.32,
   "idx_above_ma20": 0,
   "day_lian_count": 4,
   "board": "2026中报首亏",
@@ -7200,7 +7291,7 @@
   "pos60": 90.2,
   "bias20": 34.7,
   "prev_chg": -5.14,
-  "amount_yi": 13.18,
+  "amount_yi": 12.42,
   "first_time": "14:49:33",
   "first_sec": 53373,
   "seal_fund": 7758.1,
@@ -7222,10 +7313,10 @@
    "2026中报首亏",
    "预制菜概念"
   ],
-  "idx_chg": 0.91,
-  "idx_ma20": -0.0256,
-  "idx_ret5": -0.85,
-  "idx_ret20": -6.85,
+  "idx_chg": -1.39,
+  "idx_ma20": -0.013,
+  "idx_ret5": -0.88,
+  "idx_ret20": -1.32,
   "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "西部大开发",
@@ -7237,7 +7328,7 @@
   "pool_rank_time": 3,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 39,
+  "score": 31,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -7268,8 +7359,8 @@
     "v": 3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    },
    {
     "name": "大盘破20日线",
@@ -7308,7 +7399,7 @@
   "pos60": 91.7,
   "bias20": 27.3,
   "prev_chg": 1.08,
-  "amount_yi": 13.15,
+  "amount_yi": 9.5,
   "first_time": "10:19:27",
   "first_sec": 37167,
   "seal_fund": 9850.8,
@@ -7330,11 +7421,11 @@
    "2026中报首亏",
    "预制菜概念"
   ],
-  "idx_chg": -0.82,
-  "idx_ma20": -0.0318,
-  "idx_ret5": -1.1,
-  "idx_ret20": -5.8,
-  "idx_above_ma20": 0,
+  "idx_chg": 1.99,
+  "idx_ma20": 0.0244,
+  "idx_ret5": 2.62,
+  "idx_ret20": 3.7,
+  "idx_above_ma20": 1,
   "day_lian_count": 2,
   "board": "农林牧渔",
   "board_zt_n": 1,
@@ -7345,7 +7436,7 @@
   "pool_rank_time": 2,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 24,
+  "score": 31,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -7376,12 +7467,8 @@
     "v": -3
    },
    {
-    "name": "大盘小跌",
-    "v": -2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘红盘",
+    "v": 2
    }
   ],
   "level": "低",
@@ -7416,7 +7503,7 @@
   "pos60": 81.9,
   "bias20": 7.4,
   "prev_chg": -9.0,
-  "amount_yi": 13.2,
+  "amount_yi": 13.83,
   "first_time": "09:30:54",
   "first_sec": 34254,
   "seal_fund": 1199.9,
@@ -7438,11 +7525,11 @@
    "2026中报首亏",
    "预制菜概念"
   ],
-  "idx_chg": -0.67,
-  "idx_ma20": -0.0053,
-  "idx_ret5": -0.92,
-  "idx_ret20": -1.39,
-  "idx_above_ma20": 0,
+  "idx_chg": 0.68,
+  "idx_ma20": 0.0202,
+  "idx_ret5": 1.29,
+  "idx_ret20": 3.33,
+  "idx_above_ma20": 1,
   "day_lian_count": 2,
   "board": "农林牧渔",
   "board_zt_n": 1,
@@ -7453,7 +7540,7 @@
   "pool_rank_time": 1,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 63,
+  "score": 70,
   "scoreDetail": [
    {
     "name": "早秒板(9:35前)",
@@ -7484,15 +7571,11 @@
     "v": 3
    },
    {
-    "name": "大盘小跌",
-    "v": -2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘红盘",
+    "v": 2
    }
   ],
-  "level": "高",
+  "level": "极高",
   "auction": "不及预期",
   "buy_point": "放弃",
   "buy_reason": "低开+预测分低; 走弱确认, 放弃",
@@ -7524,7 +7607,7 @@
   "pos60": 19.4,
   "bias20": -28.9,
   "prev_chg": -8.63,
-  "amount_yi": 13.08,
+  "amount_yi": 5.23,
   "first_time": "13:16:12",
   "first_sec": 47772,
   "seal_fund": 6564.1,
@@ -7546,11 +7629,11 @@
    "2026中报首亏",
    "预制菜概念"
   ],
-  "idx_chg": 0.15,
-  "idx_ma20": -0.0268,
-  "idx_ret5": -1.77,
-  "idx_ret20": -4.29,
-  "idx_above_ma20": 0,
+  "idx_chg": 0.98,
+  "idx_ma20": 0.0454,
+  "idx_ret5": 0.33,
+  "idx_ret20": 9.2,
+  "idx_above_ma20": 1,
   "day_lian_count": 4,
   "board": "私募重仓",
   "board_zt_n": 3,
@@ -7561,7 +7644,7 @@
   "pool_rank_time": 2,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 58,
+  "score": 61,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -7594,10 +7677,6 @@
    {
     "name": "大盘红盘",
     "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
    }
   ],
   "level": "高",
@@ -7638,7 +7717,7 @@
   "pos60": 13.2,
   "bias20": -13.8,
   "prev_chg": -3.38,
-  "amount_yi": 13.03,
+  "amount_yi": 3.62,
   "first_time": "13:38:42",
   "first_sec": 49122,
   "seal_fund": 5523.0,
@@ -7660,10 +7739,10 @@
    "2026中报首亏",
    "预制菜概念"
   ],
-  "idx_chg": 1.08,
-  "idx_ma20": 0.0103,
-  "idx_ret5": -0.37,
-  "idx_ret20": -0.66,
+  "idx_chg": 0.08,
+  "idx_ma20": 0.0028,
+  "idx_ret5": 0.25,
+  "idx_ret20": 2.78,
   "idx_above_ma20": 1,
   "day_lian_count": 9,
   "board": "西部大开发",
@@ -7748,7 +7827,7 @@
   "pos60": 15.4,
   "bias20": -7.1,
   "prev_chg": -7.09,
-  "amount_yi": 13.02,
+  "amount_yi": 3.27,
   "first_time": "09:35:00",
   "first_sec": 34500,
   "seal_fund": 0,
@@ -7770,11 +7849,11 @@
    "2026中报首亏",
    "预制菜概念"
   ],
-  "idx_chg": 0.49,
-  "idx_ma20": 0.015,
-  "idx_ret5": -0.31,
-  "idx_ret20": -0.09,
-  "idx_above_ma20": 1,
+  "idx_chg": 0.08,
+  "idx_ma20": -0.0083,
+  "idx_ret5": -0.08,
+  "idx_ret20": 2.54,
+  "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "西部大开发",
   "board_zt_n": 2,
@@ -7785,7 +7864,7 @@
   "pool_rank_time": 1,
   "auction_tag": "大超预期",
   "buy_hint_base": "半路",
-  "score": 73,
+  "score": 70,
   "scoreDetail": [
    {
     "name": "早秒板(9:35前)",
@@ -7818,6 +7897,10 @@
    {
     "name": "大盘红盘",
     "v": 2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "极高",
@@ -7840,7 +7923,7 @@
   "d2_open_ret_from_2board": 2.63
  },
  {
-  "pending": 1,
+  "pending": 0,
   "first_src": "5m",
   "code": "002696",
   "name": "百洋股份",
@@ -7849,16 +7932,16 @@
   "buy": 7.27,
   "open": 6.6,
   "close": 7.27,
-  "ret_open": null,
-  "ret_close": null,
-  "ret_high": null,
-  "ret_low": null,
-  "is_lian": null,
+  "ret_open": -1.65,
+  "ret_close": 0.41,
+  "ret_high": 3.85,
+  "ret_low": -5.5,
+  "is_lian": 0,
   "vol_ratio": 0.75,
   "pos60": 18.4,
   "bias20": 3.8,
   "prev_chg": 0.76,
-  "amount_yi": 13.03,
+  "amount_yi": 3.47,
   "first_time": "09:55:00",
   "first_sec": 35700,
   "seal_fund": 0,
@@ -7880,22 +7963,22 @@
    "2026中报首亏",
    "预制菜概念"
   ],
-  "idx_chg": 0.1,
-  "idx_ma20": 0.0039,
-  "idx_ret5": -0.26,
-  "idx_ret20": 2.43,
-  "idx_above_ma20": 1,
+  "idx_chg": -0.68,
+  "idx_ma20": -0.0365,
+  "idx_ret5": -3.31,
+  "idx_ret20": -4.26,
+  "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "西部大开发",
-  "board_zt_n": 1,
+  "board_zt_n": 2,
   "board_co_zt": 1,
   "board_rank_time": 2,
   "board_rank_fund": 1,
   "board_rank_amt": 1,
   "pool_rank_time": 2,
-  "auction_tag": "待竞价",
-  "buy_hint_base": "待验证",
-  "score": 66,
+  "auction_tag": "不及预期",
+  "buy_hint_base": "低吸",
+  "score": 59,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -7926,15 +8009,18 @@
     "v": -3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘小跌",
+    "v": -2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "高",
-  "auction": "待竞价",
-  "auction_plan": "预测分66(高)，板块联动1只。次日竞价≥5%→打板；3~5%→半路；0~3%→低吸(预测分高可分歧低吸)；低开→仅恐慌低吸博反包,严格止损",
-  "buy_point": "待竞价",
-  "buy_reason": "预测分66(高)，板块联动1只。次日竞价≥5%→打板；3~5%→半路；0~3%→低吸(预测分高可分歧低吸)；低开→仅恐慌低吸博反包,严格止损",
+  "auction": "不及预期",
+  "buy_point": "放弃",
+  "buy_reason": "低开+预测分低; 走弱确认, 放弃",
   "first_time_5m": "09:55",
   "first_min": 595,
   "breaks": 0,
@@ -7942,7 +8028,13 @@
   "seal_volx": 1.71,
   "early_ratio": 88.1,
   "sealed_end": 1,
-  "m5_bars": 48
+  "m5_bars": 48,
+  "d1_fall_from_high": 3.3,
+  "d1_amplitude": 9.4,
+  "d1_touch_2board": 0,
+  "d1_sealed_2board": 0,
+  "d1_broken_2board": 0,
+  "d2_open_ret_from_2board": null
  },
  {
   "pending": 0,
@@ -7963,7 +8055,7 @@
   "pos60": 100.0,
   "bias20": 5.8,
   "prev_chg": -1.54,
-  "amount_yi": 12.93,
+  "amount_yi": 1.53,
   "first_time": "10:42:27",
   "first_sec": 38547,
   "seal_fund": 6921.8,
@@ -7981,10 +8073,10 @@
    "新零售",
    "电商概念"
   ],
-  "idx_chg": -0.3,
-  "idx_ma20": -0.002,
-  "idx_ret5": -0.56,
-  "idx_ret20": -0.25,
+  "idx_chg": 0.09,
+  "idx_ma20": -0.9941,
+  "idx_ret5": 2.11,
+  "idx_ret20": -99.7,
   "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "超跌股",
@@ -7996,7 +8088,7 @@
   "pool_rank_time": 3,
   "auction_tag": "大超预期",
   "buy_hint_base": "半路",
-  "score": 54,
+  "score": 58,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -8027,15 +8119,15 @@
     "v": 3
    },
    {
-    "name": "大盘小跌",
-    "v": -2
+    "name": "大盘红盘",
+    "v": 2
    },
    {
     "name": "大盘破20日线",
     "v": -3
    }
   ],
-  "level": "中",
+  "level": "高",
   "auction": "一字/接近涨停",
   "buy_point": "无法买入(一字板)",
   "buy_reason": "竞价一字封死, 只能等开板或次日; 追高风险极大",
@@ -8067,7 +8159,7 @@
   "pos60": 48.9,
   "bias20": 5.5,
   "prev_chg": 1.13,
-  "amount_yi": 13.03,
+  "amount_yi": 3.73,
   "first_time": "13:31:06",
   "first_sec": 48666,
   "seal_fund": 7175.9,
@@ -8085,11 +8177,11 @@
    "新零售",
    "电商概念"
   ],
-  "idx_chg": -0.79,
-  "idx_ma20": -0.024,
-  "idx_ret5": -3.17,
-  "idx_ret20": -3.29,
-  "idx_above_ma20": 0,
+  "idx_chg": 1.82,
+  "idx_ma20": 0.0257,
+  "idx_ret5": 3.78,
+  "idx_ret20": 1.02,
+  "idx_above_ma20": 1,
   "day_lian_count": 3,
   "board": "预加工食品",
   "board_zt_n": 1,
@@ -8100,7 +8192,7 @@
   "pool_rank_time": 3,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 48,
+  "score": 55,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -8131,12 +8223,8 @@
     "v": 0
    },
    {
-    "name": "大盘小跌",
-    "v": -2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘红盘",
+    "v": 2
    }
   ],
   "level": "中",
@@ -8171,7 +8259,7 @@
   "pos60": 100.0,
   "bias20": 7.3,
   "prev_chg": -2.85,
-  "amount_yi": 12.94,
+  "amount_yi": 1.69,
   "first_time": "10:13:33",
   "first_sec": 36813,
   "seal_fund": 4372.1,
@@ -8181,11 +8269,11 @@
    "化学原料",
    "染料"
   ],
-  "idx_chg": 0.1,
-  "idx_ma20": -0.0219,
-  "idx_ret5": -0.77,
-  "idx_ret20": -3.35,
-  "idx_above_ma20": 0,
+  "idx_chg": -1.36,
+  "idx_ma20": 0.0066,
+  "idx_ret5": 1.94,
+  "idx_ret20": 1.04,
+  "idx_above_ma20": 1,
   "day_lian_count": 4,
   "board": "氯碱",
   "board_zt_n": 1,
@@ -8196,7 +8284,7 @@
   "pool_rank_time": 2,
   "auction_tag": "大超预期",
   "buy_hint_base": "低吸",
-  "score": 44,
+  "score": 39,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -8227,12 +8315,8 @@
     "v": 0
    },
    {
-    "name": "大盘红盘",
-    "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
   "level": "低",
@@ -8267,7 +8351,7 @@
   "pos60": 86.0,
   "bias20": 11.3,
   "prev_chg": -5.27,
-  "amount_yi": 13.04,
+  "amount_yi": 4.06,
   "first_time": "13:34:21",
   "first_sec": 48861,
   "seal_fund": 2534.1,
@@ -8277,10 +8361,10 @@
    "化学原料",
    "染料"
   ],
-  "idx_chg": -1.59,
-  "idx_ma20": -0.0422,
-  "idx_ret5": -2.74,
-  "idx_ret20": -6.18,
+  "idx_chg": -0.78,
+  "idx_ma20": -0.0077,
+  "idx_ret5": -3.14,
+  "idx_ret20": -0.36,
   "idx_above_ma20": 0,
   "day_lian_count": 2,
   "board": "氯碱",
@@ -8292,7 +8376,7 @@
   "pool_rank_time": 2,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 21,
+  "score": 25,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -8323,8 +8407,8 @@
     "v": 0
    },
    {
-    "name": "大盘大跌(<-1%)",
-    "v": -6
+    "name": "大盘小跌",
+    "v": -2
    },
    {
     "name": "大盘破20日线",
@@ -8363,7 +8447,7 @@
   "pos60": 57.5,
   "bias20": 10.9,
   "prev_chg": 3.02,
-  "amount_yi": 13.03,
+  "amount_yi": 3.37,
   "first_time": "10:52:39",
   "first_sec": 39159,
   "seal_fund": 1615.0,
@@ -8373,11 +8457,11 @@
    "化学原料",
    "染料"
   ],
-  "idx_chg": -0.59,
-  "idx_ma20": -0.0104,
-  "idx_ret5": -0.41,
-  "idx_ret20": -2.2,
-  "idx_above_ma20": 0,
+  "idx_chg": 2.37,
+  "idx_ma20": 0.0427,
+  "idx_ret5": 2.2,
+  "idx_ret20": 4.96,
+  "idx_above_ma20": 1,
   "day_lian_count": 2,
   "board": "氯碱",
   "board_zt_n": 1,
@@ -8388,7 +8472,7 @@
   "pool_rank_time": 2,
   "auction_tag": "大超预期",
   "buy_hint_base": "低吸",
-  "score": 43,
+  "score": 54,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -8419,15 +8503,11 @@
     "v": 0
    },
    {
-    "name": "大盘小跌",
-    "v": -2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘大涨(≥2%)",
+    "v": 6
    }
   ],
-  "level": "低",
+  "level": "中",
   "auction": "大超预期",
   "buy_point": "半路",
   "buy_reason": "大高开但预测分一般; 观察回踩均价线承接, 半路参与, 破位即走",
@@ -8459,7 +8539,7 @@
   "pos60": 65.4,
   "bias20": 5.2,
   "prev_chg": 2.29,
-  "amount_yi": 13.05,
+  "amount_yi": 4.16,
   "first_time": "09:41:18",
   "first_sec": 34878,
   "seal_fund": 6439.7,
@@ -8477,11 +8557,11 @@
    "2026中报扭亏",
    "化工原料"
   ],
-  "idx_chg": -0.79,
-  "idx_ma20": -0.024,
-  "idx_ret5": -3.17,
-  "idx_ret20": -3.29,
-  "idx_above_ma20": 0,
+  "idx_chg": 1.82,
+  "idx_ma20": 0.0257,
+  "idx_ret5": 3.78,
+  "idx_ret20": 1.02,
+  "idx_above_ma20": 1,
   "day_lian_count": 3,
   "board": "电池化学品",
   "board_zt_n": 1,
@@ -8492,7 +8572,7 @@
   "pool_rank_time": 1,
   "auction_tag": "大超预期",
   "buy_hint_base": "低吸",
-  "score": 60,
+  "score": 67,
   "scoreDetail": [
    {
     "name": "早盘(9:35-9:50)",
@@ -8523,12 +8603,8 @@
     "v": 0
    },
    {
-    "name": "大盘小跌",
-    "v": -2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘红盘",
+    "v": 2
    }
   ],
   "level": "高",
@@ -8563,7 +8639,7 @@
   "pos60": 21.1,
   "bias20": -7.2,
   "prev_chg": 1.79,
-  "amount_yi": 13.01,
+  "amount_yi": 2.94,
   "first_time": "09:55:54",
   "first_sec": 35754,
   "seal_fund": 8945.1,
@@ -8581,11 +8657,11 @@
    "2026中报扭亏",
    "化工原料"
   ],
-  "idx_chg": -0.82,
-  "idx_ma20": -0.0318,
-  "idx_ret5": -1.1,
-  "idx_ret20": -5.8,
-  "idx_above_ma20": 0,
+  "idx_chg": 1.99,
+  "idx_ma20": 0.0244,
+  "idx_ret5": 2.62,
+  "idx_ret20": 3.7,
+  "idx_above_ma20": 1,
   "day_lian_count": 2,
   "board": "电池化学品",
   "board_zt_n": 1,
@@ -8596,7 +8672,7 @@
   "pool_rank_time": 1,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 52,
+  "score": 59,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -8627,15 +8703,11 @@
     "v": 3
    },
    {
-    "name": "大盘小跌",
-    "v": -2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘红盘",
+    "v": 2
    }
   ],
-  "level": "中",
+  "level": "高",
   "auction": "不及预期",
   "buy_point": "放弃",
   "buy_reason": "低开+预测分低; 走弱确认, 放弃",
@@ -8667,7 +8739,7 @@
   "pos60": 100.0,
   "bias20": 10.1,
   "prev_chg": 7.22,
-  "amount_yi": 13.1,
+  "amount_yi": 6.14,
   "first_time": "13:01:06",
   "first_sec": 46866,
   "seal_fund": 7741.9,
@@ -8686,10 +8758,10 @@
    "破增发价股",
    "刀片电池"
   ],
-  "idx_chg": 0.71,
-  "idx_ma20": -0.0082,
-  "idx_ret5": -1.52,
-  "idx_ret20": -0.07,
+  "idx_chg": -1.04,
+  "idx_ma20": -0.9714,
+  "idx_ret5": 0.0,
+  "idx_ret20": -99.71,
   "idx_above_ma20": 0,
   "day_lian_count": 5,
   "board": "锂电池概念",
@@ -8701,7 +8773,7 @@
   "pool_rank_time": 3,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 44,
+  "score": 36,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -8732,8 +8804,8 @@
     "v": 3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    },
    {
     "name": "大盘破20日线",
@@ -8772,7 +8844,7 @@
   "pos60": 100.0,
   "bias20": 12.0,
   "prev_chg": -0.15,
-  "amount_yi": 13.01,
+  "amount_yi": 2.98,
   "first_time": "13:06:39",
   "first_sec": 47199,
   "seal_fund": 4898.6,
@@ -8801,11 +8873,11 @@
    "破增发价股",
    "快手概念"
   ],
-  "idx_chg": 0.1,
-  "idx_ma20": -0.0219,
-  "idx_ret5": -0.77,
-  "idx_ret20": -3.35,
-  "idx_above_ma20": 0,
+  "idx_chg": -1.36,
+  "idx_ma20": 0.0066,
+  "idx_ret5": 1.94,
+  "idx_ret20": 1.04,
+  "idx_above_ma20": 1,
   "day_lian_count": 4,
   "board": "传媒",
   "board_zt_n": 1,
@@ -8816,7 +8888,7 @@
   "pool_rank_time": 3,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 37,
+  "score": 32,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -8847,12 +8919,8 @@
     "v": 8
    },
    {
-    "name": "大盘红盘",
-    "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
   "level": "低",
@@ -8867,6 +8935,122 @@
   "d1_sealed_2board": 0,
   "d1_broken_2board": 1,
   "d2_open_ret_from_2board": -11.18
+ },
+ {
+  "pending": 1,
+  "first_src": "5m",
+  "code": "002878",
+  "name": "元隆雅图",
+  "date": "20261221",
+  "limit": 10,
+  "buy": 12.27,
+  "open": 11.3,
+  "close": 12.27,
+  "ret_open": null,
+  "ret_close": null,
+  "ret_high": null,
+  "ret_low": null,
+  "is_lian": null,
+  "vol_ratio": 2.06,
+  "pos60": 38.6,
+  "bias20": 10.5,
+  "prev_chg": 0.9,
+  "amount_yi": 1.33,
+  "first_time": "09:35:00",
+  "first_sec": 34500,
+  "seal_fund": 0,
+  "boards": [
+   "传媒",
+   "营销代理",
+   "广告营销",
+   "婴童概念",
+   "电商概念",
+   "人工智能",
+   "百度概念",
+   "华为概念",
+   "无线耳机",
+   "抖音概念(字节概念)",
+   "网红经济",
+   "盲盒经济",
+   "拼多多概念",
+   "元宇宙概念",
+   "数字经济",
+   "AIGC概念",
+   "ChatGPT概念",
+   "短剧互动游戏",
+   "谷子经济",
+   "小红书概念",
+   "新消费",
+   "破增发价股",
+   "快手概念"
+  ],
+  "idx_chg": 0.6,
+  "idx_ma20": -0.0286,
+  "idx_ret5": -1.59,
+  "idx_ret20": -4.62,
+  "idx_above_ma20": 0,
+  "day_lian_count": 4,
+  "board": "人工智能",
+  "board_zt_n": 1,
+  "board_co_zt": 2,
+  "board_rank_time": 1,
+  "board_rank_fund": 1,
+  "board_rank_amt": 3,
+  "pool_rank_time": 1,
+  "auction_tag": "待竞价",
+  "buy_hint_base": "待验证",
+  "score": 65,
+  "scoreDetail": [
+   {
+    "name": "早秒板(9:35前)",
+    "v": 10
+   },
+   {
+    "name": "封单未知",
+    "v": 0
+   },
+   {
+    "name": "板块2-3只联动",
+    "v": 3
+   },
+   {
+    "name": "板块龙头(首封第1)",
+    "v": 4
+   },
+   {
+    "name": "低位(<40%)",
+    "v": 3
+   },
+   {
+    "name": "乖离8-15%(偏高)",
+    "v": -4
+   },
+   {
+    "name": "量比2-4",
+    "v": 0
+   },
+   {
+    "name": "大盘红盘",
+    "v": 2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
+   }
+  ],
+  "level": "高",
+  "auction": "待竞价",
+  "auction_plan": "预测分65(高)，板块联动2只。次日竞价≥5%→打板；3~5%→半路；0~3%→低吸(预测分高可分歧低吸)；低开→仅恐慌低吸博反包,严格止损",
+  "buy_point": "待竞价",
+  "buy_reason": "预测分65(高)，板块联动2只。次日竞价≥5%→打板；3~5%→半路；0~3%→低吸(预测分高可分歧低吸)；低开→仅恐慌低吸博反包,严格止损",
+  "first_time_5m": "09:35",
+  "first_min": 575,
+  "breaks": 1,
+  "hold_ratio": 97.9,
+  "seal_volx": 0,
+  "early_ratio": 87.5,
+  "sealed_end": 1,
+  "m5_bars": 48
  },
  {
   "pending": 0,
@@ -8887,7 +9071,7 @@
   "pos60": 100.0,
   "bias20": 12.6,
   "prev_chg": 1.96,
-  "amount_yi": 12.98,
+  "amount_yi": 2.3,
   "first_time": "13:08:30",
   "first_sec": 47310,
   "seal_fund": 2186.2,
@@ -8913,11 +9097,11 @@
    "2026中报首亏",
    "鸿蒙概念"
   ],
-  "idx_chg": -0.43,
-  "idx_ma20": -0.0245,
-  "idx_ret5": -0.69,
-  "idx_ret20": -3.38,
-  "idx_above_ma20": 0,
+  "idx_chg": 1.21,
+  "idx_ma20": 0.021,
+  "idx_ret5": 3.81,
+  "idx_ret20": 0.76,
+  "idx_above_ma20": 1,
   "day_lian_count": 3,
   "board": "人工智能",
   "board_zt_n": 2,
@@ -8928,7 +9112,7 @@
   "pool_rank_time": 3,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 46,
+  "score": 53,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -8959,12 +9143,8 @@
     "v": 8
    },
    {
-    "name": "大盘小跌",
-    "v": -2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘红盘",
+    "v": 2
    }
   ],
   "level": "中",
@@ -8999,7 +9179,7 @@
   "pos60": 88.5,
   "bias20": 10.1,
   "prev_chg": 4.31,
-  "amount_yi": 12.94,
+  "amount_yi": 1.63,
   "first_time": "11:21:03",
   "first_sec": 40863,
   "seal_fund": 3120.7,
@@ -9015,10 +9195,10 @@
    "增强现实",
    "游戏概念"
   ],
-  "idx_chg": 0.46,
-  "idx_ma20": 0.0003,
-  "idx_ret5": -0.15,
-  "idx_ret20": -2.3,
+  "idx_chg": -1.26,
+  "idx_ma20": 0.0142,
+  "idx_ret5": -0.26,
+  "idx_ret20": 1.83,
   "idx_above_ma20": 1,
   "day_lian_count": 5,
   "board": "2026中报首亏",
@@ -9030,7 +9210,7 @@
   "pool_rank_time": 5,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 45,
+  "score": 37,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -9061,11 +9241,11 @@
     "v": 0
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
-  "level": "中",
+  "level": "低",
   "auction": "不及预期",
   "buy_point": "放弃",
   "buy_reason": "低开+预测分低; 走弱确认, 放弃",
@@ -9097,7 +9277,7 @@
   "pos60": 100.0,
   "bias20": 8.6,
   "prev_chg": 1.16,
-  "amount_yi": 13.0,
+  "amount_yi": 2.68,
   "first_time": "09:39:36",
   "first_sec": 34776,
   "seal_fund": 9113.6,
@@ -9113,10 +9293,10 @@
    "芯片概念",
    "智慧城市"
   ],
-  "idx_chg": 0.07,
-  "idx_ma20": -0.0012,
-  "idx_ret5": -1.34,
-  "idx_ret20": -0.85,
+  "idx_chg": -1.63,
+  "idx_ma20": -0.9936,
+  "idx_ret5": -0.17,
+  "idx_ret20": -99.71,
   "idx_above_ma20": 0,
   "day_lian_count": 2,
   "board": "风险提示",
@@ -9128,7 +9308,7 @@
   "pool_rank_time": 2,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 49,
+  "score": 41,
   "scoreDetail": [
    {
     "name": "早盘(9:35-9:50)",
@@ -9159,15 +9339,15 @@
     "v": -3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    },
    {
     "name": "大盘破20日线",
     "v": -3
    }
   ],
-  "level": "中",
+  "level": "低",
   "auction": "符合预期",
   "buy_point": "观望",
   "buy_reason": "平开+预测分低; 连板概率低, 放弃",
@@ -9199,7 +9379,7 @@
   "pos60": 54.2,
   "bias20": 1.5,
   "prev_chg": -2.74,
-  "amount_yi": 12.88,
+  "amount_yi": 1.01,
   "first_time": "09:46:12",
   "first_sec": 35172,
   "seal_fund": 8018.5,
@@ -9215,10 +9395,10 @@
    "芯片概念",
    "智慧城市"
   ],
-  "idx_chg": 0.71,
-  "idx_ma20": -0.0082,
-  "idx_ret5": -1.52,
-  "idx_ret20": -0.07,
+  "idx_chg": -1.04,
+  "idx_ma20": -0.9714,
+  "idx_ret5": 0.0,
+  "idx_ret20": -99.71,
   "idx_above_ma20": 0,
   "day_lian_count": 5,
   "board": "破发股",
@@ -9230,7 +9410,7 @@
   "pool_rank_time": 2,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 75,
+  "score": 67,
   "scoreDetail": [
    {
     "name": "早盘(9:35-9:50)",
@@ -9261,15 +9441,15 @@
     "v": -3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    },
    {
     "name": "大盘破20日线",
     "v": -3
    }
   ],
-  "level": "极高",
+  "level": "高",
   "auction": "符合预期",
   "buy_point": "低吸",
   "buy_reason": "符合预期但预测分高; 分歧低吸, 盯板块联动与封单",
@@ -9301,7 +9481,7 @@
   "pos60": 100.0,
   "bias20": 10.2,
   "prev_chg": 3.32,
-  "amount_yi": 12.97,
+  "amount_yi": 2.1,
   "first_time": "13:07:57",
   "first_sec": 47277,
   "seal_fund": 985.3,
@@ -9317,11 +9497,11 @@
    "芯片概念",
    "智慧城市"
   ],
-  "idx_chg": 0.97,
-  "idx_ma20": 0.007,
-  "idx_ret5": 1.66,
-  "idx_ret20": 1.75,
-  "idx_above_ma20": 1,
+  "idx_chg": 0.26,
+  "idx_ma20": -0.0013,
+  "idx_ret5": -1.03,
+  "idx_ret20": 1.5,
+  "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "风险提示",
   "board_zt_n": 1,
@@ -9332,7 +9512,7 @@
   "pool_rank_time": 3,
   "auction_tag": "超预期",
   "buy_hint_base": "半路",
-  "score": 34,
+  "score": 31,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -9365,6 +9545,10 @@
    {
     "name": "大盘红盘",
     "v": 2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "低",
@@ -9399,7 +9583,7 @@
   "pos60": 19.3,
   "bias20": -3.2,
   "prev_chg": -1.27,
-  "amount_yi": 12.85,
+  "amount_yi": 0.8,
   "first_time": "13:03:21",
   "first_sec": 47001,
   "seal_fund": 144.9,
@@ -9415,10 +9599,10 @@
    "芯片概念",
    "智慧城市"
   ],
-  "idx_chg": 3.73,
-  "idx_ma20": 0.0005,
-  "idx_ret5": 2.06,
-  "idx_ret20": 0.21,
+  "idx_chg": -1.77,
+  "idx_ma20": 0.0193,
+  "idx_ret5": 0.08,
+  "idx_ret20": 5.07,
   "idx_above_ma20": 1,
   "day_lian_count": 19,
   "board": "芯片概念",
@@ -9430,7 +9614,7 @@
   "pool_rank_time": 8,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 47,
+  "score": 35,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -9461,11 +9645,11 @@
     "v": -3
    },
    {
-    "name": "大盘大涨(≥2%)",
-    "v": 6
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
-  "level": "中",
+  "level": "低",
   "auction": "符合预期",
   "buy_point": "观望",
   "buy_reason": "平开+预测分低; 连板概率低, 放弃",
@@ -9503,7 +9687,7 @@
   "pos60": 100.0,
   "bias20": 4.8,
   "prev_chg": 0,
-  "amount_yi": 12.86,
+  "amount_yi": 0.88,
   "first_time": "09:25:00",
   "first_sec": 33900,
   "seal_fund": 18073,
@@ -9530,11 +9714,11 @@
    "风险提示",
    "职业教育"
   ],
-  "idx_chg": -0.97,
-  "idx_ma20": 0.0022,
-  "idx_ret5": 0.74,
-  "idx_ret20": 1.62,
-  "idx_above_ma20": 1,
+  "idx_chg": -0.09,
+  "idx_ma20": -0.9951,
+  "idx_ret5": 1.57,
+  "idx_ret20": -99.7,
+  "idx_above_ma20": 0,
   "day_lian_count": 5,
   "board": "智慧城市",
   "board_zt_n": 2,
@@ -9545,7 +9729,7 @@
   "pool_rank_time": 1,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 64,
+  "score": 61,
   "scoreDetail": [
    {
     "name": "秒板(9:25-9:35)",
@@ -9578,6 +9762,10 @@
    {
     "name": "大盘小跌",
     "v": -2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "高",
@@ -9612,7 +9800,7 @@
   "pos60": 11.1,
   "bias20": -5.4,
   "prev_chg": -1.38,
-  "amount_yi": 12.88,
+  "amount_yi": 1.02,
   "first_time": "13:00:27",
   "first_sec": 46827,
   "seal_fund": 301.8,
@@ -9639,10 +9827,10 @@
    "风险提示",
    "职业教育"
   ],
-  "idx_chg": 3.73,
-  "idx_ma20": 0.0005,
-  "idx_ret5": 2.06,
-  "idx_ret20": 0.21,
+  "idx_chg": -1.77,
+  "idx_ma20": 0.0193,
+  "idx_ret5": 0.08,
+  "idx_ret20": 5.07,
   "idx_above_ma20": 1,
   "day_lian_count": 19,
   "board": "人工智能",
@@ -9654,7 +9842,7 @@
   "pool_rank_time": 7,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 53,
+  "score": 41,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -9685,11 +9873,11 @@
     "v": 3
    },
    {
-    "name": "大盘大涨(≥2%)",
-    "v": 6
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
-  "level": "中",
+  "level": "低",
   "auction": "符合预期",
   "buy_point": "观望",
   "buy_reason": "平开+预测分低; 连板概率低, 放弃",
@@ -9727,7 +9915,7 @@
   "pos60": 27.8,
   "bias20": 7.1,
   "prev_chg": -5.59,
-  "amount_yi": 12.81,
+  "amount_yi": 0.55,
   "first_time": "09:41:39",
   "first_sec": 34899,
   "seal_fund": 8326.0,
@@ -9754,11 +9942,11 @@
    "风险提示",
    "职业教育"
   ],
-  "idx_chg": -0.5,
-  "idx_ma20": -0.0013,
-  "idx_ret5": -2.01,
-  "idx_ret20": -1.64,
-  "idx_above_ma20": 0,
+  "idx_chg": -0.08,
+  "idx_ma20": 0.0032,
+  "idx_ret5": -0.33,
+  "idx_ret20": 2.44,
+  "idx_above_ma20": 1,
   "day_lian_count": 2,
   "board": "互联网服务",
   "board_zt_n": 2,
@@ -9769,7 +9957,7 @@
   "pool_rank_time": 1,
   "auction_tag": "大超预期",
   "buy_hint_base": "半路",
-  "score": 66,
+  "score": 69,
   "scoreDetail": [
    {
     "name": "早盘(9:35-9:50)",
@@ -9802,10 +9990,6 @@
    {
     "name": "大盘小跌",
     "v": -2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
    }
   ],
   "level": "高",
@@ -9846,7 +10030,7 @@
   "pos60": 35.9,
   "bias20": 13.5,
   "prev_chg": -3.71,
-  "amount_yi": 12.99,
+  "amount_yi": 2.45,
   "first_time": "09:39:51",
   "first_sec": 34791,
   "seal_fund": 8896.0,
@@ -9873,11 +10057,11 @@
    "风险提示",
    "职业教育"
   ],
-  "idx_chg": -0.12,
-  "idx_ma20": 0.0094,
-  "idx_ret5": -0.89,
-  "idx_ret20": -1.24,
-  "idx_above_ma20": 1,
+  "idx_chg": -0.9,
+  "idx_ma20": -0.0076,
+  "idx_ret5": -0.25,
+  "idx_ret20": 3.16,
+  "idx_above_ma20": 0,
   "day_lian_count": 5,
   "board": "人工智能",
   "board_zt_n": 1,
@@ -9888,7 +10072,7 @@
   "pool_rank_time": 1,
   "auction_tag": "超预期",
   "buy_hint_base": "半路",
-  "score": 68,
+  "score": 65,
   "scoreDetail": [
    {
     "name": "早盘(9:35-9:50)",
@@ -9921,6 +10105,10 @@
    {
     "name": "大盘小跌",
     "v": -2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "高",
@@ -9961,7 +10149,7 @@
   "pos60": 66.6,
   "bias20": 7.5,
   "prev_chg": 1.37,
-  "amount_yi": 13.01,
+  "amount_yi": 2.8,
   "first_time": "10:33:21",
   "first_sec": 38001,
   "seal_fund": 5301.6,
@@ -9981,11 +10169,11 @@
    "高市净率",
    "拼多多概念"
   ],
-  "idx_chg": -0.5,
-  "idx_ma20": -0.0013,
-  "idx_ret5": -2.01,
-  "idx_ret20": -1.64,
-  "idx_above_ma20": 0,
+  "idx_chg": -0.08,
+  "idx_ma20": 0.0032,
+  "idx_ret5": -0.33,
+  "idx_ret20": 2.44,
+  "idx_above_ma20": 1,
   "day_lian_count": 2,
   "board": "互联网服务",
   "board_zt_n": 2,
@@ -9996,7 +10184,7 @@
   "pool_rank_time": 2,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 72,
+  "score": 75,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -10029,10 +10217,6 @@
    {
     "name": "大盘小跌",
     "v": -2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
    }
   ],
   "level": "极高",
@@ -10073,7 +10257,7 @@
   "pos60": 100.0,
   "bias20": 33.8,
   "prev_chg": -0.53,
-  "amount_yi": 13.16,
+  "amount_yi": 9.99,
   "first_time": "10:09:03",
   "first_sec": 36543,
   "seal_fund": 1092.5,
@@ -10087,11 +10271,11 @@
    "高市净率",
    "短剧互动游戏"
   ],
-  "idx_chg": -0.59,
-  "idx_ma20": -0.0104,
-  "idx_ret5": -0.41,
-  "idx_ret20": -2.2,
-  "idx_above_ma20": 0,
+  "idx_chg": 2.37,
+  "idx_ma20": 0.0427,
+  "idx_ret5": 2.2,
+  "idx_ret20": 4.96,
+  "idx_above_ma20": 1,
   "day_lian_count": 2,
   "board": "传媒",
   "board_zt_n": 1,
@@ -10102,7 +10286,7 @@
   "pool_rank_time": 1,
   "auction_tag": "超预期",
   "buy_hint_base": "低吸",
-  "score": 32,
+  "score": 43,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -10133,12 +10317,8 @@
     "v": 3
    },
    {
-    "name": "大盘小跌",
-    "v": -2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘大涨(≥2%)",
+    "v": 6
    }
   ],
   "level": "低",
@@ -10173,7 +10353,7 @@
   "pos60": 71.1,
   "bias20": 14.0,
   "prev_chg": 11.82,
-  "amount_yi": 12.94,
+  "amount_yi": 1.59,
   "first_time": "09:40:45",
   "first_sec": 34845,
   "seal_fund": 7789.3,
@@ -10188,10 +10368,10 @@
    "新能源车",
    "创投"
   ],
-  "idx_chg": 1.89,
-  "idx_ma20": 0.0193,
-  "idx_ret5": 3.83,
-  "idx_ret20": 1.0,
+  "idx_chg": -0.08,
+  "idx_ma20": 0.016,
+  "idx_ret5": -0.97,
+  "idx_ret20": 5.89,
   "idx_above_ma20": 1,
   "day_lian_count": 1,
   "board": "轮胎轮毂",
@@ -10203,7 +10383,7 @@
   "pool_rank_time": 1,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 51,
+  "score": 47,
   "scoreDetail": [
    {
     "name": "早盘(9:35-9:50)",
@@ -10234,8 +10414,8 @@
     "v": -3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘小跌",
+    "v": -2
    }
   ],
   "level": "中",
@@ -10276,7 +10456,7 @@
   "pos60": 79.5,
   "bias20": 15.6,
   "prev_chg": -6.06,
-  "amount_yi": 13.05,
+  "amount_yi": 3.96,
   "first_time": "10:00:51",
   "first_sec": 36051,
   "seal_fund": 4197.3,
@@ -10291,10 +10471,10 @@
    "新能源车",
    "创投"
   ],
-  "idx_chg": 1.08,
-  "idx_ma20": 0.0103,
-  "idx_ret5": -0.37,
-  "idx_ret20": -0.66,
+  "idx_chg": 0.08,
+  "idx_ma20": 0.0028,
+  "idx_ret5": 0.25,
+  "idx_ret20": 2.78,
   "idx_above_ma20": 1,
   "day_lian_count": 9,
   "board": "新能源车",
@@ -10379,7 +10559,7 @@
   "pos60": 66.8,
   "bias20": 10.2,
   "prev_chg": -1.67,
-  "amount_yi": 13.13,
+  "amount_yi": 7.78,
   "first_time": "13:00:39",
   "first_sec": 46839,
   "seal_fund": 4796.1,
@@ -10391,11 +10571,11 @@
    "染料",
    "算力概念"
   ],
-  "idx_chg": 0.39,
-  "idx_ma20": -0.0304,
-  "idx_ret5": -1.75,
-  "idx_ret20": -4.04,
-  "idx_above_ma20": 0,
+  "idx_chg": 1.3,
+  "idx_ma20": 0.0138,
+  "idx_ret5": -0.68,
+  "idx_ret20": 1.38,
+  "idx_above_ma20": 1,
   "day_lian_count": 1,
   "board": "纺织化学制品",
   "board_zt_n": 1,
@@ -10406,7 +10586,7 @@
   "pool_rank_time": 1,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 47,
+  "score": 50,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -10439,10 +10619,6 @@
    {
     "name": "大盘红盘",
     "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
    }
   ],
   "level": "中",
@@ -10477,7 +10653,7 @@
   "pos60": 25.9,
   "bias20": 0.9,
   "prev_chg": 1.0,
-  "amount_yi": 12.9,
+  "amount_yi": 1.11,
   "first_time": "09:32:30",
   "first_sec": 34350,
   "seal_fund": 6901.6,
@@ -10495,10 +10671,10 @@
    "PPP模式",
    "节能环保"
   ],
-  "idx_chg": 3.73,
-  "idx_ma20": 0.0005,
-  "idx_ret5": 2.06,
-  "idx_ret20": 0.21,
+  "idx_chg": -1.77,
+  "idx_ma20": 0.0193,
+  "idx_ret5": 0.08,
+  "idx_ret20": 5.07,
   "idx_above_ma20": 1,
   "day_lian_count": 19,
   "board": "人工智能",
@@ -10510,7 +10686,7 @@
   "pool_rank_time": 3,
   "auction_tag": "大超预期",
   "buy_hint_base": "半路",
-  "score": 77,
+  "score": 65,
   "scoreDetail": [
    {
     "name": "早秒板(9:35前)",
@@ -10541,11 +10717,11 @@
     "v": -3
    },
    {
-    "name": "大盘大涨(≥2%)",
-    "v": 6
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
-  "level": "极高",
+  "level": "高",
   "auction": "一字/接近涨停",
   "buy_point": "无法买入(一字板)",
   "buy_reason": "竞价一字封死, 只能等开板或次日; 追高风险极大",
@@ -10583,7 +10759,7 @@
   "pos60": 80.3,
   "bias20": 6.4,
   "prev_chg": 1.85,
-  "amount_yi": 13.26,
+  "amount_yi": 22.36,
   "first_time": "09:47:14",
   "first_sec": 35234,
   "seal_fund": 5259.4,
@@ -10612,10 +10788,10 @@
    "2026中报扭亏",
    "固态电池"
   ],
-  "idx_chg": -0.54,
-  "idx_ma20": -0.0167,
-  "idx_ret5": -1.94,
-  "idx_ret20": -3.16,
+  "idx_chg": -0.26,
+  "idx_ma20": -0.9807,
+  "idx_ret5": 0.35,
+  "idx_ret20": -99.71,
   "idx_above_ma20": 0,
   "day_lian_count": 2,
   "board": "小盘股",
@@ -10698,7 +10874,7 @@
   "pos60": 100.0,
   "bias20": 16.1,
   "prev_chg": 3.25,
-  "amount_yi": 13.18,
+  "amount_yi": 11.55,
   "first_time": "11:12:25",
   "first_sec": 40345,
   "seal_fund": 1078.5,
@@ -10718,10 +10894,10 @@
    "福建自贸区",
    "充电桩"
   ],
-  "idx_chg": -0.54,
-  "idx_ma20": -0.0167,
-  "idx_ret5": -1.94,
-  "idx_ret20": -3.16,
+  "idx_chg": -0.26,
+  "idx_ma20": -0.9807,
+  "idx_ret5": 0.35,
+  "idx_ret20": -99.71,
   "idx_above_ma20": 0,
   "day_lian_count": 2,
   "board": "小盘股",
@@ -10804,7 +10980,7 @@
   "pos60": 100.0,
   "bias20": 6.1,
   "prev_chg": 2.81,
-  "amount_yi": 12.98,
+  "amount_yi": 2.21,
   "first_time": "",
   "first_sec": 99999,
   "seal_fund": 0,
@@ -10821,10 +10997,10 @@
    "海外业务",
    "微盘股"
   ],
-  "idx_chg": -0.41,
-  "idx_ma20": -0.0122,
-  "idx_ret5": -1.49,
-  "idx_ret20": -0.72,
+  "idx_chg": -0.79,
+  "idx_ma20": -0.9449,
+  "idx_ret5": -2.07,
+  "idx_ret20": -99.71,
   "idx_above_ma20": 0,
   "day_lian_count": 1,
   "board": "纺织服饰",
@@ -10904,10 +11080,10 @@
   "ret_low": -1.73,
   "is_lian": 0,
   "vol_ratio": 1.71,
-  "pos60": 29.9,
-  "bias20": 6.1,
+  "pos60": 30.5,
+  "bias20": 6.3,
   "prev_chg": -1.32,
-  "amount_yi": 12.88,
+  "amount_yi": 1.0,
   "first_time": "09:55:00",
   "first_sec": 35700,
   "seal_fund": 0,
@@ -10929,11 +11105,11 @@
    "保险重仓",
    "智算中心（AIDC）"
   ],
-  "idx_chg": 0.1,
-  "idx_ma20": 0.0095,
-  "idx_ret5": 0.89,
-  "idx_ret20": 0.83,
-  "idx_above_ma20": 1,
+  "idx_chg": -1.16,
+  "idx_ma20": -0.0203,
+  "idx_ret5": -1.81,
+  "idx_ret20": -2.76,
+  "idx_above_ma20": 0,
   "day_lian_count": 2,
   "board": "氢能源",
   "board_zt_n": 1,
@@ -10944,7 +11120,7 @@
   "pool_rank_time": 2,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 73,
+  "score": 62,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -10975,14 +11151,18 @@
     "v": 3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘大跌(<-1%)",
+    "v": -6
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
-  "level": "极高",
+  "level": "高",
   "auction": "符合预期",
-  "buy_point": "低吸",
-  "buy_reason": "符合预期但预测分高; 分歧低吸, 盯板块联动与封单",
+  "buy_point": "观望",
+  "buy_reason": "平开+预测分低; 连板概率低, 放弃",
   "first_time_5m": "09:55",
   "first_min": 595,
   "breaks": 0,
@@ -11017,7 +11197,7 @@
   "pos60": 25.4,
   "bias20": -5.8,
   "prev_chg": -0.88,
-  "amount_yi": 12.94,
+  "amount_yi": 1.62,
   "first_time": "13:06:28",
   "first_sec": 47188,
   "seal_fund": 258.4,
@@ -11044,10 +11224,10 @@
    "DeepSeek概念",
    "量子科技"
   ],
-  "idx_chg": 3.73,
-  "idx_ma20": 0.0005,
-  "idx_ret5": 2.06,
-  "idx_ret20": 0.21,
+  "idx_chg": -1.77,
+  "idx_ma20": 0.0193,
+  "idx_ret5": 0.08,
+  "idx_ret20": 5.07,
   "idx_above_ma20": 1,
   "day_lian_count": 19,
   "board": "人工智能",
@@ -11059,7 +11239,7 @@
   "pool_rank_time": 9,
   "auction_tag": "大超预期",
   "buy_hint_base": "半路",
-  "score": 43,
+  "score": 31,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -11090,8 +11270,8 @@
     "v": 0
    },
    {
-    "name": "大盘大涨(≥2%)",
-    "v": 6
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
   "level": "低",
@@ -11132,7 +11312,7 @@
   "pos60": 83.1,
   "bias20": 17.5,
   "prev_chg": 7.17,
-  "amount_yi": 13.11,
+  "amount_yi": 6.72,
   "first_time": "09:30:26",
   "first_sec": 34226,
   "seal_fund": 1285.0,
@@ -11159,10 +11339,10 @@
    "DeepSeek概念",
    "量子科技"
   ],
-  "idx_chg": -1.24,
-  "idx_ma20": 0.0033,
-  "idx_ret5": 0.34,
-  "idx_ret20": -0.84,
+  "idx_chg": 0.74,
+  "idx_ma20": 0.0056,
+  "idx_ret5": -0.33,
+  "idx_ret20": 3.22,
   "idx_above_ma20": 1,
   "day_lian_count": 1,
   "board": "垂直应用软件",
@@ -11174,7 +11354,7 @@
   "pool_rank_time": 1,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 48,
+  "score": 56,
   "scoreDetail": [
    {
     "name": "早秒板(9:35前)",
@@ -11205,8 +11385,8 @@
     "v": 0
    },
    {
-    "name": "大盘大跌(<-1%)",
-    "v": -6
+    "name": "大盘红盘",
+    "v": 2
    }
   ],
   "level": "中",
@@ -11247,7 +11427,7 @@
   "pos60": 100.0,
   "bias20": 28.4,
   "prev_chg": 5.75,
-  "amount_yi": 13.05,
+  "amount_yi": 4.11,
   "first_time": "09:35:00",
   "first_sec": 34500,
   "seal_fund": 0,
@@ -11274,11 +11454,11 @@
    "DeepSeek概念",
    "量子科技"
   ],
-  "idx_chg": -0.65,
-  "idx_ma20": 0.0084,
-  "idx_ret5": 0.29,
-  "idx_ret20": -0.14,
-  "idx_above_ma20": 1,
+  "idx_chg": 0.08,
+  "idx_ma20": -0.0087,
+  "idx_ret5": -0.74,
+  "idx_ret20": 0.25,
+  "idx_above_ma20": 0,
   "day_lian_count": 2,
   "board": "垂直应用软件",
   "board_zt_n": 1,
@@ -11289,7 +11469,7 @@
   "pool_rank_time": 1,
   "auction_tag": "大超预期",
   "buy_hint_base": "低吸",
-  "score": 33,
+  "score": 34,
   "scoreDetail": [
    {
     "name": "早秒板(9:35前)",
@@ -11320,8 +11500,12 @@
     "v": -3
    },
    {
-    "name": "大盘小跌",
-    "v": -2
+    "name": "大盘红盘",
+    "v": 2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "低",
@@ -11344,6 +11528,120 @@
   "d2_open_ret_from_2board": -13.66
  },
  {
+  "pending": 1,
+  "first_src": "5m",
+  "code": "600571",
+  "name": "信雅达",
+  "date": "20261221",
+  "limit": 10,
+  "buy": 11.14,
+  "open": 10.43,
+  "close": 11.14,
+  "ret_open": null,
+  "ret_close": null,
+  "ret_high": null,
+  "ret_low": null,
+  "is_lian": null,
+  "vol_ratio": 0.32,
+  "pos60": 62.8,
+  "bias20": 14.0,
+  "prev_chg": -2.22,
+  "amount_yi": 1.83,
+  "first_time": "09:40:00",
+  "first_sec": 34800,
+  "seal_fund": 0,
+  "boards": [
+   "垂直应用软件",
+   "计算机",
+   "软件开发",
+   "互联网服务",
+   "创投",
+   "移动支付",
+   "长江三角",
+   "大数据",
+   "互联网金融",
+   "国产软件",
+   "IPO受益",
+   "人工智能",
+   "AI智能体",
+   "百度概念",
+   "数字货币",
+   "数据安全",
+   "跨境支付",
+   "信创",
+   "数字水印",
+   "DeepSeek概念",
+   "量子科技"
+  ],
+  "idx_chg": 0.6,
+  "idx_ma20": -0.0286,
+  "idx_ret5": -1.59,
+  "idx_ret20": -4.62,
+  "idx_above_ma20": 0,
+  "day_lian_count": 4,
+  "board": "人工智能",
+  "board_zt_n": 1,
+  "board_co_zt": 2,
+  "board_rank_time": 2,
+  "board_rank_fund": 1,
+  "board_rank_amt": 2,
+  "pool_rank_time": 2,
+  "auction_tag": "待竞价",
+  "buy_hint_base": "待验证",
+  "score": 62,
+  "scoreDetail": [
+   {
+    "name": "早盘(9:35-9:50)",
+    "v": 6
+   },
+   {
+    "name": "封单未知",
+    "v": 0
+   },
+   {
+    "name": "板块2-3只联动",
+    "v": 3
+   },
+   {
+    "name": "板块前排",
+    "v": 3
+   },
+   {
+    "name": "中位(40-70%)最佳",
+    "v": 8
+   },
+   {
+    "name": "乖离8-15%(偏高)",
+    "v": -4
+   },
+   {
+    "name": "量比<1(缩量)",
+    "v": -3
+   },
+   {
+    "name": "大盘红盘",
+    "v": 2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
+   }
+  ],
+  "level": "高",
+  "auction": "待竞价",
+  "auction_plan": "预测分62(高)，板块联动2只。次日竞价≥5%→打板；3~5%→半路；0~3%→观望(该档二板炸板64%)；低开→放弃(低开组二板炸板100%)",
+  "buy_point": "待竞价",
+  "buy_reason": "预测分62(高)，板块联动2只。次日竞价≥5%→打板；3~5%→半路；0~3%→观望(该档二板炸板64%)；低开→放弃(低开组二板炸板100%)",
+  "first_time_5m": "09:40",
+  "first_min": 580,
+  "breaks": 0,
+  "hold_ratio": 100.0,
+  "seal_volx": 0.95,
+  "early_ratio": 89.9,
+  "sealed_end": 1,
+  "m5_bars": 48
+ },
+ {
   "pending": 0,
   "first_src": "tdx",
   "code": "600666",
@@ -11362,7 +11660,7 @@
   "pos60": 28.4,
   "bias20": 0.5,
   "prev_chg": 2.75,
-  "amount_yi": 13.11,
+  "amount_yi": 6.44,
   "first_time": "09:31:35",
   "first_sec": 34295,
   "seal_fund": 1317.5,
@@ -11386,10 +11684,10 @@
    "黑龙江自贸区",
    "算力租赁"
   ],
-  "idx_chg": 3.73,
-  "idx_ma20": 0.0005,
-  "idx_ret5": 2.06,
-  "idx_ret20": 0.21,
+  "idx_chg": -1.77,
+  "idx_ma20": 0.0193,
+  "idx_ret5": 0.08,
+  "idx_ret20": 5.07,
   "idx_above_ma20": 1,
   "day_lian_count": 19,
   "board": "人工智能",
@@ -11401,7 +11699,7 @@
   "pool_rank_time": 2,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 83,
+  "score": 71,
   "scoreDetail": [
    {
     "name": "早秒板(9:35前)",
@@ -11432,8 +11730,8 @@
     "v": 0
    },
    {
-    "name": "大盘大涨(≥2%)",
-    "v": 6
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
   "level": "极高",
@@ -11474,7 +11772,7 @@
   "pos60": 100.0,
   "bias20": 5.8,
   "prev_chg": -2.17,
-  "amount_yi": 12.89,
+  "amount_yi": 1.13,
   "first_time": "14:52:59",
   "first_sec": 53579,
   "seal_fund": 628.4,
@@ -11492,10 +11790,10 @@
    "2026中报首亏",
    "造纸印刷"
   ],
-  "idx_chg": 0.71,
-  "idx_ma20": -0.0082,
-  "idx_ret5": -1.52,
-  "idx_ret20": -0.07,
+  "idx_chg": -1.04,
+  "idx_ma20": -0.9714,
+  "idx_ret5": 0.0,
+  "idx_ret20": -99.71,
   "idx_above_ma20": 0,
   "day_lian_count": 5,
   "board": "轻工制造",
@@ -11507,7 +11805,7 @@
   "pool_rank_time": 5,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 22,
+  "score": 14,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -11538,8 +11836,8 @@
     "v": 0
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    },
    {
     "name": "大盘破20日线",
@@ -11578,7 +11876,7 @@
   "pos60": 50.6,
   "bias20": 6.6,
   "prev_chg": 1.16,
-  "amount_yi": 12.94,
+  "amount_yi": 1.71,
   "first_time": "10:18:07",
   "first_sec": 37087,
   "seal_fund": 4613.9,
@@ -11596,11 +11894,11 @@
    "2026中报首亏",
    "造纸印刷"
   ],
-  "idx_chg": 0.08,
-  "idx_ma20": -0.0062,
-  "idx_ret5": 1.54,
-  "idx_ret20": -3.61,
-  "idx_above_ma20": 0,
+  "idx_chg": -0.25,
+  "idx_ma20": 0.0285,
+  "idx_ret5": 0.76,
+  "idx_ret20": 2.51,
+  "idx_above_ma20": 1,
   "day_lian_count": 4,
   "board": "高市净率",
   "board_zt_n": 1,
@@ -11611,7 +11909,7 @@
   "pool_rank_time": 2,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 78,
+  "score": 77,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -11642,12 +11940,8 @@
     "v": 3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘小跌",
+    "v": -2
    }
   ],
   "level": "极高",
@@ -11682,7 +11976,7 @@
   "pos60": 49.6,
   "bias20": 13.4,
   "prev_chg": 0.29,
-  "amount_yi": 12.98,
+  "amount_yi": 2.36,
   "first_time": "11:20:00",
   "first_sec": 40800,
   "seal_fund": 0,
@@ -11700,11 +11994,11 @@
    "2026中报首亏",
    "造纸印刷"
   ],
-  "idx_chg": -0.15,
-  "idx_ma20": 0.0056,
-  "idx_ret5": -0.36,
-  "idx_ret20": 0.96,
-  "idx_above_ma20": 1,
+  "idx_chg": -0.5,
+  "idx_ma20": -0.0266,
+  "idx_ret5": -1.9,
+  "idx_ret20": -2.87,
+  "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "最近多板",
   "board_zt_n": 3,
@@ -11715,7 +12009,7 @@
   "pool_rank_time": 2,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 52,
+  "score": 49,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -11748,6 +12042,10 @@
    {
     "name": "大盘小跌",
     "v": -2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "中",
@@ -11788,7 +12086,7 @@
   "pos60": 100.0,
   "bias20": 8.6,
   "prev_chg": 2.51,
-  "amount_yi": 12.64,
+  "amount_yi": 0.15,
   "first_time": "09:25:02",
   "first_sec": 33902,
   "seal_fund": 248869.4,
@@ -11805,11 +12103,11 @@
    "定增预案",
    "增发预案指数"
   ],
-  "idx_chg": 0.97,
-  "idx_ma20": 0.007,
-  "idx_ret5": 1.66,
-  "idx_ret20": 1.75,
-  "idx_above_ma20": 1,
+  "idx_chg": 0.26,
+  "idx_ma20": -0.0013,
+  "idx_ret5": -1.03,
+  "idx_ret20": 1.5,
+  "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "长江三角",
   "board_zt_n": 1,
@@ -11820,7 +12118,7 @@
   "pool_rank_time": 1,
   "auction_tag": "大超预期",
   "buy_hint_base": "半路",
-  "score": 53,
+  "score": 50,
   "scoreDetail": [
    {
     "name": "早秒板(9:35前)",
@@ -11853,6 +12151,10 @@
    {
     "name": "大盘红盘",
     "v": 2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "中",
@@ -11887,7 +12189,7 @@
   "pos60": 64.5,
   "bias20": -0.5,
   "prev_chg": -4.34,
-  "amount_yi": 13.17,
+  "amount_yi": 10.57,
   "first_time": "09:25:01",
   "first_sec": 33901,
   "seal_fund": 13094.3,
@@ -11904,10 +12206,10 @@
    "定增预案",
    "增发预案指数"
   ],
-  "idx_chg": 3.73,
-  "idx_ma20": 0.0005,
-  "idx_ret5": 2.06,
-  "idx_ret20": 0.21,
+  "idx_chg": -1.77,
+  "idx_ma20": 0.0193,
+  "idx_ret5": 0.08,
+  "idx_ret20": 5.07,
   "idx_above_ma20": 1,
   "day_lian_count": 19,
   "board": "定增预案",
@@ -11919,7 +12221,7 @@
   "pool_rank_time": 1,
   "auction_tag": "大超预期",
   "buy_hint_base": "打板",
-  "score": 77,
+  "score": 65,
   "scoreDetail": [
    {
     "name": "早秒板(9:35前)",
@@ -11950,11 +12252,11 @@
     "v": -3
    },
    {
-    "name": "大盘大涨(≥2%)",
-    "v": 6
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
-  "level": "极高",
+  "level": "高",
   "auction": "大超预期",
   "buy_point": "打板",
   "buy_reason": "高分开盘+预测分高+板块共振; 打回封确认, 切忌追高秒板",
@@ -11992,7 +12294,7 @@
   "pos60": 83.3,
   "bias20": 3.8,
   "prev_chg": 2.09,
-  "amount_yi": 13.0,
+  "amount_yi": 2.6,
   "first_time": "09:31:12",
   "first_sec": 34272,
   "seal_fund": 3741.1,
@@ -12006,11 +12308,11 @@
    "长江三角",
    "生物疫苗"
   ],
-  "idx_chg": -0.43,
-  "idx_ma20": -0.0245,
-  "idx_ret5": -0.69,
-  "idx_ret20": -3.38,
-  "idx_above_ma20": 0,
+  "idx_chg": 1.21,
+  "idx_ma20": 0.021,
+  "idx_ret5": 3.81,
+  "idx_ret20": 0.76,
+  "idx_above_ma20": 1,
   "day_lian_count": 3,
   "board": "化学制剂",
   "board_zt_n": 1,
@@ -12021,7 +12323,7 @@
   "pool_rank_time": 1,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 68,
+  "score": 75,
   "scoreDetail": [
    {
     "name": "早秒板(9:35前)",
@@ -12052,15 +12354,11 @@
     "v": 8
    },
    {
-    "name": "大盘小跌",
-    "v": -2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘红盘",
+    "v": 2
    }
   ],
-  "level": "高",
+  "level": "极高",
   "auction": "符合预期",
   "buy_point": "低吸",
   "buy_reason": "符合预期但预测分高; 分歧低吸, 盯板块联动与封单",
@@ -12092,7 +12390,7 @@
   "pos60": 43.1,
   "bias20": 2.1,
   "prev_chg": -3.23,
-  "amount_yi": 12.93,
+  "amount_yi": 1.56,
   "first_time": "10:33:22",
   "first_sec": 38002,
   "seal_fund": 3098.9,
@@ -12108,11 +12406,11 @@
    "风险提示",
    "机器人概念"
   ],
-  "idx_chg": 0.24,
-  "idx_ma20": -0.0369,
-  "idx_ret5": -2.56,
-  "idx_ret20": -5.54,
-  "idx_above_ma20": 0,
+  "idx_chg": 0.79,
+  "idx_ma20": 0.0003,
+  "idx_ret5": -0.78,
+  "idx_ret20": -0.87,
+  "idx_above_ma20": 1,
   "day_lian_count": 3,
   "board": "机械设备",
   "board_zt_n": 2,
@@ -12123,7 +12421,7 @@
   "pool_rank_time": 2,
   "auction_tag": "大超预期",
   "buy_hint_base": "半路",
-  "score": 84,
+  "score": 87,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -12156,10 +12454,6 @@
    {
     "name": "大盘红盘",
     "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
    }
   ],
   "level": "极高",
@@ -12194,7 +12488,7 @@
   "pos60": 100.0,
   "bias20": 4.8,
   "prev_chg": 0,
-  "amount_yi": 13.3,
+  "amount_yi": 33.57,
   "first_time": "09:39:10",
   "first_sec": 34750,
   "seal_fund": 42987.2,
@@ -12241,11 +12535,11 @@
    "特高压",
    "新能源车"
   ],
-  "idx_chg": -0.97,
-  "idx_ma20": 0.0022,
-  "idx_ret5": 0.74,
-  "idx_ret20": 1.62,
-  "idx_above_ma20": 1,
+  "idx_chg": -0.09,
+  "idx_ma20": -0.9951,
+  "idx_ret5": 1.57,
+  "idx_ret20": -99.7,
+  "idx_above_ma20": 0,
   "day_lian_count": 5,
   "board": "电商概念",
   "board_zt_n": 2,
@@ -12256,7 +12550,7 @@
   "pool_rank_time": 4,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 51,
+  "score": 48,
   "scoreDetail": [
    {
     "name": "早盘(9:35-9:50)",
@@ -12289,6 +12583,10 @@
    {
     "name": "大盘小跌",
     "v": -2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "中",
@@ -12323,7 +12621,7 @@
   "pos60": 100.0,
   "bias20": 18.0,
   "prev_chg": 8.52,
-  "amount_yi": 13.4,
+  "amount_yi": 73.69,
   "first_time": "14:27:21",
   "first_sec": 52041,
   "seal_fund": 15519.9,
@@ -12370,11 +12668,11 @@
    "特高压",
    "新能源车"
   ],
-  "idx_chg": 0.28,
-  "idx_ma20": 0.0039,
-  "idx_ret5": 0.26,
-  "idx_ret20": 0.12,
-  "idx_above_ma20": 1,
+  "idx_chg": -0.69,
+  "idx_ma20": -0.9917,
+  "idx_ret5": -1.8,
+  "idx_ret20": -99.71,
+  "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "中证500",
   "board_zt_n": 2,
@@ -12385,7 +12683,7 @@
   "pool_rank_time": 3,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 38,
+  "score": 31,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -12416,8 +12714,12 @@
     "v": 3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘小跌",
+    "v": -2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "低",
@@ -12452,7 +12754,7 @@
   "pos60": 8.9,
   "bias20": -5.3,
   "prev_chg": 1.16,
-  "amount_yi": 13.18,
+  "amount_yi": 12.36,
   "first_time": "14:45:00",
   "first_sec": 53100,
   "seal_fund": 0,
@@ -12499,10 +12801,10 @@
    "特高压",
    "新能源车"
   ],
-  "idx_chg": 3.73,
-  "idx_ma20": 0.0005,
-  "idx_ret5": 2.06,
-  "idx_ret20": 0.21,
+  "idx_chg": -1.77,
+  "idx_ma20": 0.0193,
+  "idx_ret5": 0.08,
+  "idx_ret20": 5.07,
   "idx_above_ma20": 1,
   "day_lian_count": 19,
   "board": "数据中心",
@@ -12514,7 +12816,7 @@
   "pool_rank_time": 15,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 61,
+  "score": 49,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -12545,11 +12847,11 @@
     "v": 3
    },
    {
-    "name": "大盘大涨(≥2%)",
-    "v": 6
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
-  "level": "高",
+  "level": "中",
   "auction": "符合预期",
   "buy_point": "观望",
   "buy_reason": "平开+预测分低; 连板概率低, 放弃",
@@ -12587,7 +12889,7 @@
   "pos60": 100.0,
   "bias20": 4.8,
   "prev_chg": 0,
-  "amount_yi": 13.25,
+  "amount_yi": 20.68,
   "first_time": "09:34:51",
   "first_sec": 34491,
   "seal_fund": 24004.4,
@@ -12601,11 +12903,11 @@
    "军民融合",
    "军工"
   ],
-  "idx_chg": -0.97,
-  "idx_ma20": 0.0022,
-  "idx_ret5": 0.74,
-  "idx_ret20": 1.62,
-  "idx_above_ma20": 1,
+  "idx_chg": -0.09,
+  "idx_ma20": -0.9951,
+  "idx_ret5": 1.57,
+  "idx_ret20": -99.7,
+  "idx_above_ma20": 0,
   "day_lian_count": 5,
   "board": "股东户数增加",
   "board_zt_n": 2,
@@ -12616,7 +12918,7 @@
   "pool_rank_time": 3,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 62,
+  "score": 59,
   "scoreDetail": [
    {
     "name": "早秒板(9:35前)",
@@ -12649,6 +12951,10 @@
    {
     "name": "大盘小跌",
     "v": -2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "高",
@@ -12683,7 +12989,7 @@
   "pos60": 34.6,
   "bias20": 0.1,
   "prev_chg": -1.86,
-  "amount_yi": 13.12,
+  "amount_yi": 7.17,
   "first_time": "09:38:06",
   "first_sec": 34686,
   "seal_fund": 20701.1,
@@ -12697,11 +13003,11 @@
    "军民融合",
    "军工"
   ],
-  "idx_chg": 0.24,
-  "idx_ma20": -0.0369,
-  "idx_ret5": -2.56,
-  "idx_ret20": -5.54,
-  "idx_above_ma20": 0,
+  "idx_chg": 0.79,
+  "idx_ma20": 0.0003,
+  "idx_ret5": -0.78,
+  "idx_ret20": -0.87,
+  "idx_above_ma20": 1,
   "day_lian_count": 3,
   "board": "地面兵装Ⅲ",
   "board_zt_n": 1,
@@ -12712,7 +13018,7 @@
   "pool_rank_time": 1,
   "auction_tag": "大超预期",
   "buy_hint_base": "低吸",
-  "score": 58,
+  "score": 61,
   "scoreDetail": [
    {
     "name": "早盘(9:35-9:50)",
@@ -12745,10 +13051,6 @@
    {
     "name": "大盘红盘",
     "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
    }
   ],
   "level": "高",
@@ -12783,7 +13085,7 @@
   "pos60": 51.0,
   "bias20": 7.0,
   "prev_chg": -0.6,
-  "amount_yi": 13.25,
+  "amount_yi": 21.42,
   "first_time": "13:52:51",
   "first_sec": 49971,
   "seal_fund": 4674.1,
@@ -12797,11 +13099,11 @@
    "军民融合",
    "军工"
   ],
-  "idx_chg": -0.67,
-  "idx_ma20": -0.0053,
-  "idx_ret5": -0.92,
-  "idx_ret20": -1.39,
-  "idx_above_ma20": 0,
+  "idx_chg": 0.68,
+  "idx_ma20": 0.0202,
+  "idx_ret5": 1.29,
+  "idx_ret20": 3.33,
+  "idx_above_ma20": 1,
   "day_lian_count": 2,
   "board": "地面兵装Ⅲ",
   "board_zt_n": 1,
@@ -12812,7 +13114,7 @@
   "pool_rank_time": 2,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 50,
+  "score": 57,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -12843,12 +13145,8 @@
     "v": 0
    },
    {
-    "name": "大盘小跌",
-    "v": -2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘红盘",
+    "v": 2
    }
   ],
   "level": "中",
@@ -12883,7 +13181,7 @@
   "pos60": 33.9,
   "bias20": -1.1,
   "prev_chg": -0.88,
-  "amount_yi": 13.01,
+  "amount_yi": 2.78,
   "first_time": "09:37:03",
   "first_sec": 34623,
   "seal_fund": 2251.8,
@@ -12906,10 +13204,10 @@
    "房屋检测",
    "VPN"
   ],
-  "idx_chg": 3.73,
-  "idx_ma20": 0.0005,
-  "idx_ret5": 2.06,
-  "idx_ret20": 0.21,
+  "idx_chg": -1.77,
+  "idx_ma20": 0.0193,
+  "idx_ret5": 0.08,
+  "idx_ret20": 5.07,
   "idx_above_ma20": 1,
   "day_lian_count": 19,
   "board": "数据中心",
@@ -12921,7 +13219,7 @@
   "pool_rank_time": 4,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 90,
+  "score": 78,
   "scoreDetail": [
    {
     "name": "早盘(9:35-9:50)",
@@ -12952,8 +13250,8 @@
     "v": 8
    },
    {
-    "name": "大盘大涨(≥2%)",
-    "v": 6
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
   "level": "极高",
@@ -12991,10 +13289,10 @@
   "ret_low": -8.14,
   "is_lian": 0,
   "vol_ratio": 4.69,
-  "pos60": 97.6,
-  "bias20": 5.6,
+  "pos60": 100.0,
+  "bias20": 5.9,
   "prev_chg": -1.51,
-  "amount_yi": 12.93,
+  "amount_yi": 1.53,
   "first_time": "09:35:19",
   "first_sec": 34519,
   "seal_fund": 1591.1,
@@ -13010,10 +13308,10 @@
    "西部大开发",
    "新能源"
   ],
-  "idx_chg": 0.91,
-  "idx_ma20": -0.0256,
-  "idx_ret5": -0.85,
-  "idx_ret20": -6.85,
+  "idx_chg": -1.39,
+  "idx_ma20": -0.013,
+  "idx_ret5": -0.88,
+  "idx_ret20": -1.32,
   "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "乡村振兴",
@@ -13025,7 +13323,7 @@
   "pool_rank_time": 1,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 70,
+  "score": 62,
   "scoreDetail": [
    {
     "name": "早盘(9:35-9:50)",
@@ -13056,15 +13354,15 @@
     "v": 8
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    },
    {
     "name": "大盘破20日线",
     "v": -3
    }
   ],
-  "level": "极高",
+  "level": "高",
   "auction": "不及预期",
   "buy_point": "放弃",
   "buy_reason": "低开+预测分低; 走弱确认, 放弃",
@@ -13093,10 +13391,10 @@
   "ret_low": -2.95,
   "is_lian": 0,
   "vol_ratio": 4.04,
-  "pos60": 49.0,
+  "pos60": 49.5,
   "bias20": 2.8,
   "prev_chg": -4.08,
-  "amount_yi": 12.95,
+  "amount_yi": 1.75,
   "first_time": "11:16:12",
   "first_sec": 40572,
   "seal_fund": 1014.9,
@@ -13112,11 +13410,11 @@
    "西部大开发",
    "新能源"
   ],
-  "idx_chg": 0.01,
-  "idx_ma20": -0.0378,
-  "idx_ret5": -2.82,
-  "idx_ret20": -4.78,
-  "idx_above_ma20": 0,
+  "idx_chg": 0.4,
+  "idx_ma20": 0.0416,
+  "idx_ret5": 3.41,
+  "idx_ret20": 7.89,
+  "idx_above_ma20": 1,
   "day_lian_count": 3,
   "board": "机械设备",
   "board_zt_n": 1,
@@ -13127,7 +13425,7 @@
   "pool_rank_time": 3,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 75,
+  "score": 78,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -13160,10 +13458,6 @@
    {
     "name": "大盘红盘",
     "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
    }
   ],
   "level": "极高",
@@ -13201,10 +13495,10 @@
   "ret_low": -3.0,
   "is_lian": 0,
   "vol_ratio": 1.06,
-  "pos60": 75.0,
+  "pos60": 75.9,
   "bias20": 11.4,
   "prev_chg": -5.96,
-  "amount_yi": 12.94,
+  "amount_yi": 1.62,
   "first_time": "14:13:16",
   "first_sec": 51196,
   "seal_fund": 2235.6,
@@ -13220,10 +13514,10 @@
    "西部大开发",
    "新能源"
   ],
-  "idx_chg": 0.4,
-  "idx_ma20": 0.0163,
-  "idx_ret5": 5.5,
-  "idx_ret20": -0.5,
+  "idx_chg": -0.41,
+  "idx_ma20": 0.0024,
+  "idx_ret5": -2.34,
+  "idx_ret20": 3.15,
   "idx_above_ma20": 1,
   "day_lian_count": 1,
   "board": "其他通用设备",
@@ -13235,7 +13529,7 @@
   "pool_rank_time": 1,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 47,
+  "score": 43,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -13266,11 +13560,11 @@
     "v": 3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘小跌",
+    "v": -2
    }
   ],
-  "level": "中",
+  "level": "低",
   "auction": "不及预期",
   "buy_point": "放弃",
   "buy_reason": "低开+预测分低; 走弱确认, 放弃",
@@ -13290,7 +13584,7 @@
   "d2_open_ret_from_2board": -7.84
  },
  {
-  "pending": 1,
+  "pending": 0,
   "first_src": "5m",
   "code": "603109",
   "name": "神驰机电",
@@ -13299,16 +13593,16 @@
   "buy": 17.92,
   "open": 16.45,
   "close": 17.92,
-  "ret_open": null,
-  "ret_close": null,
-  "ret_high": null,
-  "ret_low": null,
-  "is_lian": null,
+  "ret_open": 4.02,
+  "ret_close": 5.69,
+  "ret_high": 9.99,
+  "ret_low": 3.96,
+  "is_lian": 0,
   "vol_ratio": 2.55,
-  "pos60": 98.7,
+  "pos60": 99.8,
   "bias20": 12.4,
   "prev_chg": -1.87,
-  "amount_yi": 13.0,
+  "amount_yi": 2.63,
   "first_time": "09:50:00",
   "first_sec": 35400,
   "seal_fund": 0,
@@ -13324,22 +13618,22 @@
    "西部大开发",
    "新能源"
   ],
-  "idx_chg": 0.1,
-  "idx_ma20": 0.0039,
-  "idx_ret5": -0.26,
-  "idx_ret20": 2.43,
-  "idx_above_ma20": 1,
+  "idx_chg": -0.68,
+  "idx_ma20": -0.0365,
+  "idx_ret5": -3.31,
+  "idx_ret20": -4.26,
+  "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "乡村振兴",
-  "board_zt_n": 1,
+  "board_zt_n": 2,
   "board_co_zt": 1,
   "board_rank_time": 1,
   "board_rank_fund": 1,
   "board_rank_amt": 2,
   "pool_rank_time": 1,
-  "auction_tag": "待竞价",
-  "buy_hint_base": "待验证",
-  "score": 54,
+  "auction_tag": "超预期",
+  "buy_hint_base": "半路",
+  "score": 47,
   "scoreDetail": [
    {
     "name": "早盘(9:35-9:50)",
@@ -13370,15 +13664,18 @@
     "v": 0
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘小跌",
+    "v": -2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "中",
-  "auction": "待竞价",
-  "auction_plan": "预测分54(中)，板块联动1只。次日竞价≥5%→打板；3~5%→半路；0~3%→观望(该档二板炸板64%)；低开→放弃(低开组二板炸板100%)",
-  "buy_point": "待竞价",
-  "buy_reason": "预测分54(中)，板块联动1只。次日竞价≥5%→打板；3~5%→半路；0~3%→观望(该档二板炸板64%)；低开→放弃(低开组二板炸板100%)",
+  "auction": "超预期",
+  "buy_point": "低吸/观望",
+  "buy_reason": "超预期但预测分一般; 低吸博承接, 不追高",
   "first_time_5m": "09:50",
   "first_min": 590,
   "breaks": 1,
@@ -13386,7 +13683,13 @@
   "seal_volx": 22.05,
   "early_ratio": 58.1,
   "sealed_end": 1,
-  "m5_bars": 48
+  "m5_bars": 48,
+  "d1_fall_from_high": 3.9,
+  "d1_amplitude": 6.0,
+  "d1_touch_2board": 1,
+  "d1_sealed_2board": 0,
+  "d1_broken_2board": 1,
+  "d2_open_ret_from_2board": null
  },
  {
   "pending": 0,
@@ -13407,7 +13710,7 @@
   "pos60": 100.0,
   "bias20": 6.0,
   "prev_chg": -2.5,
-  "amount_yi": 13.03,
+  "amount_yi": 3.55,
   "first_time": "09:25:02",
   "first_sec": 33902,
   "seal_fund": 38264.1,
@@ -13435,10 +13738,10 @@
    "零售概念",
    "抖音概念(字节概念)"
   ],
-  "idx_chg": -0.3,
-  "idx_ma20": -0.002,
-  "idx_ret5": -0.56,
-  "idx_ret20": -0.25,
+  "idx_chg": 0.09,
+  "idx_ma20": -0.9941,
+  "idx_ret5": 2.11,
+  "idx_ret20": -99.7,
   "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "新零售",
@@ -13450,7 +13753,7 @@
   "pool_rank_time": 1,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 53,
+  "score": 57,
   "scoreDetail": [
    {
     "name": "早秒板(9:35前)",
@@ -13481,8 +13784,8 @@
     "v": -3
    },
    {
-    "name": "大盘小跌",
-    "v": -2
+    "name": "大盘红盘",
+    "v": 2
    },
    {
     "name": "大盘破20日线",
@@ -13521,7 +13824,7 @@
   "pos60": 60.9,
   "bias20": 3.1,
   "prev_chg": -9.33,
-  "amount_yi": 12.86,
+  "amount_yi": 0.86,
   "first_time": "10:41:37",
   "first_sec": 38497,
   "seal_fund": 6200.5,
@@ -13535,11 +13838,11 @@
    "氢能源",
    "天然气"
   ],
-  "idx_chg": 0.24,
-  "idx_ma20": -0.0369,
-  "idx_ret5": -2.56,
-  "idx_ret20": -5.54,
-  "idx_above_ma20": 0,
+  "idx_chg": 0.79,
+  "idx_ma20": 0.0003,
+  "idx_ret5": -0.78,
+  "idx_ret20": -0.87,
+  "idx_above_ma20": 1,
   "day_lian_count": 3,
   "board": "机械设备",
   "board_zt_n": 1,
@@ -13550,7 +13853,7 @@
   "pool_rank_time": 3,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 76,
+  "score": 79,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -13583,10 +13886,6 @@
    {
     "name": "大盘红盘",
     "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
    }
   ],
   "level": "极高",
@@ -13619,9 +13918,9 @@
   "is_lian": 0,
   "vol_ratio": 1.75,
   "pos60": 14.8,
-  "bias20": -7.9,
+  "bias20": -7.8,
   "prev_chg": -6.55,
-  "amount_yi": 13.0,
+  "amount_yi": 2.7,
   "first_time": "14:08:01",
   "first_sec": 50881,
   "seal_fund": 1301,
@@ -13656,11 +13955,11 @@
    "汽车电子",
    "先进封装"
   ],
-  "idx_chg": 2.16,
-  "idx_ma20": -0.0079,
-  "idx_ret5": 0.13,
-  "idx_ret20": -4.06,
-  "idx_above_ma20": 0,
+  "idx_chg": -0.25,
+  "idx_ma20": 0.0199,
+  "idx_ret5": 3.8,
+  "idx_ret20": 1.47,
+  "idx_above_ma20": 1,
   "day_lian_count": 3,
   "board": "工控设备",
   "board_zt_n": 1,
@@ -13671,7 +13970,7 @@
   "pool_rank_time": 1,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 54,
+  "score": 49,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -13702,12 +14001,8 @@
     "v": 3
    },
    {
-    "name": "大盘大涨(≥2%)",
-    "v": 6
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘小跌",
+    "v": -2
    }
   ],
   "level": "中",
@@ -13739,10 +14034,10 @@
   "ret_low": -0.87,
   "is_lian": 1,
   "vol_ratio": 1.14,
-  "pos60": 15.5,
+  "pos60": 15.6,
   "bias20": 0.1,
   "prev_chg": -7.19,
-  "amount_yi": 12.97,
+  "amount_yi": 2.18,
   "first_time": "09:48:54",
   "first_sec": 35334,
   "seal_fund": 7086,
@@ -13777,11 +14072,11 @@
    "汽车电子",
    "先进封装"
   ],
-  "idx_chg": 0.01,
-  "idx_ma20": -0.0378,
-  "idx_ret5": -2.82,
-  "idx_ret20": -4.78,
-  "idx_above_ma20": 0,
+  "idx_chg": 0.4,
+  "idx_ma20": 0.0416,
+  "idx_ret5": 3.41,
+  "idx_ret20": 7.89,
+  "idx_above_ma20": 1,
   "day_lian_count": 3,
   "board": "机械设备",
   "board_zt_n": 2,
@@ -13792,7 +14087,7 @@
   "pool_rank_time": 1,
   "auction_tag": "超预期",
   "buy_hint_base": "半路",
-  "score": 76,
+  "score": 79,
   "scoreDetail": [
    {
     "name": "早盘(9:35-9:50)",
@@ -13825,10 +14120,6 @@
    {
     "name": "大盘红盘",
     "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
    }
   ],
   "level": "极高",
@@ -13866,10 +14157,10 @@
   "ret_low": 6.14,
   "is_lian": 1,
   "vol_ratio": 1.53,
-  "pos60": 46.3,
+  "pos60": 46.5,
   "bias20": 15.3,
   "prev_chg": 2.34,
-  "amount_yi": 13.09,
+  "amount_yi": 5.49,
   "first_time": "09:41:59",
   "first_sec": 34919,
   "seal_fund": 7744.1,
@@ -13904,11 +14195,11 @@
    "汽车电子",
    "先进封装"
   ],
-  "idx_chg": -0.12,
-  "idx_ma20": 0.0094,
-  "idx_ret5": -0.89,
-  "idx_ret20": -1.24,
-  "idx_above_ma20": 1,
+  "idx_chg": -0.9,
+  "idx_ma20": -0.0076,
+  "idx_ret5": -0.25,
+  "idx_ret20": 3.16,
+  "idx_above_ma20": 0,
   "day_lian_count": 5,
   "board": "人工智能",
   "board_zt_n": 2,
@@ -13919,7 +14210,7 @@
   "pool_rank_time": 2,
   "auction_tag": "大超预期",
   "buy_hint_base": "半路",
-  "score": 68,
+  "score": 65,
   "scoreDetail": [
    {
     "name": "早盘(9:35-9:50)",
@@ -13952,6 +14243,10 @@
    {
     "name": "大盘小跌",
     "v": -2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "高",
@@ -13989,10 +14284,10 @@
   "ret_low": -3.38,
   "is_lian": 0,
   "vol_ratio": 1.66,
-  "pos60": 64.0,
+  "pos60": 64.2,
   "bias20": 21.4,
   "prev_chg": -5.62,
-  "amount_yi": 13.17,
+  "amount_yi": 10.9,
   "first_time": "10:10:00",
   "first_sec": 36600,
   "seal_fund": 0,
@@ -14027,11 +14322,11 @@
    "汽车电子",
    "先进封装"
   ],
-  "idx_chg": -0.14,
-  "idx_ma20": 0.0077,
-  "idx_ret5": -0.33,
-  "idx_ret20": 1.2,
-  "idx_above_ma20": 1,
+  "idx_chg": -0.42,
+  "idx_ma20": -0.023,
+  "idx_ret5": -2.3,
+  "idx_ret20": -2.78,
+  "idx_above_ma20": 0,
   "day_lian_count": 1,
   "board": "工控设备",
   "board_zt_n": 1,
@@ -14042,7 +14337,7 @@
   "pool_rank_time": 1,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 49,
+  "score": 46,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -14075,6 +14370,10 @@
    {
     "name": "大盘小跌",
     "v": -2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "中",
@@ -14115,7 +14414,7 @@
   "pos60": 100.0,
   "bias20": 10.3,
   "prev_chg": -0.4,
-  "amount_yi": 12.95,
+  "amount_yi": 1.86,
   "first_time": "13:23:05",
   "first_sec": 48185,
   "seal_fund": 824.9,
@@ -14132,11 +14431,11 @@
    "智能家居",
    "电商概念"
   ],
-  "idx_chg": 0.08,
-  "idx_ma20": -0.0062,
-  "idx_ret5": 1.54,
-  "idx_ret20": -3.61,
-  "idx_above_ma20": 0,
+  "idx_chg": -0.25,
+  "idx_ma20": 0.0285,
+  "idx_ret5": 0.76,
+  "idx_ret20": 2.51,
+  "idx_above_ma20": 1,
   "day_lian_count": 4,
   "board": "2026中报首亏",
   "board_zt_n": 2,
@@ -14147,7 +14446,7 @@
   "pool_rank_time": 3,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 28,
+  "score": 27,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -14178,12 +14477,8 @@
     "v": 0
    },
    {
-    "name": "大盘红盘",
-    "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘小跌",
+    "v": -2
    }
   ],
   "level": "低",
@@ -14218,7 +14513,7 @@
   "pos60": 100.0,
   "bias20": 7.5,
   "prev_chg": 0.08,
-  "amount_yi": 12.94,
+  "amount_yi": 1.61,
   "first_time": "09:30:06",
   "first_sec": 34206,
   "seal_fund": 4606.3,
@@ -14237,10 +14532,10 @@
    "核能核电",
    "物联网"
   ],
-  "idx_chg": -1.48,
-  "idx_ma20": -0.0436,
-  "idx_ret5": -1.33,
-  "idx_ret20": -6.0,
+  "idx_chg": -0.96,
+  "idx_ma20": -0.0159,
+  "idx_ret5": -0.96,
+  "idx_ret20": -1.32,
   "idx_above_ma20": 0,
   "day_lian_count": 1,
   "board": "工程机械整机",
@@ -14252,7 +14547,7 @@
   "pool_rank_time": 1,
   "auction_tag": "大超预期",
   "buy_hint_base": "低吸",
-  "score": 52,
+  "score": 56,
   "scoreDetail": [
    {
     "name": "早秒板(9:35前)",
@@ -14283,8 +14578,8 @@
     "v": 8
    },
    {
-    "name": "大盘大跌(<-1%)",
-    "v": -6
+    "name": "大盘小跌",
+    "v": -2
    },
    {
     "name": "大盘破20日线",
@@ -14323,7 +14618,7 @@
   "pos60": 77.8,
   "bias20": 6.1,
   "prev_chg": -1.03,
-  "amount_yi": 13.2,
+  "amount_yi": 13.98,
   "first_time": "10:01:45",
   "first_sec": 36105,
   "seal_fund": 7535.8,
@@ -14348,11 +14643,11 @@
    "高端装备",
    "养老金"
   ],
-  "idx_chg": 0.28,
-  "idx_ma20": 0.0039,
-  "idx_ret5": 0.26,
-  "idx_ret20": 0.12,
-  "idx_above_ma20": 1,
+  "idx_chg": -0.69,
+  "idx_ma20": -0.9917,
+  "idx_ret5": -1.8,
+  "idx_ret20": -99.71,
+  "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "军工",
   "board_zt_n": 2,
@@ -14363,7 +14658,7 @@
   "pool_rank_time": 2,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 74,
+  "score": 67,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -14394,11 +14689,15 @@
     "v": 3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘小跌",
+    "v": -2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
-  "level": "极高",
+  "level": "高",
   "auction": "不及预期",
   "buy_point": "放弃",
   "buy_reason": "低开+预测分低; 走弱确认, 放弃",
@@ -14430,7 +14729,7 @@
   "pos60": 46.1,
   "bias20": 10.3,
   "prev_chg": 6.77,
-  "amount_yi": 12.91,
+  "amount_yi": 1.24,
   "first_time": "09:43:43",
   "first_sec": 35023,
   "seal_fund": 493.1,
@@ -14440,11 +14739,11 @@
    "电机Ⅱ",
    "节能环保"
   ],
-  "idx_chg": -0.12,
-  "idx_ma20": 0.0094,
-  "idx_ret5": -0.89,
-  "idx_ret20": -1.24,
-  "idx_above_ma20": 1,
+  "idx_chg": -0.9,
+  "idx_ma20": -0.0076,
+  "idx_ret5": -0.25,
+  "idx_ret20": 3.16,
+  "idx_above_ma20": 0,
   "day_lian_count": 5,
   "board": "电机Ⅲ",
   "board_zt_n": 1,
@@ -14455,7 +14754,7 @@
   "pool_rank_time": 3,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 44,
+  "score": 41,
   "scoreDetail": [
    {
     "name": "早盘(9:35-9:50)",
@@ -14488,6 +14787,10 @@
    {
     "name": "大盘小跌",
     "v": -2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "低",
@@ -14528,7 +14831,7 @@
   "pos60": 17.4,
   "bias20": -1.3,
   "prev_chg": -0.74,
-  "amount_yi": 12.85,
+  "amount_yi": 0.76,
   "first_time": "14:47:07",
   "first_sec": 53227,
   "seal_fund": 74.5,
@@ -14545,10 +14848,10 @@
    "5G概念",
    "医疗器械概念"
   ],
-  "idx_chg": 3.73,
-  "idx_ma20": 0.0005,
-  "idx_ret5": 2.06,
-  "idx_ret20": 0.21,
+  "idx_chg": -1.77,
+  "idx_ma20": 0.0193,
+  "idx_ret5": 0.08,
+  "idx_ret20": 5.07,
   "idx_above_ma20": 1,
   "day_lian_count": 19,
   "board": "电子",
@@ -14560,7 +14863,7 @@
   "pool_rank_time": 16,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 51,
+  "score": 39,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -14591,11 +14894,11 @@
     "v": 3
    },
    {
-    "name": "大盘大涨(≥2%)",
-    "v": 6
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
-  "level": "中",
+  "level": "低",
   "auction": "符合预期",
   "buy_point": "观望",
   "buy_reason": "平开+预测分低; 连板概率低, 放弃",
@@ -14633,7 +14936,7 @@
   "pos60": 100.0,
   "bias20": 9.3,
   "prev_chg": 2.2,
-  "amount_yi": 12.95,
+  "amount_yi": 1.75,
   "first_time": "09:30:21",
   "first_sec": 34221,
   "seal_fund": 8894.1,
@@ -14650,11 +14953,11 @@
    "智能电网",
    "物联网"
   ],
-  "idx_chg": 0.28,
-  "idx_ma20": 0.0039,
-  "idx_ret5": 0.26,
-  "idx_ret20": 0.12,
-  "idx_above_ma20": 1,
+  "idx_chg": -0.69,
+  "idx_ma20": -0.9917,
+  "idx_ret5": -1.8,
+  "idx_ret20": -99.71,
+  "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "电网概念",
   "board_zt_n": 2,
@@ -14665,7 +14968,7 @@
   "pool_rank_time": 1,
   "auction_tag": "大超预期",
   "buy_hint_base": "半路",
-  "score": 60,
+  "score": 53,
   "scoreDetail": [
    {
     "name": "早秒板(9:35前)",
@@ -14696,11 +14999,15 @@
     "v": 0
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘小跌",
+    "v": -2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
-  "level": "高",
+  "level": "中",
   "auction": "一字/接近涨停",
   "buy_point": "无法买入(一字板)",
   "buy_reason": "竞价一字封死, 只能等开板或次日; 追高风险极大",
@@ -14732,7 +15039,7 @@
   "pos60": 16.7,
   "bias20": -2.6,
   "prev_chg": 0.22,
-  "amount_yi": 12.87,
+  "amount_yi": 0.96,
   "first_time": "09:59:46",
   "first_sec": 35986,
   "seal_fund": 2943.7,
@@ -14749,10 +15056,10 @@
    "智能电网",
    "物联网"
   ],
-  "idx_chg": 3.73,
-  "idx_ma20": 0.0005,
-  "idx_ret5": 2.06,
-  "idx_ret20": 0.21,
+  "idx_chg": -1.77,
+  "idx_ma20": 0.0193,
+  "idx_ret5": 0.08,
+  "idx_ret20": 5.07,
   "idx_above_ma20": 1,
   "day_lian_count": 19,
   "board": "芯片概念",
@@ -14764,7 +15071,7 @@
   "pool_rank_time": 5,
   "auction_tag": "大超预期",
   "buy_hint_base": "半路",
-  "score": 76,
+  "score": 64,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -14795,11 +15102,11 @@
     "v": 3
    },
    {
-    "name": "大盘大涨(≥2%)",
-    "v": 6
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
-  "level": "极高",
+  "level": "高",
   "auction": "大超预期",
   "buy_point": "打板",
   "buy_reason": "高分开盘+预测分高+板块共振; 打回封确认, 切忌追高秒板",
@@ -14837,7 +15144,7 @@
   "pos60": 100.0,
   "bias20": 8.6,
   "prev_chg": 0.1,
-  "amount_yi": 12.96,
+  "amount_yi": 1.88,
   "first_time": "09:55:33",
   "first_sec": 35733,
   "seal_fund": 1900.0,
@@ -14852,11 +15159,11 @@
    "养老金",
    "创投"
   ],
-  "idx_chg": 0.31,
-  "idx_ma20": -0.018,
-  "idx_ret5": -2.78,
-  "idx_ret20": -3.46,
-  "idx_above_ma20": 0,
+  "idx_chg": 1.94,
+  "idx_ma20": 0.0069,
+  "idx_ret5": 0.95,
+  "idx_ret20": -0.87,
+  "idx_above_ma20": 1,
   "day_lian_count": 2,
   "board": "其他生物制品",
   "board_zt_n": 1,
@@ -14867,7 +15174,7 @@
   "pool_rank_time": 1,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 37,
+  "score": 40,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -14900,10 +15207,6 @@
    {
     "name": "大盘红盘",
     "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
    }
   ],
   "level": "低",
@@ -14918,6 +15221,109 @@
   "d1_sealed_2board": 0,
   "d1_broken_2board": 0,
   "d2_open_ret_from_2board": -11.3
+ },
+ {
+  "pending": 1,
+  "first_src": "5m",
+  "code": "603712",
+  "name": "七一二",
+  "date": "20261221",
+  "limit": 10,
+  "buy": 12.56,
+  "open": 11.34,
+  "close": 12.56,
+  "ret_open": null,
+  "ret_close": null,
+  "ret_high": null,
+  "ret_low": null,
+  "is_lian": null,
+  "vol_ratio": 2.48,
+  "pos60": 84.9,
+  "bias20": 16.1,
+  "prev_chg": 2.98,
+  "amount_yi": 4.68,
+  "first_time": "10:20:00",
+  "first_sec": 37200,
+  "seal_fund": 0,
+  "boards": [
+   "军工电子Ⅲ",
+   "军工电子Ⅱ",
+   "国防军工",
+   "军工",
+   "卫星导航",
+   "无人机",
+   "军民融合",
+   "小盘股",
+   "小盘价值",
+   "高铁"
+  ],
+  "idx_chg": 0.6,
+  "idx_ma20": -0.0286,
+  "idx_ret5": -1.59,
+  "idx_ret20": -4.62,
+  "idx_above_ma20": 0,
+  "day_lian_count": 4,
+  "board": "军工电子Ⅲ",
+  "board_zt_n": 1,
+  "board_co_zt": 0,
+  "board_rank_time": 1,
+  "board_rank_fund": 1,
+  "board_rank_amt": 1,
+  "pool_rank_time": 3,
+  "auction_tag": "待竞价",
+  "buy_hint_base": "待验证",
+  "score": 41,
+  "scoreDetail": [
+   {
+    "name": "上午(9:50-10:30)",
+    "v": 2
+   },
+   {
+    "name": "封单未知",
+    "v": 0
+   },
+   {
+    "name": "板块孤立(无联动)",
+    "v": -8
+   },
+   {
+    "name": "板块龙头(首封第1)",
+    "v": 4
+   },
+   {
+    "name": "中高位(70-85%)",
+    "v": 2
+   },
+   {
+    "name": "乖离≥15%(过热)",
+    "v": -8
+   },
+   {
+    "name": "量比2-4",
+    "v": 0
+   },
+   {
+    "name": "大盘红盘",
+    "v": 2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
+   }
+  ],
+  "level": "低",
+  "auction": "待竞价",
+  "auction_plan": "预测分41(低)，板块联动0只。次日竞价≥5%→打板；3~5%→半路；0~3%→观望(该档二板炸板64%)；低开→放弃(低开组二板炸板100%)",
+  "buy_point": "待竞价",
+  "buy_reason": "预测分41(低)，板块联动0只。次日竞价≥5%→打板；3~5%→半路；0~3%→观望(该档二板炸板64%)；低开→放弃(低开组二板炸板100%)",
+  "first_time_5m": "10:20",
+  "first_min": 620,
+  "breaks": 0,
+  "hold_ratio": 100.0,
+  "seal_volx": 3.06,
+  "early_ratio": 46.1,
+  "sealed_end": 1,
+  "m5_bars": 48
  },
  {
   "pending": 0,
@@ -14938,7 +15344,7 @@
   "pos60": 65.2,
   "bias20": 3.7,
   "prev_chg": 0.83,
-  "amount_yi": 12.91,
+  "amount_yi": 1.21,
   "first_time": "10:11:23",
   "first_sec": 36683,
   "seal_fund": 7275.6,
@@ -14956,10 +15362,10 @@
    "2026中报扭亏",
    "网红经济"
   ],
-  "idx_chg": 0.19,
-  "idx_ma20": -0.028,
-  "idx_ret5": -0.9,
-  "idx_ret20": -5.48,
+  "idx_chg": 0.89,
+  "idx_ma20": -0.0146,
+  "idx_ret5": -3.0,
+  "idx_ret20": -1.32,
   "idx_above_ma20": 0,
   "day_lian_count": 4,
   "board": "食品饮料",
@@ -15042,7 +15448,7 @@
   "pos60": 11.5,
   "bias20": -6.9,
   "prev_chg": 0.93,
-  "amount_yi": 13.08,
+  "amount_yi": 5.04,
   "first_time": "14:34:38",
   "first_sec": 52478,
   "seal_fund": 974.4,
@@ -15070,10 +15476,10 @@
    "汽车电子",
    "CPO概念"
   ],
-  "idx_chg": 3.73,
-  "idx_ma20": 0.0005,
-  "idx_ret5": 2.06,
-  "idx_ret20": 0.21,
+  "idx_chg": -1.77,
+  "idx_ma20": 0.0193,
+  "idx_ret5": 0.08,
+  "idx_ret20": 5.07,
   "idx_above_ma20": 1,
   "day_lian_count": 19,
   "board": "电子",
@@ -15085,7 +15491,7 @@
   "pool_rank_time": 14,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 51,
+  "score": 39,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -15116,11 +15522,11 @@
     "v": 3
    },
    {
-    "name": "大盘大涨(≥2%)",
-    "v": 6
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
-  "level": "中",
+  "level": "低",
   "auction": "符合预期",
   "buy_point": "观望",
   "buy_reason": "平开+预测分低; 连板概率低, 放弃",
@@ -15158,7 +15564,7 @@
   "pos60": 34.0,
   "bias20": 13.2,
   "prev_chg": 3.14,
-  "amount_yi": 13.04,
+  "amount_yi": 3.95,
   "first_time": "09:43:30",
   "first_sec": 35010,
   "seal_fund": 7335.4,
@@ -15186,10 +15592,10 @@
    "汽车电子",
    "CPO概念"
   ],
-  "idx_chg": -0.1,
-  "idx_ma20": 0.0155,
-  "idx_ret5": 5.38,
-  "idx_ret20": -0.7,
+  "idx_chg": -0.08,
+  "idx_ma20": 0.0,
+  "idx_ret5": -2.81,
+  "idx_ret20": 3.95,
   "idx_above_ma20": 1,
   "day_lian_count": 4,
   "board": "光刻机",
@@ -15271,10 +15677,10 @@
   "ret_low": -3.2,
   "is_lian": 0,
   "vol_ratio": 2.62,
-  "pos60": 39.9,
-  "bias20": 4.6,
+  "pos60": 40.1,
+  "bias20": 4.7,
   "prev_chg": 1.66,
-  "amount_yi": 12.82,
+  "amount_yi": 0.59,
   "first_time": "10:53:11",
   "first_sec": 39191,
   "seal_fund": 1564.0,
@@ -15285,10 +15691,10 @@
    "农药兽药",
    "西部大开发"
   ],
-  "idx_chg": -0.58,
-  "idx_ma20": 0.0129,
-  "idx_ret5": 2.95,
-  "idx_ret20": 1.25,
+  "idx_chg": -0.49,
+  "idx_ma20": 0.0082,
+  "idx_ret5": -1.14,
+  "idx_ret20": 3.31,
   "idx_above_ma20": 1,
   "day_lian_count": 1,
   "board": "农药",
@@ -15300,7 +15706,7 @@
   "pool_rank_time": 1,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 48,
+  "score": 53,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -15319,8 +15725,8 @@
     "v": 4
    },
    {
-    "name": "低位(<40%)",
-    "v": 3
+    "name": "中位(40-70%)最佳",
+    "v": 8
    },
    {
     "name": "乖离温和(0-8%)",
@@ -15373,7 +15779,7 @@
   "pos60": 71.5,
   "bias20": 13.3,
   "prev_chg": 6.01,
-  "amount_yi": 12.87,
+  "amount_yi": 0.96,
   "first_time": "10:55:00",
   "first_sec": 39300,
   "seal_fund": 0,
@@ -15389,10 +15795,10 @@
    "铁路基建",
    "西部大开发"
   ],
-  "idx_chg": 1.08,
-  "idx_ma20": 0.0103,
-  "idx_ret5": -0.37,
-  "idx_ret20": -0.66,
+  "idx_chg": 0.08,
+  "idx_ma20": 0.0028,
+  "idx_ret5": 0.25,
+  "idx_ret20": 2.78,
   "idx_above_ma20": 1,
   "day_lian_count": 9,
   "board": "西部大开发",
@@ -15477,7 +15883,7 @@
   "pos60": 44.0,
   "bias20": 0.6,
   "prev_chg": -2.48,
-  "amount_yi": 12.76,
+  "amount_yi": 0.37,
   "first_time": "09:43:33",
   "first_sec": 35013,
   "seal_fund": 8267.7,
@@ -15491,11 +15897,11 @@
    "铁路基建",
    "交运设备"
   ],
-  "idx_chg": -0.79,
-  "idx_ma20": -0.024,
-  "idx_ret5": -3.17,
-  "idx_ret20": -3.29,
-  "idx_above_ma20": 0,
+  "idx_chg": 1.82,
+  "idx_ma20": 0.0257,
+  "idx_ret5": 3.78,
+  "idx_ret20": 1.02,
+  "idx_above_ma20": 1,
   "day_lian_count": 3,
   "board": "轨交设备Ⅲ",
   "board_zt_n": 1,
@@ -15506,7 +15912,7 @@
   "pool_rank_time": 2,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 63,
+  "score": 70,
   "scoreDetail": [
    {
     "name": "早盘(9:35-9:50)",
@@ -15537,18 +15943,14 @@
     "v": 3
    },
    {
-    "name": "大盘小跌",
-    "v": -2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘红盘",
+    "v": 2
    }
   ],
-  "level": "高",
+  "level": "极高",
   "auction": "符合预期",
-  "buy_point": "观望",
-  "buy_reason": "平开+预测分低; 连板概率低, 放弃",
+  "buy_point": "低吸",
+  "buy_reason": "符合预期但预测分高; 分歧低吸, 盯板块联动与封单",
   "first_time_5m": "",
   "m5_bars": 0,
   "d1_fall_from_high": 6.2,
@@ -15577,7 +15979,7 @@
   "pos60": 100.0,
   "bias20": 21.0,
   "prev_chg": 5.37,
-  "amount_yi": 13.16,
+  "amount_yi": 10.04,
   "first_time": "14:37:06",
   "first_sec": 52626,
   "seal_fund": 4489.3,
@@ -15594,10 +15996,10 @@
    "硅能源",
    "有机硅概念"
   ],
-  "idx_chg": -1.67,
-  "idx_ma20": -0.0263,
-  "idx_ret5": -2.26,
-  "idx_ret20": -3.25,
+  "idx_chg": 0.0,
+  "idx_ma20": -0.0175,
+  "idx_ret5": -1.32,
+  "idx_ret20": -0.89,
   "idx_above_ma20": 0,
   "day_lian_count": 1,
   "board": "化学制品",
@@ -15609,7 +16011,7 @@
   "pool_rank_time": 1,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 17,
+  "score": 25,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -15640,8 +16042,8 @@
     "v": 0
    },
    {
-    "name": "大盘大跌(<-1%)",
-    "v": -6
+    "name": "大盘红盘",
+    "v": 2
    },
    {
     "name": "大盘破20日线",
@@ -15680,7 +16082,7 @@
   "pos60": 17.4,
   "bias20": -11.8,
   "prev_chg": -4.74,
-  "amount_yi": 12.98,
+  "amount_yi": 2.27,
   "first_time": "10:50:10",
   "first_sec": 39010,
   "seal_fund": 6437.4,
@@ -15697,10 +16099,10 @@
    "硅能源",
    "有机硅概念"
   ],
-  "idx_chg": 0.91,
-  "idx_ma20": -0.0256,
-  "idx_ret5": -0.85,
-  "idx_ret20": -6.85,
+  "idx_chg": -1.39,
+  "idx_ma20": -0.013,
+  "idx_ret5": -0.88,
+  "idx_ret20": -1.32,
   "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "一带一路",
@@ -15712,7 +16114,7 @@
   "pool_rank_time": 2,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 62,
+  "score": 54,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -15743,15 +16145,15 @@
     "v": 3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    },
    {
     "name": "大盘破20日线",
     "v": -3
    }
   ],
-  "level": "高",
+  "level": "中",
   "auction": "符合预期",
   "buy_point": "观望",
   "buy_reason": "平开+预测分低; 连板概率低, 放弃",
@@ -15783,7 +16185,7 @@
   "pos60": 25.7,
   "bias20": 9.6,
   "prev_chg": 6.37,
-  "amount_yi": 12.96,
+  "amount_yi": 2.03,
   "first_time": "13:35:44",
   "first_sec": 48944,
   "seal_fund": 6451.1,
@@ -15800,11 +16202,11 @@
    "硅能源",
    "有机硅概念"
   ],
-  "idx_chg": -0.12,
-  "idx_ma20": 0.0094,
-  "idx_ret5": -0.89,
-  "idx_ret20": -1.24,
-  "idx_above_ma20": 1,
+  "idx_chg": -0.9,
+  "idx_ma20": -0.0076,
+  "idx_ret5": -0.25,
+  "idx_ret20": 3.16,
+  "idx_above_ma20": 0,
   "day_lian_count": 5,
   "board": "化学制品",
   "board_zt_n": 1,
@@ -15815,7 +16217,7 @@
   "pool_rank_time": 5,
   "auction_tag": "超预期",
   "buy_hint_base": "低吸",
-  "score": 42,
+  "score": 39,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -15848,6 +16250,10 @@
    {
     "name": "大盘小跌",
     "v": -2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "低",
@@ -15888,7 +16294,7 @@
   "pos60": 100.0,
   "bias20": 13.0,
   "prev_chg": 2.06,
-  "amount_yi": 12.85,
+  "amount_yi": 0.76,
   "first_time": "09:35:22",
   "first_sec": 34522,
   "seal_fund": 3622.3,
@@ -15904,11 +16310,11 @@
    "新材料",
    "化工原料"
   ],
-  "idx_chg": 0.05,
-  "idx_ma20": -0.0219,
-  "idx_ret5": -1.92,
-  "idx_ret20": -3.25,
-  "idx_above_ma20": 0,
+  "idx_chg": -1.61,
+  "idx_ma20": 0.0086,
+  "idx_ret5": 2.57,
+  "idx_ret20": -0.35,
+  "idx_above_ma20": 1,
   "day_lian_count": 3,
   "board": "一带一路",
   "board_zt_n": 1,
@@ -15919,7 +16325,7 @@
   "pool_rank_time": 1,
   "auction_tag": "超预期",
   "buy_hint_base": "半路",
-  "score": 58,
+  "score": 53,
   "scoreDetail": [
    {
     "name": "早盘(9:35-9:50)",
@@ -15950,18 +16356,14 @@
     "v": 3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
-  "level": "高",
+  "level": "中",
   "auction": "超预期",
-  "buy_point": "半路",
-  "buy_reason": "超预期+预测分高; 等回踩不破开盘价半路介入, 冲高不追",
+  "buy_point": "低吸/观望",
+  "buy_reason": "超预期但预测分一般; 低吸博承接, 不追高",
   "first_time_5m": "",
   "m5_bars": 0,
   "d1_fall_from_high": 10.5,
@@ -15990,7 +16392,7 @@
   "pos60": 21.3,
   "bias20": -1.4,
   "prev_chg": 0.67,
-  "amount_yi": 12.85,
+  "amount_yi": 0.76,
   "first_time": "13:10:02",
   "first_sec": 47402,
   "seal_fund": 91.9,
@@ -16009,10 +16411,10 @@
    "增发预案指数",
    "柔性屏(折叠屏)"
   ],
-  "idx_chg": 3.73,
-  "idx_ma20": 0.0005,
-  "idx_ret5": 2.06,
-  "idx_ret20": 0.21,
+  "idx_chg": -1.77,
+  "idx_ma20": 0.0193,
+  "idx_ret5": 0.08,
+  "idx_ret20": 5.07,
   "idx_above_ma20": 1,
   "day_lian_count": 19,
   "board": "电子",
@@ -16024,7 +16426,7 @@
   "pool_rank_time": 10,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 53,
+  "score": 41,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -16055,11 +16457,11 @@
     "v": -3
    },
    {
-    "name": "大盘大涨(≥2%)",
-    "v": 6
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
-  "level": "中",
+  "level": "低",
   "auction": "符合预期",
   "buy_point": "观望",
   "buy_reason": "平开+预测分低; 连板概率低, 放弃",
@@ -16097,7 +16499,7 @@
   "pos60": 8.8,
   "bias20": -0.9,
   "prev_chg": 0.67,
-  "amount_yi": 13.23,
+  "amount_yi": 1826.47,
   "first_time": "13:44:38",
   "first_sec": 49478,
   "seal_fund": 2624.6,
@@ -16122,10 +16524,10 @@
    "高市盈率",
    "百元股"
   ],
-  "idx_chg": 3.73,
-  "idx_ma20": 0.0005,
-  "idx_ret5": 2.06,
-  "idx_ret20": 0.21,
+  "idx_chg": -1.77,
+  "idx_ma20": 0.0193,
+  "idx_ret5": 0.08,
+  "idx_ret20": 5.07,
   "idx_above_ma20": 1,
   "day_lian_count": 19,
   "board": "电子",
@@ -16137,7 +16539,7 @@
   "pool_rank_time": 12,
   "auction_tag": "大超预期",
   "buy_hint_base": "半路",
-  "score": 72,
+  "score": 60,
   "scoreDetail": [
    {
     "name": "封板偏晚(10:30后)",
@@ -16168,11 +16570,11 @@
     "v": 3
    },
    {
-    "name": "大盘大涨(≥2%)",
-    "v": 6
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
-  "level": "极高",
+  "level": "高",
   "auction": "大超预期",
   "buy_point": "打板",
   "buy_reason": "高分开盘+预测分高+板块共振; 打回封确认, 切忌追高秒板",
@@ -16198,19 +16600,19 @@
   "name": "新 华 都",
   "date": "20260908",
   "limit": 10,
-  "buy": 7.71,
-  "open": 7.05,
-  "close": 7.71,
-  "ret_open": -6.49,
-  "ret_close": -2.72,
-  "ret_high": -2.59,
-  "ret_low": -7.13,
+  "buy": 7.66,
+  "open": 7.0,
+  "close": 7.66,
+  "ret_open": -6.53,
+  "ret_close": -2.74,
+  "ret_high": -2.61,
+  "ret_low": -7.18,
   "is_lian": 0,
   "vol_ratio": 1.88,
   "pos60": 100.0,
-  "bias20": 9.6,
-  "prev_chg": 1.3,
-  "amount_yi": 13.02,
+  "bias20": 9.7,
+  "prev_chg": 1.31,
+  "amount_yi": 3.02,
   "first_time": "09:39:24",
   "first_sec": 34764,
   "seal_fund": 3285.7,
@@ -16236,11 +16638,11 @@
    "福建自贸区",
    "拼多多概念"
   ],
-  "idx_chg": 0.2,
-  "idx_ma20": 0.0012,
-  "idx_ret5": -0.99,
-  "idx_ret20": 0.16,
-  "idx_above_ma20": 1,
+  "idx_chg": 0.7,
+  "idx_ma20": -0.9927,
+  "idx_ret5": -1.2,
+  "idx_ret20": -99.71,
+  "idx_above_ma20": 0,
   "day_lian_count": 1,
   "board": "传媒",
   "board_zt_n": 1,
@@ -16251,7 +16653,7 @@
   "pool_rank_time": 1,
   "auction_tag": "不及预期",
   "buy_hint_base": "低吸",
-  "score": 47,
+  "score": 44,
   "scoreDetail": [
    {
     "name": "早盘(9:35-9:50)",
@@ -16284,20 +16686,136 @@
    {
     "name": "大盘红盘",
     "v": 2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
-  "level": "中",
+  "level": "低",
   "auction": "不及预期",
   "buy_point": "放弃",
   "buy_reason": "低开+预测分低; 走弱确认, 放弃",
   "first_time_5m": "",
   "m5_bars": 0,
   "d1_fall_from_high": 0.1,
-  "d1_amplitude": 4.5,
+  "d1_amplitude": 4.6,
   "d1_touch_2board": 0,
   "d1_sealed_2board": 0,
   "d1_broken_2board": 0,
-  "d2_open_ret_from_2board": -12.75
+  "d2_open_ret_from_2board": -12.18
+ },
+ {
+  "pending": 0,
+  "first_src": "tdx",
+  "code": "002264",
+  "name": "新 华 都",
+  "date": "20260924",
+  "limit": 10,
+  "buy": 8.13,
+  "open": 7.4,
+  "close": 8.13,
+  "ret_open": -3.08,
+  "ret_close": -6.03,
+  "ret_high": -0.49,
+  "ret_low": -8.73,
+  "is_lian": 0,
+  "vol_ratio": 1.3,
+  "pos60": 85.5,
+  "bias20": 12.1,
+  "prev_chg": -6.69,
+  "amount_yi": 7.45,
+  "first_time": "14:50:24",
+  "first_sec": 53424,
+  "seal_fund": 6845.5,
+  "boards": [
+   "传媒",
+   "营销代理",
+   "广告营销",
+   "互联网服务",
+   "电商概念",
+   "阿里概念",
+   "人工智能",
+   "新零售",
+   "独角兽",
+   "抖音概念(字节概念)",
+   "网红经济",
+   "快手概念",
+   "内贸流通",
+   "跨境电商",
+   "小红书概念",
+   "海南自贸",
+   "AI应用",
+   "股东户数增加",
+   "福建自贸区",
+   "拼多多概念"
+  ],
+  "idx_chg": -0.45,
+  "idx_ma20": -0.0177,
+  "idx_ret5": -0.54,
+  "idx_ret20": -0.36,
+  "idx_above_ma20": 0,
+  "day_lian_count": 2,
+  "board": "传媒",
+  "board_zt_n": 1,
+  "board_co_zt": 0,
+  "board_rank_time": 1,
+  "board_rank_fund": 1,
+  "board_rank_amt": 1,
+  "pool_rank_time": 2,
+  "auction_tag": "不及预期",
+  "buy_hint_base": "低吸",
+  "score": 26,
+  "scoreDetail": [
+   {
+    "name": "封板偏晚(10:30后)",
+    "v": -6
+   },
+   {
+    "name": "封单5000万-1亿",
+    "v": 2
+   },
+   {
+    "name": "板块孤立(无联动)",
+    "v": -8
+   },
+   {
+    "name": "板块龙头(首封第1)",
+    "v": 4
+   },
+   {
+    "name": "高位(分位≥85%)",
+    "v": -10
+   },
+   {
+    "name": "乖离8-15%(偏高)",
+    "v": -4
+   },
+   {
+    "name": "量比1-2",
+    "v": 3
+   },
+   {
+    "name": "大盘小跌",
+    "v": -2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
+   }
+  ],
+  "level": "低",
+  "auction": "不及预期",
+  "buy_point": "放弃",
+  "buy_reason": "低开+预测分低; 走弱确认, 放弃",
+  "first_time_5m": "",
+  "m5_bars": 0,
+  "d1_fall_from_high": 5.6,
+  "d1_amplitude": 8.2,
+  "d1_touch_2board": 0,
+  "d1_sealed_2board": 0,
+  "d1_broken_2board": 0,
+  "d2_open_ret_from_2board": -17.25
  },
  {
   "pending": 0,
@@ -16315,10 +16833,10 @@
   "ret_low": -3.69,
   "is_lian": 0,
   "vol_ratio": 2.58,
-  "pos60": 83.2,
-  "bias20": 9.5,
+  "pos60": 86.1,
+  "bias20": 10.0,
   "prev_chg": 3.35,
-  "amount_yi": 13.17,
+  "amount_yi": 10.91,
   "first_time": "10:12:12",
   "first_sec": 36732,
   "seal_fund": 2529.8,
@@ -16344,11 +16862,11 @@
    "福建自贸区",
    "拼多多概念"
   ],
-  "idx_chg": -0.43,
-  "idx_ma20": -0.0245,
-  "idx_ret5": -0.69,
-  "idx_ret20": -3.38,
-  "idx_above_ma20": 0,
+  "idx_chg": 1.21,
+  "idx_ma20": 0.021,
+  "idx_ret5": 3.81,
+  "idx_ret20": 0.76,
+  "idx_above_ma20": 1,
   "day_lian_count": 3,
   "board": "人工智能",
   "board_zt_n": 2,
@@ -16359,7 +16877,7 @@
   "pool_rank_time": 2,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 59,
+  "score": 54,
   "scoreDetail": [
    {
     "name": "上午(9:50-10:30)",
@@ -16378,8 +16896,8 @@
     "v": 4
    },
    {
-    "name": "中高位(70-85%)",
-    "v": 2
+    "name": "高位(分位≥85%)",
+    "v": -10
    },
    {
     "name": "乖离8-15%(偏高)",
@@ -16390,15 +16908,11 @@
     "v": 0
    },
    {
-    "name": "大盘小跌",
-    "v": -2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘红盘",
+    "v": 2
    }
   ],
-  "level": "高",
+  "level": "中",
   "auction": "符合预期",
   "buy_point": "观望",
   "buy_reason": "平开+预测分低; 连板概率低, 放弃",
@@ -16430,15 +16944,15 @@
   "pos60": 34.7,
   "bias20": 2.4,
   "prev_chg": -0.5,
-  "amount_yi": 12.95,
+  "amount_yi": 1.78,
   "first_time": "",
   "first_sec": 99999,
   "seal_fund": 0,
   "boards": [],
-  "idx_chg": 3.73,
-  "idx_ma20": 0.0005,
-  "idx_ret5": 2.06,
-  "idx_ret20": 0.21,
+  "idx_chg": -1.77,
+  "idx_ma20": 0.0193,
+  "idx_ret5": 0.08,
+  "idx_ret20": 5.07,
   "idx_above_ma20": 1,
   "day_lian_count": 19,
   "board": "",
@@ -16450,7 +16964,7 @@
   "pool_rank_time": 17,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 58,
+  "score": 46,
   "scoreDetail": [
    {
     "name": "首封时段未知",
@@ -16481,11 +16995,11 @@
     "v": 0
    },
    {
-    "name": "大盘大涨(≥2%)",
-    "v": 6
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
-  "level": "高",
+  "level": "中",
   "auction": "符合预期",
   "buy_point": "观望",
   "buy_reason": "平开+预测分低; 连板概率低, 放弃",
@@ -16517,15 +17031,15 @@
   "pos60": 70.6,
   "bias20": 9.5,
   "prev_chg": 0.81,
-  "amount_yi": 13.23,
+  "amount_yi": 18.35,
   "first_time": "",
   "first_sec": 99999,
   "seal_fund": 0,
   "boards": [],
-  "idx_chg": 3.73,
-  "idx_ma20": 0.0005,
-  "idx_ret5": 2.06,
-  "idx_ret20": 0.21,
+  "idx_chg": -1.77,
+  "idx_ma20": 0.0193,
+  "idx_ret5": 0.08,
+  "idx_ret20": 5.07,
   "idx_above_ma20": 1,
   "day_lian_count": 19,
   "board": "",
@@ -16537,7 +17051,7 @@
   "pool_rank_time": 18,
   "auction_tag": "大超预期",
   "buy_hint_base": "低吸",
-  "score": 50,
+  "score": 38,
   "scoreDetail": [
    {
     "name": "首封时段未知",
@@ -16568,11 +17082,11 @@
     "v": 0
    },
    {
-    "name": "大盘大涨(≥2%)",
-    "v": 6
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
-  "level": "中",
+  "level": "低",
   "auction": "一字/接近涨停",
   "buy_point": "打板/排板",
   "buy_reason": "接近涨停开, 强接力; 打回封板, 不接秒板; 封单不牢即走",
@@ -16604,16 +17118,16 @@
   "pos60": 100.0,
   "bias20": 14.7,
   "prev_chg": 4.19,
-  "amount_yi": 13.36,
+  "amount_yi": 53.56,
   "first_time": "",
   "first_sec": 99999,
   "seal_fund": 0,
   "boards": [],
-  "idx_chg": 0.06,
-  "idx_ma20": 0.0067,
-  "idx_ret5": 2.27,
-  "idx_ret20": 1.61,
-  "idx_above_ma20": 1,
+  "idx_chg": -0.17,
+  "idx_ma20": -0.0037,
+  "idx_ret5": -0.95,
+  "idx_ret20": 1.06,
+  "idx_above_ma20": 0,
   "day_lian_count": 2,
   "board": "",
   "board_zt_n": 1,
@@ -16624,7 +17138,7 @@
   "pool_rank_time": 2,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 34,
+  "score": 27,
   "scoreDetail": [
    {
     "name": "首封时段未知",
@@ -16655,8 +17169,12 @@
     "v": 0
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘小跌",
+    "v": -2
+   },
+   {
+    "name": "大盘破20日线",
+    "v": -3
    }
   ],
   "level": "低",
@@ -16691,15 +17209,15 @@
   "pos60": 42.8,
   "bias20": -3.7,
   "prev_chg": 0.49,
-  "amount_yi": 13.32,
+  "amount_yi": 37.4,
   "first_time": "",
   "first_sec": 99999,
   "seal_fund": 0,
   "boards": [],
-  "idx_chg": 0.12,
-  "idx_ma20": -0.0272,
-  "idx_ret5": -1.72,
-  "idx_ret20": -3.86,
+  "idx_chg": -1.8,
+  "idx_ma20": -0.0051,
+  "idx_ret5": -1.12,
+  "idx_ret20": -1.39,
   "idx_above_ma20": 0,
   "day_lian_count": 3,
   "board": "",
@@ -16711,7 +17229,7 @@
   "pool_rank_time": 3,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 57,
+  "score": 49,
   "scoreDetail": [
    {
     "name": "首封时段未知",
@@ -16742,8 +17260,8 @@
     "v": 3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    },
    {
     "name": "大盘破20日线",
@@ -16782,16 +17300,16 @@
   "pos60": 55.7,
   "bias20": 1.9,
   "prev_chg": -0.76,
-  "amount_yi": 13.29,
+  "amount_yi": 29.5,
   "first_time": "",
   "first_sec": 99999,
   "seal_fund": 0,
   "boards": [],
-  "idx_chg": 2.16,
-  "idx_ma20": -0.0079,
-  "idx_ret5": 0.13,
-  "idx_ret20": -4.06,
-  "idx_above_ma20": 0,
+  "idx_chg": -0.25,
+  "idx_ma20": 0.0199,
+  "idx_ret5": 3.8,
+  "idx_ret20": 1.47,
+  "idx_above_ma20": 1,
   "day_lian_count": 3,
   "board": "",
   "board_zt_n": 1,
@@ -16802,7 +17320,7 @@
   "pool_rank_time": 3,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 63,
+  "score": 58,
   "scoreDetail": [
    {
     "name": "首封时段未知",
@@ -16833,12 +17351,8 @@
     "v": 3
    },
    {
-    "name": "大盘大涨(≥2%)",
-    "v": 6
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘小跌",
+    "v": -2
    }
   ],
   "level": "高",
@@ -16873,16 +17387,16 @@
   "pos60": 100.0,
   "bias20": 18.3,
   "prev_chg": -0.32,
-  "amount_yi": 13.33,
+  "amount_yi": 41.5,
   "first_time": "",
   "first_sec": 99999,
   "seal_fund": 0,
   "boards": [],
-  "idx_chg": 0.08,
-  "idx_ma20": -0.0062,
-  "idx_ret5": 1.54,
-  "idx_ret20": -3.61,
-  "idx_above_ma20": 0,
+  "idx_chg": -0.25,
+  "idx_ma20": 0.0285,
+  "idx_ret5": 0.76,
+  "idx_ret20": 2.51,
+  "idx_above_ma20": 1,
   "day_lian_count": 4,
   "board": "",
   "board_zt_n": 1,
@@ -16893,7 +17407,7 @@
   "pool_rank_time": 4,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 30,
+  "score": 29,
   "scoreDetail": [
    {
     "name": "首封时段未知",
@@ -16924,12 +17438,8 @@
     "v": 3
    },
    {
-    "name": "大盘红盘",
-    "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
+    "name": "大盘小跌",
+    "v": -2
    }
   ],
   "level": "低",
@@ -16964,16 +17474,16 @@
   "pos60": 55.8,
   "bias20": -0.3,
   "prev_chg": -2.63,
-  "amount_yi": 13.31,
+  "amount_yi": 35.87,
   "first_time": "",
   "first_sec": 99999,
   "seal_fund": 0,
   "boards": [],
-  "idx_chg": 0.15,
-  "idx_ma20": -0.0268,
-  "idx_ret5": -1.77,
-  "idx_ret20": -4.29,
-  "idx_above_ma20": 0,
+  "idx_chg": 0.98,
+  "idx_ma20": 0.0454,
+  "idx_ret5": 0.33,
+  "idx_ret20": 9.2,
+  "idx_above_ma20": 1,
   "day_lian_count": 4,
   "board": "",
   "board_zt_n": 1,
@@ -16984,7 +17494,7 @@
   "pool_rank_time": 4,
   "auction_tag": "超预期",
   "buy_hint_base": "低吸",
-  "score": 57,
+  "score": 60,
   "scoreDetail": [
    {
     "name": "首封时段未知",
@@ -17017,16 +17527,12 @@
    {
     "name": "大盘红盘",
     "v": 2
-   },
-   {
-    "name": "大盘破20日线",
-    "v": -3
    }
   ],
-  "level": "中",
+  "level": "高",
   "auction": "超预期",
-  "buy_point": "低吸/观望",
-  "buy_reason": "超预期但预测分一般; 低吸博承接, 不追高",
+  "buy_point": "半路",
+  "buy_reason": "超预期+预测分高; 等回踩不破开盘价半路介入, 冲高不追",
   "first_time_5m": "",
   "m5_bars": 0,
   "d1_fall_from_high": 3.5,
@@ -17055,15 +17561,15 @@
   "pos60": 67.1,
   "bias20": 3.9,
   "prev_chg": -0.63,
-  "amount_yi": 13.34,
+  "amount_yi": 44.3,
   "first_time": "",
   "first_sec": 99999,
   "seal_fund": 0,
   "boards": [],
-  "idx_chg": 3.73,
-  "idx_ma20": 0.0005,
-  "idx_ret5": 2.06,
-  "idx_ret20": 0.21,
+  "idx_chg": -1.77,
+  "idx_ma20": 0.0193,
+  "idx_ret5": 0.08,
+  "idx_ret20": 5.07,
   "idx_above_ma20": 1,
   "day_lian_count": 19,
   "board": "",
@@ -17075,7 +17581,7 @@
   "pool_rank_time": 19,
   "auction_tag": "符合预期",
   "buy_hint_base": "低吸",
-  "score": 66,
+  "score": 54,
   "scoreDetail": [
    {
     "name": "首封时段未知",
@@ -17106,14 +17612,14 @@
     "v": 3
    },
    {
-    "name": "大盘大涨(≥2%)",
-    "v": 6
+    "name": "大盘大跌(<-1%)",
+    "v": -6
    }
   ],
-  "level": "高",
+  "level": "中",
   "auction": "符合预期",
-  "buy_point": "低吸",
-  "buy_reason": "符合预期但预测分高; 分歧低吸, 盯板块联动与封单",
+  "buy_point": "观望",
+  "buy_reason": "平开+预测分低; 连板概率低, 放弃",
   "first_time_5m": "",
   "m5_bars": 0,
   "d1_fall_from_high": 0.0,
@@ -17142,15 +17648,15 @@
   "pos60": 98.3,
   "bias20": 13.3,
   "prev_chg": -1.71,
-  "amount_yi": 13.33,
+  "amount_yi": 39.71,
   "first_time": "",
   "first_sec": 99999,
   "seal_fund": 0,
   "boards": [],
-  "idx_chg": 1.08,
-  "idx_ma20": 0.0103,
-  "idx_ret5": -0.37,
-  "idx_ret20": -0.66,
+  "idx_chg": 0.08,
+  "idx_ma20": 0.0028,
+  "idx_ret5": 0.25,
+  "idx_ret20": 2.78,
   "idx_above_ma20": 1,
   "day_lian_count": 9,
   "board": "",

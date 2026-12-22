@@ -88,14 +88,15 @@ const API = (() => {
 
   function txSymbol(code, mkt) { return (mkt === '1' ? 'sh' : 'sz') + code; }
 
-  /* ===== 数据源选择：东财(east) / 同花顺(ths) / 腾讯(tx) ===== */
-  let dataSource = 'east';
+  /* ===== 数据源选择：自动(auto) / 东财(east) / 同花顺(ths) / 腾讯(tx) ===== */
+  const DATA_SOURCES = ['auto', 'east', 'ths', 'tx'];
+  let dataSource = 'auto';  // v37：默认自动择优
   try {
     const savedCfg = JSON.parse(localStorage.getItem(CONFIG.storageKey) || '{}');
-    if (['east', 'ths', 'tx'].indexOf(savedCfg.dataSource) >= 0) dataSource = savedCfg.dataSource;
+    if (DATA_SOURCES.indexOf(savedCfg.dataSource) >= 0) dataSource = savedCfg.dataSource;
   } catch (e) {}
   function setDataSource(src) {
-    if (['east', 'ths', 'tx'].indexOf(src) < 0) return;
+    if (DATA_SOURCES.indexOf(src) < 0) return;
     dataSource = src;
     try {
       const cfg = JSON.parse(localStorage.getItem(CONFIG.storageKey) || '{}');
@@ -103,8 +104,53 @@ const API = (() => {
       localStorage.setItem(CONFIG.storageKey, JSON.stringify(cfg));
     } catch (e) {}
     clearCache();
+    if (src === 'auto') autoOrder = null;  // 重新探测
   }
   function getDataSource() { return dataSource; }
+
+  /* ---- v37：自动择优——并行探测三源延迟，按最快可用排序，失败自动降级 ---- */
+  let autoOrder = null;      // 探测后的优先级，如 ['tx','sina'...]（这里为 east/ths/tx）
+  let autoOrderTs = 0;
+  let probing = null;
+  const PROBE_CODE = '600000', PROBE_MKT = '1';  // 基准股（大盘蓝筹，各源稳定）
+
+  function probeOne(src) {
+    const t0 = Date.now();
+    let p;
+    if (src === 'tx') {
+      const sym = 'sh' + PROBE_CODE;
+      p = getJSON('https://web.ifzq.gtimg.cn/appstock/app/minute/query?code=' + sym + '&_=' + Date.now(), 6000, 0)
+        .then(j => { const n = j && j.data && j.data[sym]; return (n && n.data && n.data.data && n.data.data.length) ? 1 : 0; });
+    } else if (src === 'ths') {
+      p = getText('https://d.10jqka.com.cn/v4/time/hs_' + PROBE_CODE + '/last.js?_=' + Date.now(), 6000)
+        .then(t => { const o = parseJSONP(t); const n = o && (o['hs_' + PROBE_CODE] || Object.values(o)[0]); return (n && n.data) ? 1 : 0; });
+    } else {
+      p = getText('https://push2.eastmoney.com/api/qt/stock/trends2/get?secid=1.' + PROBE_CODE
+        + '&fields1=f1,f2,f3&fields2=f51,f53&ut=' + EM_UT + '&ndays=1&_=' + Date.now(), 6000)
+        .then(t => { const j = JSON.parse(t); return (j && j.data && j.data.trends && j.data.trends.length) ? 1 : 0; });
+    }
+    return p.then(ok => ({ src, ok: !!ok, ms: Date.now() - t0 })).catch(() => ({ src, ok: false, ms: 99999 }));
+  }
+
+  /** 返回自动择优顺序（缓存10分钟）：可用的按延迟升序，不可用的排最后 */
+  async function ensureAutoOrder(force) {
+    if (!force && autoOrder && Date.now() - autoOrderTs < 10 * 60 * 1000) return autoOrder;
+    if (probing) return probing;
+    probing = Promise.all(['tx', 'east', 'ths'].map(probeOne)).then(results => {
+      const good = results.filter(r => r.ok).sort((a, b) => a.ms - b.ms).map(r => r.src);
+      const bad = results.filter(r => !r.ok).map(r => r.src);
+      autoOrder = good.concat(bad);
+      autoOrderTs = Date.now();
+      try { window.__apiProbe = results; } catch (e) {}
+      return autoOrder;
+    }).catch(() => {
+      autoOrder = ['tx', 'east', 'ths'];
+      autoOrderTs = Date.now();
+      return autoOrder;
+    }).then(r => { probing = null; return r; });
+    return probing;
+  }
+  function getAutoOrder() { return (autoOrder || []).slice(); }
 
   /** 解析JSONP：callback({...}) -> {...} */
   function parseJSONP(text) {
@@ -182,7 +228,53 @@ const API = (() => {
     return out;
   }
 
-  /** 腾讯批量行情备用源（GBK），东财异常时兜底 */
+  /** v39/v40：腾讯行情不带瞬时涨速字段，用近60秒价格滑动窗口自算 speed（%/分钟），
+   *  与东财 f22 同口径。v40 起腾讯自算 speed 为唯一权威涨速，不再被东财 f22 覆盖。 */
+  const txHist = {};                 // code -> [{ts, price}]
+  const txWarmed = {};               // code -> true，分时预热只做一次
+  const TX_HIST_MS = 90 * 1000;      // 仅保留近90秒
+  function txSpeed(code, price, ts) {
+    const arr = txHist[code] || [];
+    while (arr.length && ts - arr[0].ts > TX_HIST_MS) arr.shift();
+    // 取 45~60 秒前的参考点（不足则取最早且距今>=20秒的点）
+    let ref = null;
+    for (let i = 0; i < arr.length; i++) {
+      if (ts - arr[i].ts >= 45000) { ref = arr[i]; break; }
+    }
+    if (!ref && arr.length) {
+      const first = arr[0];
+      if (ts - first.ts >= 20000) ref = first;
+    }
+    arr.push({ ts, price });
+    txHist[code] = arr;
+    if (!ref || ref.price <= 0) return 0;
+    const dtMin = Math.max(20, Math.min(90, ts - ref.ts)) / 60;
+    return Math.round((price - ref.price) / ref.price * 100 / dtMin * 100) / 100;
+  }
+  /** v40：APP 刚启动、txHist 为空时，用已缓存的腾讯1分钟分时预填近3分钟价格，
+   *  让首个 tick 就能产出涨速，不必等 20~45 秒轮询积累。 */
+  function warmTxHist(code, mkt, ts) {
+    if (txWarmed[code]) return;
+    const sym = txSymbol(code, mkt);
+    const hit = cache['m_' + sym];
+    if (!hit || !Array.isArray(hit.val) || hit.val.length < 3) return;
+    const pts = hit.val.slice(-4);
+    const arr = [];
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      if (p && p.price > 0) arr.push({ ts: ts - (pts.length - 1 - i) * 60000, price: p.price });
+    }
+    if (arr.length >= 2) { txHist[code] = arr; txWarmed[code] = true; }
+  }
+  function parseTxTs(s) {
+    // 腾讯字段30：YYYYMMDDHHMMSS
+    if (!s || s.length < 14) return Date.now();
+    const d = new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8),
+      +s.slice(8, 10), +s.slice(10, 12), +s.slice(12, 14));
+    return isFinite(d.getTime()) ? d.getTime() : Date.now();
+  }
+
+  /** 腾讯批量行情（GBK）—— v39 起作为默认主源（稳定不限流），自算 speed 涨速 */
   async function fetchQuotesTX(secids) {
     const syms = secids.map(s => (s.indexOf('1.') === 0 ? 'sh' : 'sz') + s.slice(2));
     const url = 'http://qt.gtimg.cn/q=' + syms.join(',') + '&_=' + Date.now();
@@ -195,33 +287,73 @@ const API = (() => {
       const p = m[3].split('~');
       if (p.length < 33) return;
       const code = m[2];
+      const price = num(p[3]);
+      const ts = parseTxTs(p[30]);
+      warmTxHist(code, m[1] === 'sh' ? '1' : '0', ts);
       out[code] = {
         code, name: p[1],
-        price: num(p[3]), prevClose: num(p[4]), open: num(p[5]),
+        price, prevClose: num(p[4]), open: num(p[5]),
         chgAmt: num(p[31]), chg: num(p[32]),
         high: num(p[33]), low: num(p[34]), volume: num(p[36]),
-        amount: num(p[37]) * 10000, turnover: num(p[38]), volRatio: num(p[49])
+        amount: num(p[37]) * 10000, turnover: num(p[38]), volRatio: num(p[49]),
+        speed: txSpeed(code, price, ts)
       };
     });
     if (!Object.keys(out).length) throw new Error('tx parse empty');
     return out;
   }
 
-  /** 批量实时行情：东财优先，失败自动切腾讯 */
+  /** v40：行情源策略——腾讯主源(自算涨速，完全不依赖东财)，东财仅作腾讯异常时的兜底。
+   *  东财可用性每60秒用单只基准股低频探测，不再打全池129只触发限流，且绝不覆盖腾讯 speed。 */
+  const quoteDown = { east: 0 };      // 东财下次可重试时间戳
+  const QUOTE_COOLDOWN = 10 * 60 * 1000;
+  const EM_PROBE_GAP = 60 * 1000;
+  let lastEmProbe = 0;
+  const quoteStats = { primary: 'tx', speedSource: 'tx_calc', lastOk: 0, txFails: 0, emFails: 0 };
+  function quoteSourceHealth() {
+    return {
+      primary: quoteStats.primary,
+      speedSource: quoteStats.speedSource,
+      eastDown: Date.now() < (quoteDown.east || 0),
+      eastRetryAfter: quoteDown.east || 0,
+      lastOk: quoteStats.lastOk,
+      txFails: quoteStats.txFails,
+      emFails: quoteStats.emFails,
+      now: Date.now()
+    };
+  }
   async function fetchQuotes(secids) {
     try {
-      return await fetchQuotesEM(secids);
+      const out = await fetchQuotesTX(secids);
+      quoteStats.lastOk = Date.now();
+      quoteStats.txFails = 0;
+      quoteStats.primary = 'tx';
+      quoteStats.speedSource = 'tx_calc';
+      // 低频单股探测东财是否恢复（不打全池，避免限流；结果只写健康状态，不改行情与涨速）
+      if (Date.now() - lastEmProbe >= EM_PROBE_GAP && Date.now() >= (quoteDown.east || 0)) {
+        lastEmProbe = Date.now();
+        fetchQuotesEM(['1.000001']).then(() => {
+          quoteDown.east = 0;
+        }).catch(() => {
+          quoteDown.east = Date.now() + QUOTE_COOLDOWN;
+          quoteStats.emFails++;
+        });
+      }
+      return out;
     } catch (e) {
-      // 换一个东财域名再试一次
-      try { return await fetchQuotesEM(secids); } catch (e2) {}
-      return await fetchQuotesTX(secids);
+      quoteStats.txFails++;
     }
+    // 腾讯异常才回退东财（此时才走东财，不额外拖慢正常轮次）
+    const out = await fetchQuotesEM(secids);
+    quoteDown.east = 0;
+    quoteStats.primary = 'em';
+    quoteStats.speedSource = 'em_f22';
+    quoteStats.lastOk = Date.now();
+    return out;
   }
 
   /** 日K线（前复权），缓存2小时；数据源可选：东财/同花顺/腾讯 */
-  function fetchDaily(code, mkt, count = 65) {
-    if (dataSource === 'ths') return fetchDailyTHS(code, mkt, count);
-    if (dataSource === 'east') return fetchDailyEM(code, mkt, count);
+  function fetchDailyTX(code, mkt, count = 65) {
     const sym = txSymbol(code, mkt);
     return cached('d_' + sym, 2 * 3600 * 1000, async () => {
       const url = 'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param='
@@ -234,6 +366,27 @@ const API = (() => {
         date: r[0], open: num(r[1]), close: num(r[2]),
         high: num(r[3]), low: num(r[4]), volume: num(r[5])
       }));
+    });
+  }
+  function dailyBySrc(src, code, mkt, count) {
+    if (src === 'ths') return fetchDailyTHS(code, mkt, count);
+    if (src === 'east') return fetchDailyEM(code, mkt, count);
+    return fetchDailyTX(code, mkt, count);
+  }
+  function fetchDaily(code, mkt, count = 65) {
+    if (dataSource !== 'auto') return dailyBySrc(dataSource, code, mkt, count);
+    // v37 auto：按探测顺序逐源降级
+    return ensureAutoOrder().then(order => {
+      let i = 0;
+      const next = () => {
+        if (i >= order.length) return [];
+        const s = order[i++];
+        return dailyBySrc(s, code, mkt, count).catch(() => []).then(rows => {
+          if (rows && rows.length) return rows;
+          return next();
+        });
+      };
+      return next();
     });
   }
 
@@ -255,12 +408,8 @@ const API = (() => {
     });
   }
 
-  /** 逐分钟分时，缓存跟随「分时刷新周期」（v24 可配，默认10s兜底）；数据源可选：东财/同花顺/腾讯 */
-  function fetchMinute(code, mkt, forceSrc) {
-    // v31：详情弹层可独立选源，forceSrc 覆盖全局设置；不传时保持原行为
-    const src = forceSrc || dataSource;
-    if (src === 'ths') return fetchMinuteTHS(code, mkt);
-    if (src === 'east') return fetchMinuteEM(code, mkt);
+  /** 腾讯分时（原生实现） */
+  function fetchMinuteTX(code, mkt) {
     const sym = txSymbol(code, mkt);
     return cached('m_' + sym, minuteCacheTtl, async () => {
       const url = 'https://web.ifzq.gtimg.cn/appstock/app/minute/query?code=' + sym + '&_=' + Date.now();
@@ -271,6 +420,33 @@ const API = (() => {
         const p = String(line).trim().split(/\s+/);
         return { time: p[0], price: num(p[1]), cumVol: num(p[2]), cumAmt: num(p[3]) };
       }).filter(x => x.price > 0);
+    });
+  }
+
+  /** 单源分时分发（不含降级） */
+  function minuteBySrc(src, code, mkt) {
+    if (src === 'ths') return fetchMinuteTHS(code, mkt);
+    if (src === 'east') return fetchMinuteEM(code, mkt);
+    return fetchMinuteTX(code, mkt);
+  }
+
+  /** 逐分钟分时，缓存跟随「分时刷新周期」；auto 模式按探测延迟排序并失败降级 */
+  function fetchMinute(code, mkt, forceSrc) {
+    // v31：详情弹层可独立选源，forceSrc 覆盖全局设置；不传时保持原行为
+    const src = forceSrc || dataSource;
+    if (src !== 'auto') return minuteBySrc(src, code, mkt);
+    // v37 自动择优：按探测顺序逐源尝试，取首个非空结果
+    return ensureAutoOrder().then(order => {
+      let i = 0;
+      const next = () => {
+        if (i >= order.length) return [];
+        const s = order[i++];
+        return minuteBySrc(s, code, mkt).catch(() => []).then(rows => {
+          if (rows && rows.length) return rows;
+          return next();  // 该源空/失败 → 降级下一源
+        });
+      };
+      return next();
     });
   }
 
@@ -307,13 +483,19 @@ const API = (() => {
     });
   }
 
-  /** v31：东财分钟线（复用 trends2，转成 fetchMinute 结构，供详情弹层强制选东财） */
+  /** v31：东财分钟线（复用 trends2，转成 fetchMinute 结构，供详情弹层强制选东财）
+   *  v38修复：trends2 的 vol/amt 是「每分钟增量」，而 calcRise 期望 cumVol/cumAmt 为
+   *  「当日累计值」。旧版直接把增量塞进 cumVol，导致 volBoost 分母(5分钟累计差)≈0、
+   *  量能倍数虚高到几百倍，急拉判定口径失真；这里按时间顺序累加还原为累计量。 */
   function fetchMinuteEM(code, mkt) {
     return fetchTrends(code, mkt).then(tr => {
       if (!tr || !tr.points || !tr.points.length) return [];
-      return tr.points.map(p => ({
-        time: p.time, price: p.price, cumVol: p.vol || 0, cumAmt: p.amt || 0, avg: p.avg || p.price
-      }));
+      let cv = 0, ca = 0;
+      return tr.points.map(p => {
+        cv += (p.vol || 0);
+        ca += (p.amt || 0);
+        return { time: p.time, price: p.price, cumVol: cv, cumAmt: ca, avg: p.avg || p.price };
+      });
     }).catch(() => []);
   }
 
@@ -651,28 +833,86 @@ const API = (() => {
     });
   }
 
-  /** 全市场涨跌家数统计：东财 clist 拉全A按涨跌统计，缓存60秒
-   *  返回 {up, down, flat, limitUp, limitDown, total} */
+  /** v40：东财权威跌停池（push2ex/getTopicDTPool，sort 必须 zdp:asc，tc 为跌停总家数） */
+  async function fetchLimitDownPoolEM() {
+    const url = 'https://push2ex.eastmoney.com/getTopicDTPool'
+      + '?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt'
+      + '&Pageindex=0&pagesize=600&sort=zdp:asc&date=' + today8() + '&_=' + Date.now();
+    const json = await getJSON(url, 10000, 1);
+    const data = json && json.data;
+    if (!data || !data.pool || !data.pool.length) return null;
+    const list = data.pool.map(p => ({
+      code: p.c, name: p.n, chg: num(p.zdp), amount: num(p.amount)
+    }));
+    const count = isFinite(data.tc) ? num(data.tc) : list.length;
+    return { date: String(data.qdate || today8()), count, list, source: '东财跌停池' };
+  }
+
+  /** v40：全市场涨跌家数 + 涨跌停家数，缓存60秒。
+   *  旧版 clist pz=6000 被服务端强制截断为100条（只含涨幅榜前100），跌停数恒为0。
+   *  新版：涨跌停家数取 push2ex 权威涨跌停池 tc；涨跌家数取行业板块 f104/f105/f106 汇总；
+   *  东财异常时用新浪涨跌幅榜首屏按板块涨跌停幅度兜底。未知字段返回 null 而非 0。 */
   function fetchBreadth() {
     return cached('breadth', 60 * 1000, async () => {
-      const url = 'https://push2.eastmoney.com/api/qt/clist/get'
-        + '?pn=1&pz=6000&po=1&np=1&fltt=2&invt=2&fid=f3'
-        + '&fs=m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23,m:0+t:81+s:2048'
-        + '&fields=f3,f12&_=' + Date.now();
-      let up = 0, down = 0, flat = 0, limitUp = 0, limitDown = 0;
+      const res = { up: null, down: null, flat: null, limitUp: null, limitDown: null,
+        total: null, source: 'none', limitDownSource: 'none' };
+      // 1) 权威跌停池（与涨停梯队同一服务 push2ex，稳定）
+      let dtPool = null;
+      try { dtPool = await fetchLimitDownPoolEM(); } catch (e) {}
+      if (dtPool) {
+        res.limitDown = dtPool.count;
+        res.limitDownSource = dtPool.source;
+      }
+      // 2) 涨停数复用已缓存的涨停梯队
       try {
-        const json = await getJSON(url, 12000, 1);
-        const diff = json && json.data && json.data.diff;
-        if (!diff) return null;
-        const arr = Array.isArray(diff) ? diff : Object.values(diff);
-        arr.forEach(d => {
-          const c = num(d.f3);
-          if (c > 0) up++; else if (c < 0) down++; else flat++;
-          if (c >= 9.8) limitUp++;
-          if (c <= -9.8) limitDown++;
-        });
-        return { up, down, flat, limitUp, limitDown, total: arr.length, source: '东财' };
-      } catch (e) { return null; }
+        const ladder = await fetchLimitUpLadder();
+        if (ladder && ladder.list && ladder.list.length) res.limitUp = ladder.list.length;
+      } catch (e) {}
+      // 3) 全市场涨跌家数：行业板块汇总（1个请求，f104涨/f105跌/f106平）
+      try {
+        const u = 'https://push2.eastmoney.com/api/qt/clist/get'
+          + '?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f3'
+          + '&fs=m:90+t:2&fields=f3,f12,f14,f104,f105,f106&_=' + Date.now();
+        const j = await getJSON(u, 8000, 0);
+        const diff = j && j.data && j.data.diff;
+        const arr = diff ? (Array.isArray(diff) ? diff : Object.values(diff)) : [];
+        if (arr.length) {
+          res.up = arr.reduce((a, x) => a + (num(x.f104) || 0), 0);
+          res.down = arr.reduce((a, x) => a + (num(x.f105) || 0), 0);
+          res.flat = arr.reduce((a, x) => a + (num(x.f106) || 0), 0);
+          res.total = res.up + res.down + res.flat;
+          res.source = '东财板块汇总';
+        }
+      } catch (e) {}
+      // 4) 新浪兜底：涨跌幅榜首屏按板块涨跌停幅度统计（东财 push2ex 不可用时）
+      if (res.limitDown == null) {
+        try {
+          const boardPct = (sym, name) => {
+            const code = String(sym || '');
+            if (code.indexOf('bj') === 0 || /^(8|4|92)/.test(code.slice(2))) return 30;
+            if (/^(sz30|sh688|sh689)/.test(code)) return 20;
+            if (String(name || '').toUpperCase().indexOf('ST') >= 0) return 5;
+            return 10;
+          };
+          const sinaTop = async (asc) => {
+            const su = 'https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData'
+              + '?page=1&num=100&sort=changepercent&asc=' + asc + '&node=hs_a&symbol=&_s_r_a=init&_=' + Date.now();
+            const t = await getText(su, 9000);
+            return t ? (JSON.parse(t) || []) : [];
+          };
+          const dn = await sinaTop(1);
+          res.limitDown = dn.filter(r => num(r.changepercent) <= -boardPct(r.symbol, r.name) + 0.4).length;
+          res.limitDownSource = '新浪跌幅榜';
+          if (res.limitUp == null) {
+            const up = await sinaTop(0);
+            res.limitUp = up.filter(r => num(r.changepercent) >= boardPct(r.symbol, r.name) - 0.4).length;
+          }
+        } catch (e) {}
+      }
+      if (res.limitDownSource === '东财跌停池' || res.limitDownSource === '新浪跌幅榜') {
+        if (res.source === 'none') res.source = res.limitDownSource;
+      }
+      return res;
     });
   }
 
@@ -787,9 +1027,9 @@ const API = (() => {
     fetchTdxPool, fetchTdxBlocks, fetchTdxSignals, normBridgeUrl,
     fetchStockBoards, fetchBoardQuote, fetchBoardTopStocks, fetchBoardCoreStocks, fetchLimitUpPool, fetchDailyOpen,
     fetchMajorIndices, fetchBoardList,
-    fetchLimitUpLadder, fetchBreadth, clusterThemes,
+    fetchLimitUpLadder, fetchLimitDownPoolEM, fetchBreadth, clusterThemes,
     fetchKplReasonDay, fetchKplReasons,
-    setDataSource, getDataSource, setMinuteCacheTtl,
+    setDataSource, getDataSource, setMinuteCacheTtl, getAutoOrder, ensureAutoOrder, quoteSourceHealth,
     mapLimit, txSymbol, clearCache,
     get mode() { return HAS_NATIVE_ASYNC ? 'native-async' : (HAS_NATIVE_SYNC ? 'native-sync' : 'fetch'); }
   };

@@ -72,7 +72,7 @@ console.log('=== 6. 源码接线检查 ===');
 const engSrc = fs.readFileSync(path.join(APP, 'engine.js'), 'utf8');
 ok(/function buyFilterBlocked/.test(engSrc), '引擎含过滤判定函数');
 ok(/if \(buyFilterBlocked\(evalItem\.stock\.code, hit\.id\)\)/.test(engSrc), 'emitAlert 入口调用过滤');
-ok(/if \(sealedOK && risk\) S\.sealRiskState\[s\.code\] = risk; else delete S\.sealRiskState\[s\.code\]/.test(engSrc), 'evalStock 维护风险状态(未封板清空)');
+ok(/S\.sealRiskState\[s\.code\] = risk/.test(engSrc) && /delete S\.sealRiskState\[s\.code\]/.test(engSrc), 'evalStock 维护风险状态(未封板清空)');
 ok(/sealRiskHigh\) \|\| 60/.test(engSrc), '风险等级用可配置阈值');
 const uiSrc = fs.readFileSync(path.join(APP, 'ui.js'), 'utf8');
 ok(/sealRiskFilterBuy/.test(uiSrc) && /sealRiskHigh/.test(uiSrc), '设置页暴露过滤开关与阈值');

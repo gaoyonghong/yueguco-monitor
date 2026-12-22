@@ -36,6 +36,7 @@ const Engine = (() => {
     alerts: [],
     alertKeys: {},     // 去重（持久化）
     sealRiskState: {}, // v26：code -> 当前封板风险等级（每轮 evalStock 刷新），供买入过滤拦截
+    riskLocked: {},    // v38：code -> 首次触板瞬间的风险快照（锁定后不再随盘中数据漂移）
     ticking: false,    // 互斥锁：防止异步重入
     tickPending: false,// v31：原生唤醒撞上互斥锁时排队，上一轮结束后补跑（防漏报）
     stats: { scanned: 0, alertsToday: 0, candidates: 0, startTime: 0, lastTickMs: 0, tickCount: 0, lastQuoteTs: 0, quoteFails: 0 },
@@ -290,6 +291,7 @@ const Engine = (() => {
       } else {
         // 跨日：清空但保留结构
         S.alerts = []; S.alertKeys = {}; S.stats.alertsToday = 0;
+        S.riskLocked = {};   // v38：跨日释放风险快照锁定
       }
     } catch (e) {}
   }
@@ -302,6 +304,7 @@ const Engine = (() => {
   }
   function clearAlertHistory() {
     S.alerts = []; S.alertKeys = {}; S.stats.alertsToday = 0; S.boardAlerts = [];
+    S.riskLocked = {};   // v38：清历史时同步释放风险快照
     saveAlertHistory();
     emit('update', snapshot());
   }
@@ -382,7 +385,7 @@ const Engine = (() => {
     return { r1: round(r1, 2), r2: round(r2, 2), r3: round(r3, 2), r5: round(r5, 2), volBoost: round(volLast / volAvg5, 2), last };
   }
 
-  /** 按所选口径取涨速值与阈值，返回 {val, thr, label}；tx 口径取行情的东财f22瞬时涨速 */
+  /** 按所选口径取涨速值与阈值，返回 {val, thr, label}；tx 口径取行情瞬时涨速(腾讯自算60秒滑窗/东财f22兜底) */
   function riseBySource(rise, quote, t) {
     const src = S.riseSource;
     if (src === 'tx') {
@@ -414,7 +417,16 @@ const Engine = (() => {
         if (secids.indexOf(sid) < 0) secids.push(sid);
       });
     }
-    const q = await API.fetchQuotes(secids);
+    let q;
+    try {
+      q = await API.fetchQuotes(secids);
+    } catch (e) {
+      // v39：行情偶发全源失败时保留上次快照，绝不打断 tick——
+      // 否则 quickEval/全量评估一并跳过，出现「盘中完全无预警」的静默故障。
+      S.stats.quoteFails = (S.stats.quoteFails || 0) + 1;
+      logEvent('system', '行情拉取失败，沿用上次快照：' + (e && e.message || e));
+      return false;
+    }
     const idx = q['000001'];
     S.quotes = q;
     if (idx) {
@@ -497,7 +509,7 @@ const Engine = (() => {
   }
 
   async function loadMinuteFor(candidates) {
-    // v22：分时加载优先级 = 涨速异动股(f22)优先 + 涨幅榜前20，去重后上限24。
+    // v22/v40：分时加载优先级 = 涨速异动股(腾讯自算/东财f22)优先 + 涨幅榜前20，去重后上限24。
     // 避免「高位脉冲股」涨幅排名靠后被 slice(0,20) 截掉、导致候选放宽失效。
     const speedGate = Math.max(0.3, num2(S.thresholds.riseTx) || 0.5);
     const speedFirst = candidates.filter(s => {
@@ -881,7 +893,9 @@ const Engine = (() => {
     return signal ? { breaks, holdRatio: round(holdRatio * 100, 0), signal } : null;
   }
 
-  /* v33：风控页 —— 全池风险打分（含未封板股的预打分，已封板叠加过程信号） */
+  /* v33/v38：风控页 —— 全池风险打分
+   * v38修复：已触板股使用「首次触板锁定快照」，分数当日不再随盘中量比/板块/累计额漂移；
+   *          未触板股仍为实时预打分（标注 provisional），开板股沿用当日锁定分。 */
   function riskBoard() {
     const pool = activePool();
     const rows = [];
@@ -891,7 +905,9 @@ const Engine = (() => {
       const ind = S.indicators[s.code];
       const lp = limitPrice(s.code, q.prevClose, q.name || s.name);
       const sealed = lp > 0 && q.price >= lp - 0.001;
-      const r = sealRiskV2(s, q, ind);
+      // 当日触板过（含开板）→ 用锁定快照；否则实时预打分
+      const locked = !!S.riskLocked[s.code];
+      const r = locked ? S.riskLocked[s.code] : sealRiskV2(s, q, ind);
       const proc = sealed ? sealProcessSignal(s.code) : null;
       rows.push({
         code: s.code, name: s.name || q.name || s.code,
@@ -900,7 +916,9 @@ const Engine = (() => {
         breakRate: r.breakRate, advice: r.advice, factors: r.factors,
         detail: r.detail, board: r.board, boardZt: r.boardZt, boardZtKnown: r.boardZtKnown,
         openChg: r.openChg, pos60: ind ? ind.pos60 : null, bias: ind ? ind.bias : null,
-        process: proc
+        process: proc,
+        locked: locked, lockedAt: r.lockedAt || '',   // v38：触板定格时间，供UI标注
+        provisional: !locked                          // v38：未触板=实时预估
       });
     });
     rows.sort((a, b) => (b.sealed - a.sealed) || (b.score - a.score));
@@ -950,7 +968,18 @@ const Engine = (() => {
       risk.earlyAmt = v2.earlyAmt;
     }
     // v26：维护当前封板风险状态（未封板则清空），供 emitAlert 做买入过滤判定
-    if (sealedOK && risk) S.sealRiskState[s.code] = risk; else delete S.sealRiskState[s.code];
+    if (sealedOK && risk) {
+      S.sealRiskState[s.code] = risk;
+      // v38：首次触板瞬间锁定风险快照——之后盘中量比/板块/累计额继续变化，
+      // 也不会让同一只票的风险分反复漂移（预警文案与风控页口径一致）。
+      if (!S.riskLocked[s.code]) {
+        S.riskLocked[s.code] = JSON.parse(JSON.stringify(risk));
+        S.riskLocked[s.code].lockedAt = new Date().toTimeString().slice(0, 8);
+      }
+    } else {
+      delete S.sealRiskState[s.code];
+      // 不在开板时释放锁定：当日一旦触板即定格，避免开板→回封反复重算导致分数漂移
+    }
     const sealLabel = sealedOK
       ? '触及涨停·' + risk.label + (risk.factors.length ? '（' + risk.factors.join('、') + '）' : '')
       : '触及涨停';
@@ -1128,17 +1157,17 @@ const Engine = (() => {
       // v24：行情按 pollInterval、分时按 minuteInterval 各自节流，两个周期真正独立
       const needQuote = nowMs - (S.lastQuoteLoad || 0) >= (S.pollInterval || CONFIG.poll.quoteMs);
       if (needQuote) {
-        await loadQuotes();
+        const quoteOK = await loadQuotes();
         S.lastQuoteLoad = nowMs;
         S.stats.scanned = pool.length;
         S.stats.lastQuoteTs = Date.now();
-        S.stats.quoteFails = 0;
+        if (quoteOK !== false) S.stats.quoteFails = 0;   // v39：失败时保留退避计数
       }
       heartbeat();   // 心跳：证明 JS 引擎仍在运行（原生 watchdog 依赖此值）
 
-      // v31：行情到位立即做一次「快评」——封板/临近封板只依赖行情快照，
-      // 不等分时(1s)与板块/涨停池等慢请求，消除突发封板的晚报；后续完整评估由冷却去重。
-      if (S.running && needQuote) quickEval();
+      // v31/v39：每轮做「封板快评」——只依赖行情快照，不等分时/板块慢请求。
+      // 不再绑定 needQuote：即使行情节流或沿用上次快照，也能第一时间捕捉封板/临近封板。
+      if (S.running) quickEval();
 
       // 首板卖出策略监控：T+1 按三档策略到点触发报警（自带 enabled 开关，独立于主监控判定）
       // 板块联动数据低频补拉（每 boardMs），供「高开≥6%博弈连板」三条件门控
@@ -1496,6 +1525,7 @@ const Engine = (() => {
       minuteInterval: S.minuteInterval,
       reasonMap: S.reasonMap,
       sealRiskState: Object.assign({}, S.sealRiskState),  // v32：当前封板风险状态供UI徽标
+      riskLocked: Object.assign({}, S.riskLocked),        // v38：当日触板锁定快照
       stocks: activePool().map(s => {
         const q = S.quotes[s.code];
         const ind = S.indicators[s.code];

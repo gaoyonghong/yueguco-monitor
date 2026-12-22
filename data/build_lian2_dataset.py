@@ -19,22 +19,34 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 START = 20260901   # 近三个月起
 END   = None       # 动态：取指数最新交易日，见下方 idx_dates
 
+# 网络日线缓存（腾讯主源/新浪备源，全自动无需通达信下载）
+NET_DAY_PATH = os.path.join(OUT, 'daily_network.json')
+NET_DAY = json.load(open(NET_DAY_PATH, encoding='utf-8')) if os.path.exists(NET_DAY_PATH) else {}
+
 def read_day(code, setcode):
+    """优先网络日线（含最新交易日），通达信本地作为回落/更早历史补充。
+    合并策略：以网络数据为准覆盖同日，本地仅补充网络缺失的更早交易日。"""
+    net = NET_DAY.get(code, [])
+    local = []
     market = 'sh' if str(setcode) == '1' else ('bj' if str(setcode) == '2' else 'sz')
     path = f'{BASE}/{market}/lday/{market}{code}.day'
-    if not os.path.exists(path):
-        return []
-    with open(path, 'rb') as f:
-        data = f.read()
-    recs = []
-    for i in range(len(data) // 32):
-        d = struct.unpack('<IIIIIIII', data[i*32:(i+1)*32])
-        if d[0] < 19900000 or d[0] > 20991231:
-            continue
-        recs.append({'date': d[0], 'open': d[1]/100.0, 'high': d[2]/100.0,
-                     'low': d[3]/100.0, 'close': d[4]/100.0,
-                     'amount': d[5], 'vol': d[6]})
-    return recs
+    if os.path.exists(path):
+        with open(path, 'rb') as f:
+            data = f.read()
+        for i in range(len(data) // 32):
+            d = struct.unpack('<IIIIIIII', data[i*32:(i+1)*32])
+            if d[0] < 19900000 or d[0] > 20991231:
+                continue
+            local.append({'date': d[0], 'open': d[1]/100.0, 'high': d[2]/100.0,
+                          'low': d[3]/100.0, 'close': d[4]/100.0,
+                          'amount': d[5], 'vol': d[6]})
+    if not net:
+        return local
+    # 合并：本地更早的交易日 + 网络（覆盖同日）
+    net_dates = {r['date'] for r in net}
+    merged = [r for r in local if r['date'] not in net_dates] + net
+    merged.sort(key=lambda x: x['date'])
+    return merged
 
 def limit_pct(code):
     if code.startswith('688') or code.startswith('689'):

@@ -303,9 +303,24 @@
     UI.$('sourceSelect').addEventListener('change', e => {
       API.setDataSource(e.target.value);
       API.clearCache();
-      alert('数据源已切换为' + (e.target.value === 'ths' ? '同花顺' : e.target.value === 'east' ? '东方财富' : '腾讯') + '，正在重新加载');
+      const nm = { auto: '自动择优', ths: '同花顺', east: '东方财富', tx: '腾讯' }[e.target.value] || e.target.value;
+      alert('数据源已切换为' + nm + '，正在重新加载');
+      showAutoSrcStatus();
       Engine.tick();
     });
+    function showAutoSrcStatus() {
+      const el = UI.$('autoSrcStatus'); if (!el) return;
+      const src = API.getDataSource();
+      if (src !== 'auto') { el.textContent = '当前固定源：' + ({ east: '东方财富', ths: '同花顺', tx: '腾讯' }[src] || src); return; }
+      el.textContent = '正在探测最快数据源…';
+      API.ensureAutoOrder(true).then(order => {
+        const nm = { tx: '腾讯', east: '东方财富', ths: '同花顺' };
+        const h = API.quoteSourceHealth ? API.quoteSourceHealth() : null;
+        const speedTag = h ? ' · 涨速：' + (h.speedSource === 'tx_calc' ? '腾讯自算(60s窗口)' : '东财f22兜底') : '';
+        el.textContent = '当前生效：' + (order[0] ? nm[order[0]] : order[0]) + ' → 备用 ' + order.slice(1).map(s => nm[s]).join(' → ') + speedTag;
+      });
+    }
+    setTimeout(showAutoSrcStatus, 300);
 
     // ===== v33：通达信桥接（股池同步 / 公式信号）=====
     const bridgeSave = UI.$('bridgeSave');
@@ -404,10 +419,18 @@
       if (b) UI.setLian2Filter('quick', b.dataset.quick || '');
     });
     const lian2Refresh = UI.$('lian2Refresh');
-    if (lian2Refresh) lian2Refresh.addEventListener('click', () => {
+    if (lian2Refresh) lian2Refresh.addEventListener('click', async () => {
+      lian2Refresh.textContent = '⟳ 拉竞价…';
       UI.renderLian2();
-      lian2Refresh.textContent = '✓ 已刷新';
-      setTimeout(() => { lian2Refresh.textContent = '↻ 刷新'; }, 1200);
+      let msg = '✓ 已刷新';
+      if (UI.refreshLian2Auction) {
+        try {
+          const r = await UI.refreshLian2Auction();
+          msg = r.ok ? (r.n ? '✓ 竞价已回填' : '✓ 已刷新') : '⚠ ' + (r.msg || '重试');
+        } catch (e) { msg = '⚠ 网络异常'; }
+      }
+      lian2Refresh.textContent = msg;
+      setTimeout(() => { lian2Refresh.textContent = '↻ 刷新'; }, 2000);
     });
 
     let lastTouch = 0;

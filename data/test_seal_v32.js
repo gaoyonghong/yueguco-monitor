@@ -112,7 +112,7 @@ ok(/function sealRiskV2/.test(engSrc), '引擎含V2打分函数');
 ok(/t\.sealRiskV2 !== 0/.test(engSrc), 'evalStock 按开关切换V2');
 ok(/checkSealProcess\(\)/.test(engSrc), 'tick 调用过程信号巡检');
 ok(/rs\.model === 'v32' && rs\.boardZtKnown/.test(engSrc), '买入过滤含板块0家否决');
-ok(/if \(sealedOK && risk\) S\.sealRiskState\[s\.code\] = risk; else delete S\.sealRiskState\[s\.code\]/.test(engSrc), '旧风险状态维护正则保留');
+ok(/S\.sealRiskState\[s\.code\] = risk/.test(engSrc) && /delete S\.sealRiskState\[s\.code\]/.test(engSrc), '旧风险状态维护语义保留');
 const uiSrc = fs.readFileSync(path.join(APP, 'ui.js'), 'utf8');
 ok(/sealRiskV2/.test(uiSrc) && /sealRiskExtreme/.test(uiSrc) && /sealProcessAlert/.test(uiSrc), '设置页暴露V2三项开关');
 ok(/sealRiskV2/.test(fs.readFileSync(path.join(APP, 'config.js'), 'utf8')), 'config 含V2开关');

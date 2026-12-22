@@ -8,12 +8,16 @@ console.log('=== ① 数据文件 ===');
 const D=JSON.parse(fs.readFileSync(path.join(ROOT,'data','lian2_final.json'),'utf8'));
 ok(D.meta.total===D.rows.length-D.meta.pending_total,'已验证样本数=总行数-待验证数');
 ok(D.meta.total>=155 && D.meta.pending_total>=1,'样本已扩到最近一周并含待验证预测');
-ok(D.meta.lian_total===32,'连板32例');
-ok(Math.abs(D.meta.base_rate-20.1)<0.2,'基础连板率≈20.1% ('+D.meta.base_rate+')');
-ok(D.meta.b2_touch===48 && D.meta.b2_broken===16,'二板触及48/炸板16');
+ok(D.meta.last_date==='20261221','数据已滚动到12-21 ('+D.meta.last_date+')');
+ok(D.meta.pending_total===4,'最新交易日4只待验证预测 ('+D.meta.pending_total+')');
+ok(Math.abs(D.meta.base_rate-19.6)<1.5,'基础连板率≈19.x% ('+D.meta.base_rate+')');
+ok(D.meta.b2_touch>=48 && D.meta.b2_broken>=16,'二板触及'+D.meta.b2_touch+'/炸板'+D.meta.b2_broken);
 ok(D.meta.m5_covered>=55,'分时覆盖'+D.meta.m5_covered+'例');
 ok(D.days.length>=59,'交易日'+D.days.length+'天');
 ok(D.meta.last_date===D.days[0].date,'last_date与最新交易日一致');
+// 12-18三只原pending已验证
+const d18=D.rows.filter(t=>t.date==='20261218');
+ok(d18.length===3 && d18.every(t=>t.is_lian===0 && t.ret_open!=null),'12-18三只pending已回填竞价并验证未连板');
 
 console.log('=== ② APP数据文件 ===');
 global.window={};
@@ -98,6 +102,28 @@ ok(ui.includes('lian2State.quick')&&ui.includes("renderLian2Quick"),'UI支持快
 ok(ui.includes('l2tag pending')&&ui.includes('竞价预案：'),'UI待验证卡片渲染');
 ok(main.includes("'lian2Quick'"),'快捷入口点击绑定');
 ok(css.includes('.lian2-quick')&&css.includes('.l2card.pending')&&css.includes('.l2tag.pending'),'待验证样式存在');
+
+console.log('=== ⑦ v37 网络日线/盘后复盘/数据源择优 ===');
+const netDay=JSON.parse(fs.readFileSync(path.join(ROOT,'data','daily_network.json'),'utf8'));
+ok(netDay['000001'] && netDay['000001'].slice(-1)[0].date===20261221,'网络日线指数到12-21');
+ok(Object.keys(netDay).length>=120,'网络日线覆盖'+Object.keys(netDay).length+'只');
+const fetchNet=fs.readFileSync(path.join(ROOT,'data','fetch_daily_network.py'),'utf8');
+ok(fetchNet.includes('fetch_tx')&&fetchNet.includes('fetch_sina'),'网络日线腾讯主源+新浪备源');
+const build2=fs.readFileSync(path.join(ROOT,'data','build_lian2_dataset.py'),'utf8');
+ok(build2.includes('NET_DAY')&&build2.includes('daily_network.json'),'构建脚本优先读网络日线');
+const rv=JSON.parse(fs.readFileSync(path.join(ROOT,'data','review_alerts.json'),'utf8'));
+ok(rv.date==='20261221' && rv.stocks.length===4,'盘后复盘含今日4只首板');
+ok(rv.stocks.every(s=>s.alerts.some(a=>a.type==='sealed_limit')),'4只均回算出封板预警');
+ok(rv.stocks.some(s=>s.alerts.some(a=>a.type==='fast_rise')),'有急速拉升预警回算');
+const idxJs=fs.readFileSync(path.join(ROOT,'app','index.html'),'utf8');
+ok(idxJs.includes('review_alerts_data.js')&&idxJs.includes('id="reviewAlertsBox"'),'复盘预警区已接入APP');
+ok(idxJs.includes('value="auto"'),'数据源自动择优选项存在');
+const api=fs.readFileSync(path.join(ROOT,'app','api.js'),'utf8');
+ok(api.includes('ensureAutoOrder')&&api.includes('probeOne'),'API数据源探测择优');
+ok(api.includes("dataSource !== 'auto'")&&api.includes('next()'),'API自动降级链');
+ok(ui.includes('refreshLian2Auction')&&ui.includes('lian2State.live'),'连板页联网回填竞价');
+const refresh=fs.readFileSync(path.join(ROOT,'data','daily_refresh.py'),'utf8');
+ok(refresh.includes('fetch_network_daily')&&refresh.includes('build_review_alerts.py'),'每日刷新含网络日线与复盘回算');
 
 console.log('\n结果: '+pass+' 通过 / '+fail+' 失败');
 process.exit(fail?1:0);

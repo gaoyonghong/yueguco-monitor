@@ -1,0 +1,1021 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>月股池 · 三个月秒板炸板 分钟线复盘</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#0d1117;color:#e6edf3;line-height:1.7;padding:0 0 60px}
+.wrap{max-width:940px;margin:0 auto;padding:0 20px}
+h1{font-size:25px;margin:32px 0 6px;color:#f0f6fc}
+.sub{color:#8b949e;font-size:13px;margin-bottom:24px;line-height:1.6}
+h2{font-size:18px;margin:36px 0 12px;padding-left:11px;border-left:4px solid #2f81f7;color:#f0f6fc}
+p{font-size:13.5px;color:#c9d1d9;margin:10px 0}
+.up{color:#f85149}.down{color:#3fb950}.blue{color:#58a6ff}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:12.5px}
+th,td{border:1px solid #30363d;padding:7px 9px;text-align:center}
+th{background:#161b22;color:#8b949e;font-weight:600;font-size:11px}
+td.l,th:first-child{text-align:left}
+.box{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px 20px;margin:14px 0}
+.key{background:linear-gradient(135deg,rgba(47,129,247,.14),rgba(63,185,80,.06));border:1px solid rgba(47,129,247,.4)}
+.warn{background:rgba(227,179,65,.08);border:1px solid rgba(227,179,65,.35)}
+.danger{background:rgba(248,81,73,.08);border:1px solid rgba(248,81,73,.35)}
+.box b{color:#f0f6fc}
+ul{margin:8px 0 8px 20px;font-size:13.5px;color:#c9d1d9}li{margin:5px 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px;text-align:center}
+.card .num{font-size:24px;font-weight:700;color:#58a6ff}
+.card .num.red{color:#f85149}.card .num.yel{color:#d29922}.card .num.grn{color:#3fb950}
+.card .lbl{font-size:11px;color:#8b949e;margin-top:4px}
+.tag{display:inline-block;padding:3px 9px;border-radius:10px;background:rgba(47,129,247,.15);color:#58a6ff;font-size:11px;margin:3px 5px 3px 0}
+.case{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px 16px;margin:12px 0}
+.casehead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #30363d;padding-bottom:8px;margin-bottom:10px}
+.casetitle{font-size:15px}.casetitle .code{color:#8b949e;font-size:12px;margin-left:6px}.casetitle .date{color:#8b949e;font-size:11px;margin-left:8px}
+.risk{font-size:19px;font-weight:700;padding:3px 12px;border-radius:8px}.risk small{font-size:11px;font-weight:400}
+.risk.high{color:#f85149;background:rgba(248,81,73,.12)}.risk.mid{color:#d29922;background:rgba(210,153,34,.12)}.risk.low{color:#3fb950;background:rgba(63,185,80,.12)}
+.metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0}
+.metrics>div{text-align:center;background:#0d1117;border-radius:6px;padding:7px 4px}
+.metrics span{display:block;font-size:10px;color:#8b949e}.metrics b{font-size:12.5px;color:#e6edf3}
+.env{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.envtag{font-size:11px;color:#8b949e;background:#0d1117;padding:4px 9px;border-radius:6px;border:1px solid #21262d}.envtag b{color:#c9d1d9}
+.reasons ul{margin:6px 0 8px 18px;font-size:12.5px}.reasons li{margin:3px 0}
+.timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}
+.tlbar{display:flex;justify-content:space-between;font-size:10px;padding:4px 6px;border-radius:4px}
+.tlbar.seal{background:rgba(248,81,73,.12);color:#f85149}.tlbar.brk{background:rgba(63,185,80,.1);color:#3fb950}
+.tlbar .tt{color:#8b949e}.tlbar .ta{color:#6e7681}
+.foot{color:#8b949e;font-size:11px;margin-top:40px;padding-top:16px;border-top:1px solid #30363d}
+</style></head><body><div class="wrap">
+
+<h1>月股池 · 三个月秒板炸板 分钟线复盘</h1>
+<div class="sub">样本区间 2026-09-15~2026-12-21 · 股池125只 · 15分钟分时逐bar复盘 · 秒板155例（炸板48 / 封稳107）· 生成 2026-12-21<br>
+<span class="down">数据口径：三个月分析采用15分钟粒度（新浪 scale=15，覆盖76交易日）。5分钟仅覆盖22日、东财全线连接重置、腾讯历史分钟501，故15分钟为覆盖三个月的最细可用粒度。</span></div>
+
+<div class="box key">
+<b>核心结论（三个月大样本）</b>
+<p>近三月股池共 <b>155</b> 例「10点前秒板」，其中 <b class="up">48例炸板</b>（31%）。秒板炸板的第一驱动仍是<strong>承接力</strong>：炸板组守板仅 <b class="up">24.69分钟</b>（封稳组 223.46分钟），首因中「触板即砸+承接不足」占 34/48。</p>
+<p>三个月样本带来两个<strong>新认知</strong>：<b class="blue">① 首触承接倍是第三强因子</b>——炸板组仅 5.68x、封稳组 10.01x，<strong>秒板首触放量越足越易封稳，缩量秒板才是出货陷阱</strong>；<b class="blue">② 个股位置几乎无区分度</b>——60日分位 48.2% vs 47.0%、20日乖离 4.5% vs 6.5%（炸板反而更低），已降为观察项不再计入风险分。</p>
+<p>打板风险分：炸板组均值 <b class="up">66.04</b> vs 封稳组 <b class="down">20.4</b>，区分度显著。</p>
+</div>
+
+<div class="grid">
+<div class="card"><div class="num red">48</div><div class="lbl">秒板炸板样本(3月)</div></div>
+<div class="card"><div class="num red">39</div><div class="lbl">高危风险分(≥60)</div></div>
+<div class="card"><div class="num yel">36/48</div><div class="lbl">板块0涨停(无联动)</div></div>
+<div class="card"><div class="num grn">20.4</div><div class="lbl">封稳组风险分(对照)</div></div>
+</div>
+
+<h2>一、炸板 vs 封稳：三个月因子对比</h2>
+<div class="box">
+<table><tr><th>因子</th><th>炸板组(均值)</th><th>封稳组(均值)</th><th>差异</th></tr><tr><td class="l">守板占比</td><td class="up">0.11</td><td class="down">0.94</td><td>-0.83</td></tr><tr><td class="l">守板分钟</td><td class="up">24.69</td><td class="down">223.46</td><td>-198.77</td></tr><tr><td class="l">开板次数</td><td class="up">1.23</td><td class="down">0.3</td><td>+0.93</td></tr><tr><td class="l">板块涨停家数</td><td class="up">0.33</td><td class="down">1.5</td><td>-1.17</td></tr><tr><td class="l">板块平均涨幅%</td><td class="up">0.29</td><td class="down">1.4</td><td>-1.11</td></tr><tr><td class="l">大盘涨幅%</td><td class="up">-0.0</td><td class="down">0.25</td><td>-0.25</td></tr><tr><td class="l">60日分位%</td><td class="up">48.23</td><td class="down">46.99</td><td>+1.24</td></tr><tr><td class="l">20日乖离%</td><td class="up">4.48</td><td class="down">6.54</td><td>-2.06</td></tr><tr><td class="l">全天量比</td><td class="up">3.41</td><td class="down">2.04</td><td>+1.37</td></tr><tr><td class="l">首触承接倍</td><td class="up">5.68</td><td class="down">10.01</td><td>-4.33</td></tr></table>
+<p class="down">解读：守板占比 0.11 vs 0.94、开板次数 1.23 vs 0.30、首触承接 5.7x vs 10.0x 是最强区分因子（IC绝对值 0.94/0.62/0.57）。板块涨停 0.33 vs 1.5 家仍有明显差异。个股位置、大盘涨跌的区分度在三个月样本下显著减弱。</p>
+</div>
+
+<h2>二、大盘环境与板块联动</h2>
+<div class="grid">
+<div class="card"><div class="num">21/48</div><div class="lbl">炸板日大盘下跌</div></div>
+<div class="card"><div class="num">27/48</div><div class="lbl">炸板日大盘破20线</div></div>
+<div class="card"><div class="num red">36/48</div><div class="lbl">最关联板块0涨停</div></div>
+<div class="card"><div class="num yel">26/48</div><div class="lbl">板块平均涨幅为负</div></div>
+</div>
+<div class="box warn">
+<p><b>板块联动仍是关键胜负手。</b> 36/48 例炸板发生在「最关联板块当日0家涨停」的孤军作战环境；封稳组板块平均1.5家涨停、板块均涨+1.4%。打板前先看板块：同题材无跟风涨停、板块飘绿时，秒板多为资金 solo 诱多。</p>
+<p>大盘环境在三个月样本中区分度下降（炸板日下跌 21/48），但在破20线的弱势环境下炸板幅度更深、次日亏钱效应更强。</p>
+</div>
+
+<h2>三、炸板首因分布</h2>
+<div class="box"><span class="tag">触板即砸 ×26</span><span class="tag">守板偏弱 ×11</span><span class="tag">承接不足 ×8</span><span class="tag">封单偏弱 ×3</span>
+<p style="margin-top:10px">归因基于15分钟级复盘：承接力（触板即砸/承接不足/守板偏弱）主导，其次为封单偏弱、板块无联动等。</p>
+</div>
+
+<h2>四、逐案例复盘（48例，按风险分降序）</h2>
+<div class="sub">每例展示首触后6根15分钟bar的价格与封/开状态（<span class="up">红=封板</span> / <span class="down">绿=开板</span>），以及四维环境与炸板归因。</div>
+
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>新叶股份</b> <span class="code">002476</span> <span class="date">2026-10-22</span></div><div class="risk high">78.7 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -6.57%</b></div>
+  <div><span>收盘涨幅</span><b class="up">2.85%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>5.5x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="down">-1.48%</b> 破20线</span>
+  <span class="envtag">板块 <b>油气资源</b> 均涨<b class="down">-2.82%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>7.2%</b> 乖离<b class="down">-5.4%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">5.8x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>封单偏弱</b>：首触承接仅5.5x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>开板放量</b>：开板bar放量3.0x，恐慌盘涌出</li><li><b>板块无联动</b>：最关联板块「油气资源」当日0家涨停，孤军作战</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">09:45</span><span class="tp">4.86</span><span class="ts">开</span><span class="ta">4569万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">4.74</span><span class="ts">开</span><span class="ta">2468万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">4.67</span><span class="ts">开</span><span class="ta">1091万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">4.66</span><span class="ts">开</span><span class="ta">707万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">4.7</span><span class="ts">开</span><span class="ta">588万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">4.66</span><span class="ts">开</span><span class="ta">173万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>达安基因</b> <span class="code">002030</span> <span class="date">2026-10-08</span></div><div class="risk high">77.8 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -5.85%</b></div>
+  <div><span>收盘涨幅</span><b class="up">3.65%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>4.0x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="down">-0.79%</b> 破20线</span>
+  <span class="envtag">板块 <b>医药生物</b> 均涨<b class="down">-0.90%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>79.7%</b> 乖离<b class="up">5.0%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">4.0x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>封单偏弱</b>：首触承接仅4.0x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>开板放量</b>：开板bar放量4.5x，恐慌盘涌出</li><li><b>板块无联动</b>：最关联板块「医药生物」当日0家涨停，孤军作战</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">09:45</span><span class="tp">6.12</span><span class="ts">开</span><span class="ta">14111万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">5.9</span><span class="ts">开</span><span class="ta">15959万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">5.89</span><span class="ts">开</span><span class="ta">6497万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">5.91</span><span class="ts">开</span><span class="ta">2579万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">5.89</span><span class="ts">开</span><span class="ta">2026万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">5.92</span><span class="ts">开</span><span class="ta">1568万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>亚玛顿</b> <span class="code">002623</span> <span class="date">2026-12-14</span></div><div class="risk high">75.6 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">10:00 / -1.74%</b></div>
+  <div><span>收盘涨幅</span><b class="up">8.06%</b></div>
+  <div><span>守板</span><b>45分 (20%)</b></div>
+  <div><span>开板</span><b class="up">3次</b></div>
+  <div><span>首触承接</span><b>3.7x</b></div>
+  <div><span>回封</span><b>2次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">0.10%</b> 站上20线</span>
+  <span class="envtag">板块 <b>电力设备</b> 均涨<b class="up">2.42%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>42.9%</b> 乖离<b class="up">9.0%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">1.6x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>守板偏弱</b>：守板45分钟后开板，承接不牢</li><li><b>封单偏弱</b>：首触承接仅3.7x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>板块无联动</b>：最关联板块「电力设备」当日0家涨停，孤军作战</li><li><b>反复开板</b>：开板3次，封单被持续消耗</li></ul></div>
+ <div class="timeline"><div class="tlbar seal"><span class="tt">10:00</span><span class="tp">22.13</span><span class="ts">封</span><span class="ta">14652万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">21.88</span><span class="ts">开</span><span class="ta">4877万</span></div><div class="tlbar seal"><span class="tt">10:30</span><span class="tp">22.37</span><span class="ts">封</span><span class="ta">4749万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">21.85</span><span class="ts">开</span><span class="ta">3733万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">21.71</span><span class="ts">开</span><span class="ta">1936万</span></div><div class="tlbar brk"><span class="tt">11:15</span><span class="tp">21.85</span><span class="ts">开</span><span class="ta">1189万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>奥瑞德</b> <span class="code">600666</span> <span class="date">2026-09-15</span></div><div class="risk high">75.1 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">10:00 / -5.47%</b></div>
+  <div><span>收盘涨幅</span><b class="up">4.01%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>4.7x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="down">-0.54%</b> 破20线</span>
+  <span class="envtag">板块 <b>人工智能</b> 均涨<b class="down">-2.13%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>39.6%</b> 乖离<b class="down">-0.7%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">2.9x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>封单偏弱</b>：首触承接仅4.7x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>开板放量</b>：开板bar放量2.2x，恐慌盘涌出</li><li><b>板块无联动</b>：最关联板块「人工智能」当日0家涨停，孤军作战</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">3.78</span><span class="ts">开</span><span class="ta">20851万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">3.75</span><span class="ts">开</span><span class="ta">9906万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">3.73</span><span class="ts">开</span><span class="ta">4896万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">3.71</span><span class="ts">开</span><span class="ta">3131万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">3.72</span><span class="ts">开</span><span class="ta">1656万</span></div><div class="tlbar brk"><span class="tt">11:15</span><span class="tp">3.7</span><span class="ts">开</span><span class="ta">2449万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>环球印务</b> <span class="code">002799</span> <span class="date">2026-09-30</span></div><div class="risk high">74.9 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -11.81%</b></div>
+  <div><span>收盘涨幅</span><b class="down">-3.05%</b></div>
+  <div><span>守板</span><b>15分 (6%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>2.1x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">0.31%</b> 破20线</span>
+  <span class="envtag">板块 <b>西部大开发</b> 均涨<b class="down">-0.17%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>100.0%</b> 乖离<b class="up">9.5%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">3.3x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>承接不足</b>：守板仅15分钟即开板，封单被瞬间打穿</li><li><b>封单偏弱</b>：首触承接仅2.1x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>开板放量</b>：开板bar放量5.0x，恐慌盘涌出</li><li><b>板块无联动</b>：最关联板块「西部大开发」当日0家涨停，孤军作战</li></ul></div>
+ <div class="timeline"><div class="tlbar seal"><span class="tt">09:45</span><span class="tp">8.31</span><span class="ts">封</span><span class="ta">5530万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">7.74</span><span class="ts">开</span><span class="ta">13423万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">7.35</span><span class="ts">开</span><span class="ta">3900万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">7.37</span><span class="ts">开</span><span class="ta">2760万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">7.49</span><span class="ts">开</span><span class="ta">2683万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">7.37</span><span class="ts">开</span><span class="ta">1118万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>ST海龙</b> <span class="code">000677</span> <span class="date">2026-11-12</span></div><div class="risk high">73.1 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">10:00 / -4.26%</b></div>
+  <div><span>收盘涨幅</span><b class="up">0.56%</b></div>
+  <div><span>守板</span><b>30分 (13%)</b></div>
+  <div><span>开板</span><b class="up">2次</b></div>
+  <div><span>首触承接</span><b>5.8x</b></div>
+  <div><span>回封</span><b>1次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="down">-0.67%</b> 破20线</span>
+  <span class="envtag">板块 <b>基础化工</b> 均涨<b class="down">-0.86%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>63.0%</b> 乖离<b class="up">7.7%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">2.1x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>承接不足</b>：守板仅30分钟即开板，封单被瞬间打穿</li><li><b>封单偏弱</b>：首触承接仅5.8x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>板块无联动</b>：最关联板块「基础化工」当日0家涨停，孤军作战</li><li><b>板块拖累</b>：板块平均涨幅-0.86%，氛围偏弱</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">1.85</span><span class="ts">开</span><span class="ta">2561万</span></div><div class="tlbar seal"><span class="tt">10:15</span><span class="tp">1.86</span><span class="ts">封</span><span class="ta">440万</span></div><div class="tlbar seal"><span class="tt">10:30</span><span class="tp">1.86</span><span class="ts">封</span><span class="ta">309万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">1.83</span><span class="ts">开</span><span class="ta">296万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">1.85</span><span class="ts">开</span><span class="ta">119万</span></div><div class="tlbar brk"><span class="tt">11:15</span><span class="tp">1.84</span><span class="ts">开</span><span class="ta">46万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>中嘉博创</b> <span class="code">000889</span> <span class="date">2026-12-01</span></div><div class="risk high">73.1 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -5.96%</b></div>
+  <div><span>收盘涨幅</span><b class="up">3.38%</b></div>
+  <div><span>守板</span><b>60分 (25%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>3.6x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="down">-0.58%</b> 站上20线</span>
+  <span class="envtag">板块 <b>华为概念</b> 均涨<b class="down">-1.76%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>100.0%</b> 乖离<b class="up">36.8%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">30.8x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>守板偏弱</b>：守板60分钟后开板，承接不牢</li><li><b>封单偏弱</b>：首触承接仅3.6x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>板块无联动</b>：最关联板块「华为概念」当日0家涨停，孤军作战</li><li><b>板块拖累</b>：板块平均涨幅-1.76%，氛围偏弱</li></ul></div>
+ <div class="timeline"><div class="tlbar seal"><span class="tt">09:45</span><span class="tp">5.2</span><span class="ts">封</span><span class="ta">44922万</span></div><div class="tlbar seal"><span class="tt">10:00</span><span class="tp">5.2</span><span class="ts">封</span><span class="ta">59259万</span></div><div class="tlbar seal"><span class="tt">10:15</span><span class="tp">5.19</span><span class="ts">封</span><span class="ta">24592万</span></div><div class="tlbar seal"><span class="tt">10:30</span><span class="tp">5.17</span><span class="ts">封</span><span class="ta">14297万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">5.1</span><span class="ts">开</span><span class="ta">7628万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">5.08</span><span class="ts">开</span><span class="ta">3303万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>金圆股份</b> <span class="code">000546</span> <span class="date">2026-12-17</span></div><div class="risk high">72.6 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -6.48%</b></div>
+  <div><span>收盘涨幅</span><b class="up">2.80%</b></div>
+  <div><span>守板</span><b>30分 (12%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>4.2x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="down">-0.17%</b> 站上20线</span>
+  <span class="envtag">板块 <b>节能环保</b> 均涨<b class="up">0.53%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>33.7%</b> 乖离<b class="up">10.7%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">5.5x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>承接不足</b>：守板仅30分钟即开板，封单被瞬间打穿</li><li><b>封单偏弱</b>：首触承接仅4.2x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>开板放量</b>：开板bar放量5.5x，恐慌盘涌出</li><li><b>板块无联动</b>：最关联板块「节能环保」当日0家涨停，孤军作战</li></ul></div>
+ <div class="timeline"><div class="tlbar seal"><span class="tt">09:45</span><span class="tp">4.32</span><span class="ts">封</span><span class="ta">10806万</span></div><div class="tlbar seal"><span class="tt">10:00</span><span class="tp">4.32</span><span class="ts">封</span><span class="ta">390万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">4.1</span><span class="ts">开</span><span class="ta">14103万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">4.07</span><span class="ts">开</span><span class="ta">2342万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">4.06</span><span class="ts">开</span><span class="ta">2407万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">4.04</span><span class="ts">开</span><span class="ta">1293万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>兆丰股份</b> <span class="code">300695</span> <span class="date">2026-10-30</span></div><div class="risk high">72.6 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -12.08%</b></div>
+  <div><span>收盘涨幅</span><b class="up">5.50%</b></div>
+  <div><span>守板</span><b>15分 (6%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>5.5x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="down">-1.44%</b> 破20线</span>
+  <span class="envtag">板块 <b>新能源车</b> 均涨<b class="down">-4.18%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>50.8%</b> 乖离<b class="up">2.2%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">2.9x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>承接不足</b>：守板仅15分钟即开板，封单被瞬间打穿</li><li><b>封单偏弱</b>：首触承接仅5.5x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>开板放量</b>：开板bar放量4.2x，恐慌盘涌出</li><li><b>板块无联动</b>：最关联板块「新能源车」当日0家涨停，孤军作战</li></ul></div>
+ <div class="timeline"><div class="tlbar seal"><span class="tt">09:45</span><span class="tp">58.68</span><span class="ts">封</span><span class="ta">13759万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">54.98</span><span class="ts">开</span><span class="ta">10403万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">53.88</span><span class="ts">开</span><span class="ta">5137万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">52.3</span><span class="ts">开</span><span class="ta">1758万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">53.34</span><span class="ts">开</span><span class="ta">1410万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">54.04</span><span class="ts">开</span><span class="ta">574万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>福斯达</b> <span class="code">603173</span> <span class="date">2026-10-14</span></div><div class="risk high">71.9 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">10:00 / -5.25%</b></div>
+  <div><span>收盘涨幅</span><b class="up">4.22%</b></div>
+  <div><span>守板</span><b>60分 (27%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>4.2x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="down">-0.88%</b> 破20线</span>
+  <span class="envtag">板块 <b>机械设备</b> 均涨<b class="down">-1.92%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>25.3%</b> 乖离<b class="down">-1.3%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">4.8x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>守板偏弱</b>：守板60分钟后开板，承接不牢</li><li><b>封单偏弱</b>：首触承接仅4.2x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>板块无联动</b>：最关联板块「机械设备」当日0家涨停，孤军作战</li><li><b>板块拖累</b>：板块平均涨幅-1.92%，氛围偏弱</li></ul></div>
+ <div class="timeline"><div class="tlbar seal"><span class="tt">10:00</span><span class="tp">31.8</span><span class="ts">封</span><span class="ta">3599万</span></div><div class="tlbar seal"><span class="tt">10:15</span><span class="tp">31.8</span><span class="ts">封</span><span class="ta">282万</span></div><div class="tlbar seal"><span class="tt">10:30</span><span class="tp">31.8</span><span class="ts">封</span><span class="ta">564万</span></div><div class="tlbar seal"><span class="tt">10:45</span><span class="tp">31.54</span><span class="ts">封</span><span class="ta">3277万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">30.95</span><span class="ts">开</span><span class="ta">440万</span></div><div class="tlbar brk"><span class="tt">11:15</span><span class="tp">30.71</span><span class="ts">开</span><span class="ta">389万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>毅昌科技</b> <span class="code">002420</span> <span class="date">2026-11-20</span></div><div class="risk high">71.8 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -17.99%</b></div>
+  <div><span>收盘涨幅</span><b class="down">-9.81%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>9.4x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="down">-1.22%</b> 破20线</span>
+  <span class="envtag">板块 <b>新能源车</b> 均涨<b class="down">-5.75%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>85.2%</b> 乖离<b class="up">4.2%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">9.4x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>板块无联动</b>：最关联板块「新能源车」当日0家涨停，孤军作战</li><li><b>板块拖累</b>：板块平均涨幅-5.75%，氛围偏弱</li><li><b>大盘走弱</b>：大盘当日-1.22%，情绪不佳</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">09:45</span><span class="tp">6.0</span><span class="ts">开</span><span class="ta">25563万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">5.96</span><span class="ts">开</span><span class="ta">3804万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">5.92</span><span class="ts">开</span><span class="ta">2116万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">5.89</span><span class="ts">开</span><span class="ta">1658万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">6.1</span><span class="ts">开</span><span class="ta">1911万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">6.01</span><span class="ts">开</span><span class="ta">1192万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>冠石科技</b> <span class="code">605588</span> <span class="date">2026-11-19</span></div><div class="risk high">70.7 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -4.94%</b></div>
+  <div><span>收盘涨幅</span><b class="up">4.57%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>6.0x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="down">-0.28%</b> 破20线</span>
+  <span class="envtag">板块 <b>华为概念</b> 均涨<b class="down">-1.70%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>13.1%</b> 乖离<b class="down">-2.2%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">2.4x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>板块无联动</b>：最关联板块「华为概念」当日0家涨停，孤军作战</li><li><b>板块拖累</b>：板块平均涨幅-1.70%，氛围偏弱</li><li><b>大盘走弱</b>：大盘当日-0.28%，情绪不佳</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">09:45</span><span class="tp">37.25</span><span class="ts">开</span><span class="ta">6392万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">36.63</span><span class="ts">开</span><span class="ta">1346万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">36.53</span><span class="ts">开</span><span class="ta">608万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">36.98</span><span class="ts">开</span><span class="ta">775万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">37.42</span><span class="ts">开</span><span class="ta">2120万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">38.1</span><span class="ts">开</span><span class="ta">989万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>中嘉博创</b> <span class="code">000889</span> <span class="date">2026-11-19</span></div><div class="risk high">69.8 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -3.76%</b></div>
+  <div><span>收盘涨幅</span><b class="up">5.92%</b></div>
+  <div><span>守板</span><b>150分 (62%)</b></div>
+  <div><span>开板</span><b class="up">2次</b></div>
+  <div><span>首触承接</span><b>1.1x</b></div>
+  <div><span>回封</span><b>1次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="down">-0.28%</b> 破20线</span>
+  <span class="envtag">板块 <b>华为概念</b> 均涨<b class="down">-1.70%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>35.5%</b> 乖离<b class="up">7.2%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">4.0x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>封单偏弱</b>：首触承接仅1.1x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>板块无联动</b>：最关联板块「华为概念」当日0家涨停，孤军作战</li><li><b>板块拖累</b>：板块平均涨幅-1.70%，氛围偏弱</li><li><b>大盘走弱</b>：大盘当日-0.28%，情绪不佳</li></ul></div>
+ <div class="timeline"><div class="tlbar seal"><span class="tt">09:45</span><span class="tp">3.72</span><span class="ts">封</span><span class="ta">5971万</span></div><div class="tlbar seal"><span class="tt">10:00</span><span class="tp">3.72</span><span class="ts">封</span><span class="ta">38397万</span></div><div class="tlbar seal"><span class="tt">10:15</span><span class="tp">3.72</span><span class="ts">封</span><span class="ta">6826万</span></div><div class="tlbar seal"><span class="tt">10:30</span><span class="tp">3.72</span><span class="ts">封</span><span class="ta">582万</span></div><div class="tlbar seal"><span class="tt">10:45</span><span class="tp">3.72</span><span class="ts">封</span><span class="ta">374万</span></div><div class="tlbar seal"><span class="tt">11:00</span><span class="tp">3.72</span><span class="ts">封</span><span class="ta">387万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>毅昌科技</b> <span class="code">002420</span> <span class="date">2026-10-21</span></div><div class="risk high">69.7 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -6.89%</b></div>
+  <div><span>收盘涨幅</span><b class="up">2.41%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>6.7x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="down">-0.60%</b> 破20线</span>
+  <span class="envtag">板块 <b>新能源车</b> 均涨<b class="down">-0.34%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>35.2%</b> 乖离<b class="down">-2.4%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">2.9x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>板块无联动</b>：最关联板块「新能源车」当日0家涨停，孤军作战</li><li><b>板块拖累</b>：板块平均涨幅-0.34%，氛围偏弱</li><li><b>大盘走弱</b>：大盘当日-0.60%，情绪不佳</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">09:45</span><span class="tp">6.05</span><span class="ts">开</span><span class="ta">6305万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">6.05</span><span class="ts">开</span><span class="ta">1699万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">6.01</span><span class="ts">开</span><span class="ta">683万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">6.01</span><span class="ts">开</span><span class="ta">778万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">6.0</span><span class="ts">开</span><span class="ta">628万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">5.98</span><span class="ts">开</span><span class="ta">282万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>凯美特气</b> <span class="code">002549</span> <span class="date">2026-10-21</span></div><div class="risk high">69.4 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">10:00 / -5.36%</b></div>
+  <div><span>收盘涨幅</span><b class="up">4.11%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>5.1x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="down">-0.60%</b> 破20线</span>
+  <span class="envtag">板块 <b>节能环保</b> 均涨<b class="up">0.87%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>33.3%</b> 乖离<b class="down">-2.3%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">1.5x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>封单偏弱</b>：首触承接仅5.1x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>板块无联动</b>：最关联板块「节能环保」当日0家涨停，孤军作战</li><li><b>大盘走弱</b>：大盘当日-0.60%，情绪不佳</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">13.81</span><span class="ts">开</span><span class="ta">26860万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">13.69</span><span class="ts">开</span><span class="ta">10214万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">13.62</span><span class="ts">开</span><span class="ta">3761万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">13.59</span><span class="ts">开</span><span class="ta">3133万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">13.6</span><span class="ts">开</span><span class="ta">1313万</span></div><div class="tlbar brk"><span class="tt">11:15</span><span class="tp">13.59</span><span class="ts">开</span><span class="ta">896万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>ST海王</b> <span class="code">000078</span> <span class="date">2026-12-01</span></div><div class="risk high">69.2 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -3.28%</b></div>
+  <div><span>收盘涨幅</span><b class="up">1.72%</b></div>
+  <div><span>守板</span><b>45分 (19%)</b></div>
+  <div><span>开板</span><b class="up">2次</b></div>
+  <div><span>首触承接</span><b>7.0x</b></div>
+  <div><span>回封</span><b>1次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="down">-0.58%</b> 站上20线</span>
+  <span class="envtag">板块 <b>医药生物</b> 均涨<b class="down">-1.44%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>22.0%</b> 乖离<b class="down">-3.4%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">1.4x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>守板偏弱</b>：守板45分钟后开板，承接不牢</li><li><b>板块无联动</b>：最关联板块「医药生物」当日0家涨停，孤军作战</li><li><b>板块拖累</b>：板块平均涨幅-1.44%，氛围偏弱</li><li><b>大盘走弱</b>：大盘当日-0.58%，情绪不佳</li></ul></div>
+ <div class="timeline"><div class="tlbar seal"><span class="tt">09:45</span><span class="tp">1.22</span><span class="ts">封</span><span class="ta">3950万</span></div><div class="tlbar seal"><span class="tt">10:00</span><span class="tp">1.21</span><span class="ts">封</span><span class="ta">1259万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">1.19</span><span class="ts">开</span><span class="ta">411万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">1.2</span><span class="ts">开</span><span class="ta">283万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">1.2</span><span class="ts">开</span><span class="ta">157万</span></div><div class="tlbar seal"><span class="tt">11:00</span><span class="tp">1.21</span><span class="ts">封</span><span class="ta">212万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>延华智能</b> <span class="code">002178</span> <span class="date">2026-10-19</span></div><div class="risk high">69.2 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -4.25%</b></div>
+  <div><span>收盘涨幅</span><b class="up">5.31%</b></div>
+  <div><span>守板</span><b>30分 (12%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>3.8x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">0.39%</b> 破20线</span>
+  <span class="envtag">板块 <b>物联网</b> 均涨<b class="down">-0.12%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>30.7%</b> 乖离<b class="down">-3.7%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">3.1x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>承接不足</b>：守板仅30分钟即开板，封单被瞬间打穿</li><li><b>封单偏弱</b>：首触承接仅3.8x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>开板放量</b>：开板bar放量4.2x，恐慌盘涌出</li><li><b>板块无联动</b>：最关联板块「物联网」当日0家涨停，孤军作战</li></ul></div>
+ <div class="timeline"><div class="tlbar seal"><span class="tt">09:45</span><span class="tp">5.18</span><span class="ts">封</span><span class="ta">7206万</span></div><div class="tlbar seal"><span class="tt">10:00</span><span class="tp">5.18</span><span class="ts">封</span><span class="ta">4541万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">5.0</span><span class="ts">开</span><span class="ta">8016万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">4.95</span><span class="ts">开</span><span class="ta">1672万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">4.97</span><span class="ts">开</span><span class="ta">1273万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">4.98</span><span class="ts">开</span><span class="ta">611万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>合富中国</b> <span class="code">603122</span> <span class="date">2026-11-11</span></div><div class="risk high">69.0 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">10:00 / -6.7%</b></div>
+  <div><span>收盘涨幅</span><b class="up">2.66%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>4.7x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">0.46%</b> 站上20线</span>
+  <span class="envtag">板块 <b>医药生物</b> 均涨<b class="up">0.03%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>27.5%</b> 乖离<b class="up">3.1%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">1.6x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>封单偏弱</b>：首触承接仅4.7x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>板块无联动</b>：最关联板块「医药生物」当日0家涨停，孤军作战</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">12.19</span><span class="ts">开</span><span class="ta">16692万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">11.92</span><span class="ts">开</span><span class="ta">5167万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">11.86</span><span class="ts">开</span><span class="ta">3318万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">11.81</span><span class="ts">开</span><span class="ta">3158万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">11.86</span><span class="ts">开</span><span class="ta">1216万</span></div><div class="tlbar brk"><span class="tt">11:15</span><span class="tp">12.04</span><span class="ts">开</span><span class="ta">1894万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>瑞康医药</b> <span class="code">002589</span> <span class="date">2026-09-22</span></div><div class="risk high">69.0 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -9.34%</b></div>
+  <div><span>收盘涨幅</span><b class="down">-0.28%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>6.0x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">0.06%</b> 站上20线</span>
+  <span class="envtag">板块 <b>医药生物</b> 均涨<b class="down">-0.75%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>100.0%</b> 乖离<b class="up">11.7%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">2.4x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>板块无联动</b>：最关联板块「医药生物」当日0家涨停，孤军作战</li><li><b>板块拖累</b>：板块平均涨幅-0.75%，氛围偏弱</li><li><b>高位获利盘</b>：60日分位100%/乖离11.7%，获利盘涌出</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">09:45</span><span class="tp">3.86</span><span class="ts">开</span><span class="ta">65810万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">3.8</span><span class="ts">开</span><span class="ta">21690万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">3.81</span><span class="ts">开</span><span class="ta">14508万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">3.74</span><span class="ts">开</span><span class="ta">8616万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">3.71</span><span class="ts">开</span><span class="ta">7992万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">3.71</span><span class="ts">开</span><span class="ta">4247万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>ST海王</b> <span class="code">000078</span> <span class="date">2026-11-03</span></div><div class="risk high">68.9 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -3.05%</b></div>
+  <div><span>收盘涨幅</span><b class="up">1.60%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>6.2x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="down">-0.82%</b> 破20线</span>
+  <span class="envtag">板块 <b>医药生物</b> 均涨<b class="down">-0.11%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>12.5%</b> 乖离<b class="down">-8.4%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">1.3x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>开板放量</b>：开板bar放量2.3x，恐慌盘涌出</li><li><b>板块无联动</b>：最关联板块「医药生物」当日0家涨停，孤军作战</li><li><b>板块拖累</b>：板块平均涨幅-0.11%，氛围偏弱</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">09:45</span><span class="tp">1.29</span><span class="ts">开</span><span class="ta">2154万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">1.29</span><span class="ts">开</span><span class="ta">805万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">1.28</span><span class="ts">开</span><span class="ta">222万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">1.28</span><span class="ts">开</span><span class="ta">94万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">1.28</span><span class="ts">开</span><span class="ta">63万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">1.28</span><span class="ts">开</span><span class="ta">72万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>丰元股份</b> <span class="code">002805</span> <span class="date">2026-10-12</span></div><div class="risk high">68.8 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -11.79%</b></div>
+  <div><span>收盘涨幅</span><b class="down">-2.98%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>7.6x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="down">-0.43%</b> 破20线</span>
+  <span class="envtag">板块 <b>新能源车</b> 均涨<b class="down">-3.40%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>78.4%</b> 乖离<b class="up">15.7%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">2.5x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>板块无联动</b>：最关联板块「新能源车」当日0家涨停，孤军作战</li><li><b>板块拖累</b>：板块平均涨幅-3.40%，氛围偏弱</li><li><b>大盘走弱</b>：大盘当日-0.43%，情绪不佳</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">09:45</span><span class="tp">20.05</span><span class="ts">开</span><span class="ta">74125万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">20.03</span><span class="ts">开</span><span class="ta">14459万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">20.11</span><span class="ts">开</span><span class="ta">10145万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">19.68</span><span class="ts">开</span><span class="ta">6033万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">19.71</span><span class="ts">开</span><span class="ta">4240万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">19.33</span><span class="ts">开</span><span class="ta">4958万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>亚玛顿</b> <span class="code">002623</span> <span class="date">2026-11-30</span></div><div class="risk high">68.4 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">10:00 / -2.2%</b></div>
+  <div><span>收盘涨幅</span><b class="up">7.59%</b></div>
+  <div><span>守板</span><b>60分 (27%)</b></div>
+  <div><span>开板</span><b class="up">3次</b></div>
+  <div><span>首触承接</span><b>1.7x</b></div>
+  <div><span>回封</span><b>2次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">1.89%</b> 站上20线</span>
+  <span class="envtag">板块 <b>电力设备</b> 均涨<b class="up">5.44%</b> 涨停<b class="up">1</b>家</span>
+  <span class="envtag">位置 分位<b>25.3%</b> 乖离<b class="down">-8.0%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">1.2x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>守板偏弱</b>：守板60分钟后开板，承接不牢</li><li><b>封单偏弱</b>：首触承接仅1.7x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>反复开板</b>：开板3次，封单被持续消耗</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">19.64</span><span class="ts">开</span><span class="ta">5483万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">19.57</span><span class="ts">开</span><span class="ta">3062万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">19.55</span><span class="ts">开</span><span class="ta">1733万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">19.5</span><span class="ts">开</span><span class="ta">1148万</span></div><div class="tlbar seal"><span class="tt">11:00</span><span class="tp">19.77</span><span class="ts">封</span><span class="ta">2065万</span></div><div class="tlbar seal"><span class="tt">11:15</span><span class="tp">19.74</span><span class="ts">封</span><span class="ta">901万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>远东股份</b> <span class="code">600869</span> <span class="date">2026-09-21</span></div><div class="risk high">67.4 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">10:00 / -2.59%</b></div>
+  <div><span>收盘涨幅</span><b class="up">7.15%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>4.2x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">0.97%</b> 站上20线</span>
+  <span class="envtag">板块 <b>新能源车</b> 均涨<b class="up">1.30%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>54.3%</b> 乖离<b class="up">3.5%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">1.5x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>封单偏弱</b>：首触承接仅4.2x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>板块无联动</b>：最关联板块「新能源车」当日0家涨停，孤军作战</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">23.01</span><span class="ts">开</span><span class="ta">179781万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">22.97</span><span class="ts">开</span><span class="ta">50495万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">22.67</span><span class="ts">开</span><span class="ta">46900万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">22.75</span><span class="ts">开</span><span class="ta">13951万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">22.9</span><span class="ts">开</span><span class="ta">11744万</span></div><div class="tlbar brk"><span class="tt">11:15</span><span class="tp">22.75</span><span class="ts">开</span><span class="ta">6752万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>泰晶科技</b> <span class="code">603738</span> <span class="date">2026-11-24</span></div><div class="risk high">66.9 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -8.79%</b></div>
+  <div><span>收盘涨幅</span><b class="up">0.34%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>6.3x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">0.27%</b> 破20线</span>
+  <span class="envtag">板块 <b>机器人概念</b> 均涨<b class="down">-0.30%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>7.2%</b> 乖离<b class="down">-12.9%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">1.0x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>板块无联动</b>：最关联板块「机器人概念」当日0家涨停，孤军作战</li><li><b>板块拖累</b>：板块平均涨幅-0.30%，氛围偏弱</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">09:45</span><span class="tp">22.1</span><span class="ts">开</span><span class="ta">20220万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">21.98</span><span class="ts">开</span><span class="ta">4547万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">21.65</span><span class="ts">开</span><span class="ta">3791万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">21.57</span><span class="ts">开</span><span class="ta">2613万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">21.69</span><span class="ts">开</span><span class="ta">2296万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">21.5</span><span class="ts">开</span><span class="ta">1181万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>新 华 都</b> <span class="code">002264</span> <span class="date">2026-10-16</span></div><div class="risk high">66.9 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">10:00 / -5.56%</b></div>
+  <div><span>收盘涨幅</span><b class="up">3.86%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>5.7x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">0.24%</b> 破20线</span>
+  <span class="envtag">板块 <b>人工智能</b> 均涨<b class="up">0.63%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>53.6%</b> 乖离<b class="up">0.4%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">1.3x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>封单偏弱</b>：首触承接仅5.7x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>板块无联动</b>：最关联板块「人工智能」当日0家涨停，孤军作战</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">8.04</span><span class="ts">开</span><span class="ta">25578万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">7.89</span><span class="ts">开</span><span class="ta">5693万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">7.9</span><span class="ts">开</span><span class="ta">2293万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">7.9</span><span class="ts">开</span><span class="ta">1821万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">7.85</span><span class="ts">开</span><span class="ta">1336万</span></div><div class="tlbar brk"><span class="tt">11:15</span><span class="tp">7.83</span><span class="ts">开</span><span class="ta">1272万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>日海智能</b> <span class="code">002313</span> <span class="date">2026-11-12</span></div><div class="risk high">66.6 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -14.04%</b></div>
+  <div><span>收盘涨幅</span><b class="down">-5.41%</b></div>
+  <div><span>守板</span><b>45分 (19%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>6.8x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="down">-0.67%</b> 破20线</span>
+  <span class="envtag">板块 <b>人工智能</b> 均涨<b class="down">-1.99%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>99.4%</b> 乖离<b class="up">18.8%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">3.4x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>守板偏弱</b>：守板45分钟后开板，承接不牢</li><li><b>开板放量</b>：开板bar放量2.2x，恐慌盘涌出</li><li><b>板块无联动</b>：最关联板块「人工智能」当日0家涨停，孤军作战</li><li><b>板块拖累</b>：板块平均涨幅-1.99%，氛围偏弱</li></ul></div>
+ <div class="timeline"><div class="tlbar seal"><span class="tt">09:45</span><span class="tp">11.17</span><span class="ts">封</span><span class="ta">49699万</span></div><div class="tlbar seal"><span class="tt">10:00</span><span class="tp">11.12</span><span class="ts">封</span><span class="ta">12922万</span></div><div class="tlbar seal"><span class="tt">10:15</span><span class="tp">11.18</span><span class="ts">封</span><span class="ta">5503万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">10.56</span><span class="ts">开</span><span class="ta">15982万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">10.42</span><span class="ts">开</span><span class="ta">8046万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">10.36</span><span class="ts">开</span><span class="ta">3968万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>竞业达</b> <span class="code">003005</span> <span class="date">2026-11-18</span></div><div class="risk high">65.1 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -7.12%</b></div>
+  <div><span>收盘涨幅</span><b class="up">2.18%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>5.0x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">0.09%</b> 破20线</span>
+  <span class="envtag">板块 <b>人工智能</b> 均涨<b class="up">0.09%</b> 涨停<b class="up">1</b>家</span>
+  <span class="envtag">位置 分位<b>5.3%</b> 乖离<b class="down">-8.3%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">2.5x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>封单偏弱</b>：首触承接仅5.0x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>放量滞涨</b>：全天量比2.5x，放量出货嫌疑</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">09:45</span><span class="tp">12.59</span><span class="ts">开</span><span class="ta">5666万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">12.65</span><span class="ts">开</span><span class="ta">1899万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">12.62</span><span class="ts">开</span><span class="ta">1032万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">12.62</span><span class="ts">开</span><span class="ta">991万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">12.43</span><span class="ts">开</span><span class="ta">757万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">12.46</span><span class="ts">开</span><span class="ta">481万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>信雅达</b> <span class="code">600571</span> <span class="date">2026-12-14</span></div><div class="risk high">65.1 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -11.35%</b></div>
+  <div><span>收盘涨幅</span><b class="down">-2.51%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>8.4x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">0.10%</b> 站上20线</span>
+  <span class="envtag">板块 <b>人工智能</b> 均涨<b class="down">-0.51%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>100.0%</b> 乖离<b class="up">28.6%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">2.7x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>板块无联动</b>：最关联板块「人工智能」当日0家涨停，孤军作战</li><li><b>板块拖累</b>：板块平均涨幅-0.51%，氛围偏弱</li><li><b>高位获利盘</b>：60日分位100%/乖离28.6%，获利盘涌出</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">09:45</span><span class="tp">12.36</span><span class="ts">开</span><span class="ta">63557万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">12.3</span><span class="ts">开</span><span class="ta">11893万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">12.08</span><span class="ts">开</span><span class="ta">5986万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">11.78</span><span class="ts">开</span><span class="ta">6476万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">11.72</span><span class="ts">开</span><span class="ta">3053万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">12.0</span><span class="ts">开</span><span class="ta">5577万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>南方路机</b> <span class="code">603280</span> <span class="date">2026-10-26</span></div><div class="risk high">64.9 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -6.06%</b></div>
+  <div><span>收盘涨幅</span><b class="up">3.35%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>10.3x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">0.19%</b> 破20线</span>
+  <span class="envtag">板块 <b>人工智能</b> 均涨<b class="down">-0.17%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>100.0%</b> 乖离<b class="up">16.6%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">4.4x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>板块无联动</b>：最关联板块「人工智能」当日0家涨停，孤军作战</li><li><b>板块拖累</b>：板块平均涨幅-0.17%，氛围偏弱</li><li><b>高位获利盘</b>：60日分位100%/乖离16.6%，获利盘涌出</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">09:45</span><span class="tp">33.15</span><span class="ts">开</span><span class="ta">35168万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">33.55</span><span class="ts">开</span><span class="ta">5549万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">33.31</span><span class="ts">开</span><span class="ta">1425万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">32.66</span><span class="ts">开</span><span class="ta">988万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">32.67</span><span class="ts">开</span><span class="ta">518万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">33.2</span><span class="ts">开</span><span class="ta">681万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>延华智能</b> <span class="code">002178</span> <span class="date">2026-12-08</span></div><div class="risk high">64.4 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">10:00 / -4.53%</b></div>
+  <div><span>收盘涨幅</span><b class="up">4.98%</b></div>
+  <div><span>守板</span><b>15分 (7%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>4.1x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">1.08%</b> 站上20线</span>
+  <span class="envtag">板块 <b>物联网</b> 均涨<b class="up">3.05%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>23.3%</b> 乖离<b class="down">-1.5%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">2.6x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>承接不足</b>：守板仅15分钟即开板，封单被瞬间打穿</li><li><b>封单偏弱</b>：首触承接仅4.1x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>开板放量</b>：开板bar放量4.2x，恐慌盘涌出</li><li><b>板块无联动</b>：最关联板块「物联网」当日0家涨停，孤军作战</li></ul></div>
+ <div class="timeline"><div class="tlbar seal"><span class="tt">10:00</span><span class="tp">4.64</span><span class="ts">封</span><span class="ta">5882万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">4.42</span><span class="ts">开</span><span class="ta">6085万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">4.37</span><span class="ts">开</span><span class="ta">1333万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">4.39</span><span class="ts">开</span><span class="ta">988万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">4.38</span><span class="ts">开</span><span class="ta">479万</span></div><div class="tlbar brk"><span class="tt">11:15</span><span class="tp">4.39</span><span class="ts">开</span><span class="ta">559万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>百洋股份</b> <span class="code">002696</span> <span class="date">2026-10-22</span></div><div class="risk high">64.0 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -15.21%</b></div>
+  <div><span>收盘涨幅</span><b class="down">-6.75%</b></div>
+  <div><span>守板</span><b>45分 (19%)</b></div>
+  <div><span>开板</span><b class="up">2次</b></div>
+  <div><span>首触承接</span><b>8.0x</b></div>
+  <div><span>回封</span><b>1次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="down">-1.48%</b> 破20线</span>
+  <span class="envtag">板块 <b>一带一路</b> 均涨<b class="down">-1.22%</b> 涨停<b class="up">1</b>家</span>
+  <span class="envtag">位置 分位<b>95.7%</b> 乖离<b class="up">34.6%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">2.5x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>守板偏弱</b>：守板45分钟后开板，承接不牢</li><li><b>板块拖累</b>：板块平均涨幅-1.22%，氛围偏弱</li><li><b>大盘走弱</b>：大盘当日-1.48%，情绪不佳</li><li><b>高位获利盘</b>：60日分位96%/乖离34.6%，获利盘涌出</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">09:45</span><span class="tp">11.38</span><span class="ts">开</span><span class="ta">72778万</span></div><div class="tlbar seal"><span class="tt">10:00</span><span class="tp">11.57</span><span class="ts">封</span><span class="ta">7760万</span></div><div class="tlbar seal"><span class="tt">10:15</span><span class="tp">11.47</span><span class="ts">封</span><span class="ta">9208万</span></div><div class="tlbar seal"><span class="tt">10:30</span><span class="tp">11.46</span><span class="ts">封</span><span class="ta">6339万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">11.3</span><span class="ts">开</span><span class="ta">6638万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">11.28</span><span class="ts">开</span><span class="ta">2423万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>中嘉博创</b> <span class="code">000889</span> <span class="date">2026-12-02</span></div><div class="risk high">63.9 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -6.69%</b></div>
+  <div><span>收盘涨幅</span><b class="up">2.66%</b></div>
+  <div><span>守板</span><b>15分 (6%)</b></div>
+  <div><span>开板</span><b class="up">2次</b></div>
+  <div><span>首触承接</span><b>8.5x</b></div>
+  <div><span>回封</span><b>1次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">0.40%</b> 站上20线</span>
+  <span class="envtag">板块 <b>华为概念</b> 均涨<b class="up">2.62%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>86.9%</b> 乖离<b class="up">37.5%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">0.9x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>承接不足</b>：守板仅15分钟即开板，封单被瞬间打穿</li><li><b>板块无联动</b>：最关联板块「华为概念」当日0家涨停，孤军作战</li><li><b>高位获利盘</b>：60日分位87%/乖离37.5%，获利盘涌出</li><li><b>反复开板</b>：开板2次，封单被持续消耗</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">09:45</span><span class="tp">5.02</span><span class="ts">开</span><span class="ta">96618万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">5.04</span><span class="ts">开</span><span class="ta">18741万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">5.09</span><span class="ts">开</span><span class="ta">7613万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">5.03</span><span class="ts">开</span><span class="ta">4637万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">5.1</span><span class="ts">开</span><span class="ta">4256万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">5.02</span><span class="ts">开</span><span class="ta">3125万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>德生科技</b> <span class="code">002908</span> <span class="date">2026-12-15</span></div><div class="risk high">63.9 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -7.98%</b></div>
+  <div><span>收盘涨幅</span><b class="up">1.23%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>8.4x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="down">-0.14%</b> 站上20线</span>
+  <span class="envtag">板块 <b>人工智能</b> 均涨<b class="down">-1.69%</b> 涨停<b class="up">1</b>家</span>
+  <span class="envtag">位置 分位<b>32.7%</b> 乖离<b class="up">6.8%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">3.8x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>开板放量</b>：开板bar放量2.3x，恐慌盘涌出</li><li><b>板块拖累</b>：板块平均涨幅-1.69%，氛围偏弱</li><li><b>大盘走弱</b>：大盘当日-0.14%，情绪不佳</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">09:45</span><span class="tp">6.7</span><span class="ts">开</span><span class="ta">12860万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">6.7</span><span class="ts">开</span><span class="ta">3563万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">6.72</span><span class="ts">开</span><span class="ta">1422万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">6.66</span><span class="ts">开</span><span class="ta">713万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">6.63</span><span class="ts">开</span><span class="ta">622万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">6.63</span><span class="ts">开</span><span class="ta">454万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>泰晶科技</b> <span class="code">603738</span> <span class="date">2026-10-20</span></div><div class="risk high">63.4 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">10:00 / -2.45%</b></div>
+  <div><span>收盘涨幅</span><b class="up">7.30%</b></div>
+  <div><span>守板</span><b>75分 (33%)</b></div>
+  <div><span>开板</span><b class="up">2次</b></div>
+  <div><span>首触承接</span><b>3.1x</b></div>
+  <div><span>回封</span><b>1次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">0.12%</b> 破20线</span>
+  <span class="envtag">板块 <b>机器人概念</b> 均涨<b class="up">1.84%</b> 涨停<b class="up">1</b>家</span>
+  <span class="envtag">位置 分位<b>7.1%</b> 乖离<b class="down">-20.7%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">3.0x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>守板偏弱</b>：守板75分钟后开板，承接不牢</li><li><b>封单偏弱</b>：首触承接仅3.1x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>开板放量</b>：开板bar放量3.8x，恐慌盘涌出</li><li><b>反复开板</b>：开板2次，封单被持续消耗</li></ul></div>
+ <div class="timeline"><div class="tlbar seal"><span class="tt">10:00</span><span class="tp">28.73</span><span class="ts">封</span><span class="ta">25111万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">28.22</span><span class="ts">开</span><span class="ta">30033万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">28.25</span><span class="ts">开</span><span class="ta">4813万</span></div><div class="tlbar seal"><span class="tt">10:45</span><span class="tp">28.94</span><span class="ts">封</span><span class="ta">11436万</span></div><div class="tlbar seal"><span class="tt">11:00</span><span class="tp">28.94</span><span class="ts">封</span><span class="ta">1609万</span></div><div class="tlbar seal"><span class="tt">11:15</span><span class="tp">28.94</span><span class="ts">封</span><span class="ta">1265万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>德生科技</b> <span class="code">002908</span> <span class="date">2026-10-19</span></div><div class="risk high">63.3 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -6.0%</b></div>
+  <div><span>收盘涨幅</span><b class="up">3.36%</b></div>
+  <div><span>守板</span><b>60分 (25%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>4.7x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">0.39%</b> 破20线</span>
+  <span class="envtag">板块 <b>人工智能</b> 均涨<b class="down">-0.77%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>77.5%</b> 乖离<b class="up">7.5%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">2.6x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>守板偏弱</b>：守板60分钟后开板，承接不牢</li><li><b>封单偏弱</b>：首触承接仅4.7x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>开板放量</b>：开板bar放量3.6x，恐慌盘涌出</li><li><b>板块无联动</b>：最关联板块「人工智能」当日0家涨停，孤军作战</li></ul></div>
+ <div class="timeline"><div class="tlbar seal"><span class="tt">09:45</span><span class="tp">8.5</span><span class="ts">封</span><span class="ta">12875万</span></div><div class="tlbar seal"><span class="tt">10:00</span><span class="tp">8.5</span><span class="ts">封</span><span class="ta">2056万</span></div><div class="tlbar seal"><span class="tt">10:15</span><span class="tp">8.5</span><span class="ts">封</span><span class="ta">5963万</span></div><div class="tlbar seal"><span class="tt">10:30</span><span class="tp">8.5</span><span class="ts">封</span><span class="ta">1109万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">8.18</span><span class="ts">开</span><span class="ta">9786万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">8.17</span><span class="ts">开</span><span class="ta">2365万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>竞业达</b> <span class="code">003005</span> <span class="date">2026-12-14</span></div><div class="risk high">62.4 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -5.71%</b></div>
+  <div><span>收盘涨幅</span><b class="up">3.71%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>9.1x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">0.10%</b> 站上20线</span>
+  <span class="envtag">板块 <b>人工智能</b> 均涨<b class="down">-0.51%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>48.4%</b> 乖离<b class="up">7.6%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">1.5x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>板块无联动</b>：最关联板块「人工智能」当日0家涨停，孤军作战</li><li><b>板块拖累</b>：板块平均涨幅-0.51%，氛围偏弱</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">09:45</span><span class="tp">14.1</span><span class="ts">开</span><span class="ta">27697万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">14.09</span><span class="ts">开</span><span class="ta">4979万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">13.98</span><span class="ts">开</span><span class="ta">2806万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">13.93</span><span class="ts">开</span><span class="ta">1159万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">13.81</span><span class="ts">开</span><span class="ta">865万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">13.84</span><span class="ts">开</span><span class="ta">639万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>冠石科技</b> <span class="code">605588</span> <span class="date">2026-12-02</span></div><div class="risk high">62.2 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -3.76%</b></div>
+  <div><span>收盘涨幅</span><b class="up">5.86%</b></div>
+  <div><span>守板</span><b>60分 (25%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>3.9x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">0.40%</b> 站上20线</span>
+  <span class="envtag">板块 <b>华为概念</b> 均涨<b class="up">2.62%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>27.2%</b> 乖离<b class="up">1.1%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">3.3x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>守板偏弱</b>：守板60分钟后开板，承接不牢</li><li><b>封单偏弱</b>：首触承接仅3.9x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>开板放量</b>：开板bar放量3.6x，恐慌盘涌出</li><li><b>板块无联动</b>：最关联板块「华为概念」当日0家涨停，孤军作战</li></ul></div>
+ <div class="timeline"><div class="tlbar seal"><span class="tt">09:45</span><span class="tp">39.6</span><span class="ts">封</span><span class="ta">4035万</span></div><div class="tlbar seal"><span class="tt">10:00</span><span class="tp">39.6</span><span class="ts">封</span><span class="ta">258万</span></div><div class="tlbar seal"><span class="tt">10:15</span><span class="tp">39.6</span><span class="ts">封</span><span class="ta">451万</span></div><div class="tlbar seal"><span class="tt">10:30</span><span class="tp">39.6</span><span class="ts">封</span><span class="ta">668万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">37.96</span><span class="ts">开</span><span class="ta">3771万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">37.4</span><span class="ts">开</span><span class="ta">1776万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>鼎信通讯</b> <span class="code">603421</span> <span class="date">2026-11-11</span></div><div class="risk high">62.1 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -1.66%</b></div>
+  <div><span>收盘涨幅</span><b class="up">8.20%</b></div>
+  <div><span>守板</span><b>75分 (31%)</b></div>
+  <div><span>开板</span><b class="up">2次</b></div>
+  <div><span>首触承接</span><b>1.9x</b></div>
+  <div><span>回封</span><b>1次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">0.46%</b> 站上20线</span>
+  <span class="envtag">板块 <b>物联网</b> 均涨<b class="up">3.93%</b> 涨停<b class="up">2</b>家</span>
+  <span class="envtag">位置 分位<b>15.9%</b> 乖离<b class="down">-0.7%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">6.4x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>守板偏弱</b>：守板75分钟后开板，承接不牢</li><li><b>封单偏弱</b>：首触承接仅1.9x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>开板放量</b>：开板bar放量2.8x，恐慌盘涌出</li><li><b>反复开板</b>：开板2次，封单被持续消耗</li></ul></div>
+ <div class="timeline"><div class="tlbar seal"><span class="tt">09:45</span><span class="tp">6.04</span><span class="ts">封</span><span class="ta">3635万</span></div><div class="tlbar seal"><span class="tt">10:00</span><span class="tp">6.04</span><span class="ts">封</span><span class="ta">1650万</span></div><div class="tlbar seal"><span class="tt">10:15</span><span class="tp">6.04</span><span class="ts">封</span><span class="ta">707万</span></div><div class="tlbar seal"><span class="tt">10:30</span><span class="tp">6.04</span><span class="ts">封</span><span class="ta">109万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">5.78</span><span class="ts">开</span><span class="ta">5284万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">5.8</span><span class="ts">开</span><span class="ta">3383万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>神驰机电</b> <span class="code">603109</span> <span class="date">2026-12-21</span></div><div class="risk high">60.8 <small>高危</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -3.91%</b></div>
+  <div><span>收盘涨幅</span><b class="up">5.69%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>8.8x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">0.12%</b> 站上20线</span>
+  <span class="envtag">板块 <b>西部大开发</b> 均涨<b class="up">1.19%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>99.8%</b> 乖离<b class="up">11.4%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">1.5x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>板块无联动</b>：最关联板块「西部大开发」当日0家涨停，孤军作战</li><li><b>高位获利盘</b>：60日分位100%/乖离11.4%，获利盘涌出</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">09:45</span><span class="tp">18.84</span><span class="ts">开</span><span class="ta">24154万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">18.82</span><span class="ts">开</span><span class="ta">4225万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">18.81</span><span class="ts">开</span><span class="ta">2818万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">18.87</span><span class="ts">开</span><span class="ta">1193万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">18.81</span><span class="ts">开</span><span class="ta">797万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">18.84</span><span class="ts">开</span><span class="ta">520万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>豪尔赛</b> <span class="code">002963</span> <span class="date">2026-11-24</span></div><div class="risk mid">59.8 <small>中等</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -6.32%</b></div>
+  <div><span>收盘涨幅</span><b class="up">3.03%</b></div>
+  <div><span>守板</span><b>105分 (44%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>2.8x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">0.27%</b> 破20线</span>
+  <span class="envtag">板块 <b>建筑装饰</b> 均涨<b class="down">-0.87%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>10.7%</b> 乖离<b class="down">-10.6%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">1.3x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>封单偏弱</b>：首触承接仅2.8x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>开板放量</b>：开板bar放量4.9x，恐慌盘涌出</li><li><b>板块无联动</b>：最关联板块「建筑装饰」当日0家涨停，孤军作战</li><li><b>板块拖累</b>：板块平均涨幅-0.87%，氛围偏弱</li></ul></div>
+ <div class="timeline"><div class="tlbar seal"><span class="tt">09:45</span><span class="tp">15.97</span><span class="ts">封</span><span class="ta">2420万</span></div><div class="tlbar seal"><span class="tt">10:00</span><span class="tp">15.97</span><span class="ts">封</span><span class="ta">79万</span></div><div class="tlbar seal"><span class="tt">10:15</span><span class="tp">15.97</span><span class="ts">封</span><span class="ta">187万</span></div><div class="tlbar seal"><span class="tt">10:30</span><span class="tp">15.97</span><span class="ts">封</span><span class="ta">4万</span></div><div class="tlbar seal"><span class="tt">10:45</span><span class="tp">15.97</span><span class="ts">封</span><span class="ta">11万</span></div><div class="tlbar seal"><span class="tt">11:00</span><span class="tp">15.97</span><span class="ts">封</span><span class="ta">6万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>利欧股份</b> <span class="code">002131</span> <span class="date">2026-12-09</span></div><div class="risk mid">56.9 <small>中等</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -7.84%</b></div>
+  <div><span>收盘涨幅</span><b class="up">1.29%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>6.8x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="down">-0.12%</b> 站上20线</span>
+  <span class="envtag">板块 <b>人工智能</b> 均涨<b class="up">0.67%</b> 涨停<b class="up">2</b>家</span>
+  <span class="envtag">位置 分位<b>91.4%</b> 乖离<b class="up">16.1%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">2.7x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>大盘走弱</b>：大盘当日-0.12%，情绪不佳</li><li><b>高位获利盘</b>：60日分位91%/乖离16.1%，获利盘涌出</li><li><b>放量滞涨</b>：全天量比2.7x，放量出货嫌疑</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">09:45</span><span class="tp">4.93</span><span class="ts">开</span><span class="ta">257562万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">4.83</span><span class="ts">开</span><span class="ta">60039万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">4.87</span><span class="ts">开</span><span class="ta">39512万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">4.75</span><span class="ts">开</span><span class="ta">32548万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">4.79</span><span class="ts">开</span><span class="ta">22484万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">4.81</span><span class="ts">开</span><span class="ta">9128万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>迪贝电气</b> <span class="code">603320</span> <span class="date">2026-12-08</span></div><div class="risk mid">56.7 <small>中等</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -2.94%</b></div>
+  <div><span>收盘涨幅</span><b class="up">6.77%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>8.5x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">1.08%</b> 站上20线</span>
+  <span class="envtag">板块 <b>节能环保</b> 均涨<b class="up">3.72%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>15.0%</b> 乖离<b class="down">-6.1%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">2.0x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>板块无联动</b>：最关联板块「节能环保」当日0家涨停，孤军作战</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">09:45</span><span class="tp">14.26</span><span class="ts">开</span><span class="ta">2758万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">13.96</span><span class="ts">开</span><span class="ta">626万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">13.94</span><span class="ts">开</span><span class="ta">161万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">13.95</span><span class="ts">开</span><span class="ta">184万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">13.89</span><span class="ts">开</span><span class="ta">90万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">14.0</span><span class="ts">开</span><span class="ta">80万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>中闽能源</b> <span class="code">600163</span> <span class="date">2026-09-18</span></div><div class="risk mid">56.6 <small>中等</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">10:00 / -5.21%</b></div>
+  <div><span>收盘涨幅</span><b class="up">4.22%</b></div>
+  <div><span>守板</span><b>15分 (7%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>4.5x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">0.94%</b> 破20线</span>
+  <span class="envtag">板块 <b>新能源</b> 均涨<b class="up">3.89%</b> 涨停<b class="up">1</b>家</span>
+  <span class="envtag">位置 分位<b>65.8%</b> 乖离<b class="up">10.9%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">1.5x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>承接不足</b>：守板仅15分钟即开板，封单被瞬间打穿</li><li><b>封单偏弱</b>：首触承接仅4.5x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>开板放量</b>：开板bar放量2.1x，恐慌盘涌出</li></ul></div>
+ <div class="timeline"><div class="tlbar seal"><span class="tt">10:00</span><span class="tp">6.52</span><span class="ts">封</span><span class="ta">29146万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">6.33</span><span class="ts">开</span><span class="ta">13915万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">6.37</span><span class="ts">开</span><span class="ta">3341万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">6.26</span><span class="ts">开</span><span class="ta">4109万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">6.22</span><span class="ts">开</span><span class="ta">4727万</span></div><div class="tlbar brk"><span class="tt">11:15</span><span class="tp">6.2</span><span class="ts">开</span><span class="ta">5303万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>艾布鲁</b> <span class="code">301259</span> <span class="date">2026-11-30</span></div><div class="risk mid">54.9 <small>中等</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -7.25%</b></div>
+  <div><span>收盘涨幅</span><b class="up">11.30%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>7.8x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">1.89%</b> 站上20线</span>
+  <span class="envtag">板块 <b>人工智能</b> 均涨<b class="up">4.06%</b> 涨停<b class="up">1</b>家</span>
+  <span class="envtag">位置 分位<b>25.9%</b> 乖离<b class="up">0.9%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">3.1x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>开板放量</b>：开板bar放量2.1x，恐慌盘涌出</li><li><b>放量滞涨</b>：全天量比3.1x，放量出货嫌疑</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">09:45</span><span class="tp">15.57</span><span class="ts">开</span><span class="ta">20197万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">16.1</span><span class="ts">开</span><span class="ta">5499万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">15.83</span><span class="ts">开</span><span class="ta">1984万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">15.81</span><span class="ts">开</span><span class="ta">1959万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">15.65</span><span class="ts">开</span><span class="ta">1011万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">15.87</span><span class="ts">开</span><span class="ta">884万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>新余国科</b> <span class="code">300722</span> <span class="date">2026-12-03</span></div><div class="risk mid">54.1 <small>中等</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -6.02%</b></div>
+  <div><span>收盘涨幅</span><b class="up">12.77%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>8.4x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="down">-0.10%</b> 站上20线</span>
+  <span class="envtag">板块 <b>人工智能</b> 均涨<b class="up">2.78%</b> 涨停<b class="up">2</b>家</span>
+  <span class="envtag">位置 分位<b>41.7%</b> 乖离<b class="up">0.8%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">4.0x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>大盘走弱</b>：大盘当日-0.10%，情绪不佳</li><li><b>放量滞涨</b>：全天量比4.0x，放量出货嫌疑</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">09:45</span><span class="tp">22.4</span><span class="ts">开</span><span class="ta">21970万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">22.57</span><span class="ts">开</span><span class="ta">3621万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">22.47</span><span class="ts">开</span><span class="ta">1465万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">22.8</span><span class="ts">开</span><span class="ta">4085万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">22.81</span><span class="ts">开</span><span class="ta">722万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">22.82</span><span class="ts">开</span><span class="ta">829万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>华生科技</b> <span class="code">605180</span> <span class="date">2026-09-21</span></div><div class="risk mid">53.3 <small>中等</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -4.39%</b></div>
+  <div><span>收盘涨幅</span><b class="up">5.20%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>7.5x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">0.97%</b> 站上20线</span>
+  <span class="envtag">板块 <b>纺织服饰</b> 均涨<b class="up">6.63%</b> 涨停<b class="up">1</b>家</span>
+  <span class="envtag">位置 分位<b>62.7%</b> 乖离<b class="up">1.7%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">1.6x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li><li><b>开板放量</b>：开板bar放量2.2x，恐慌盘涌出</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">09:45</span><span class="tp">14.03</span><span class="ts">开</span><span class="ta">3591万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">14.03</span><span class="ts">开</span><span class="ta">1072万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">13.96</span><span class="ts">开</span><span class="ta">350万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">13.97</span><span class="ts">开</span><span class="ta">334万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">13.88</span><span class="ts">开</span><span class="ta">280万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">13.89</span><span class="ts">开</span><span class="ta">220万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>利欧股份</b> <span class="code">002131</span> <span class="date">2026-11-24</span></div><div class="risk mid">52.8 <small>中等</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">10:00 / -3.76%</b></div>
+  <div><span>收盘涨幅</span><b class="up">5.79%</b></div>
+  <div><span>守板</span><b>135分 (60%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>3.9x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">0.27%</b> 破20线</span>
+  <span class="envtag">板块 <b>人工智能</b> 均涨<b class="up">0.01%</b> 涨停<b class="up">0</b>家</span>
+  <span class="envtag">位置 分位<b>12.3%</b> 乖离<b class="down">-9.1%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">2.6x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>封单偏弱</b>：首触承接仅3.9x(封稳组均值10x)，秒板缩量、封单资金不足</li><li><b>开板放量</b>：开板bar放量2.6x，恐慌盘涌出</li><li><b>板块无联动</b>：最关联板块「人工智能」当日0家涨停，孤军作战</li><li><b>放量滞涨</b>：全天量比2.6x，放量出货嫌疑</li></ul></div>
+ <div class="timeline"><div class="tlbar seal"><span class="tt">10:00</span><span class="tp">3.99</span><span class="ts">封</span><span class="ta">47011万</span></div><div class="tlbar seal"><span class="tt">10:15</span><span class="tp">3.99</span><span class="ts">封</span><span class="ta">4576万</span></div><div class="tlbar seal"><span class="tt">10:30</span><span class="tp">3.99</span><span class="ts">封</span><span class="ta">2848万</span></div><div class="tlbar seal"><span class="tt">10:45</span><span class="tp">3.99</span><span class="ts">封</span><span class="ta">1721万</span></div><div class="tlbar seal"><span class="tt">11:00</span><span class="tp">3.99</span><span class="ts">封</span><span class="ta">1152万</span></div><div class="tlbar seal"><span class="tt">11:15</span><span class="tp">3.99</span><span class="ts">封</span><span class="ta">2530万</span></div></div>
+</div>
+<div class="case">
+ <div class="casehead"><div class="casetitle"><b>同力天启</b> <span class="code">605286</span> <span class="date">2026-11-05</span></div><div class="risk mid">52.3 <small>中等</small></div></div>
+ <div class="metrics">
+  <div><span>首触/回落</span><b class="up">09:45 / -4.55%</b></div>
+  <div><span>收盘涨幅</span><b class="up">5.00%</b></div>
+  <div><span>守板</span><b>0分 (0%)</b></div>
+  <div><span>开板</span><b class="up">1次</b></div>
+  <div><span>首触承接</span><b>6.6x</b></div>
+  <div><span>回封</span><b>0次</b></div>
+ </div>
+ <div class="env">
+  <span class="envtag">大盘 <b class="up">0.10%</b> 破20线</span>
+  <span class="envtag">板块 <b>人工智能</b> 均涨<b class="up">3.62%</b> 涨停<b class="up">2</b>家</span>
+  <span class="envtag">位置 分位<b>14.3%</b> 乖离<b class="down">-4.8%</b></span>
+  <span class="envtag">量能 全天量比<b class="up">2.1x</b></span>
+ </div>
+ <div class="reasons"><ul><li><b>触板即砸</b>：秒板瞬间未封住，抛压直接涌出</li></ul></div>
+ <div class="timeline"><div class="tlbar brk"><span class="tt">09:45</span><span class="tp">23.12</span><span class="ts">开</span><span class="ta">3446万</span></div><div class="tlbar brk"><span class="tt">10:00</span><span class="tp">22.96</span><span class="ts">开</span><span class="ta">755万</span></div><div class="tlbar brk"><span class="tt">10:15</span><span class="tp">23.21</span><span class="ts">开</span><span class="ta">523万</span></div><div class="tlbar brk"><span class="tt">10:30</span><span class="tp">23.27</span><span class="ts">开</span><span class="ta">373万</span></div><div class="tlbar brk"><span class="tt">10:45</span><span class="tp">23.2</span><span class="ts">开</span><span class="ta">278万</span></div><div class="tlbar brk"><span class="tt">11:00</span><span class="tp">23.04</span><span class="ts">开</span><span class="ta">240万</span></div></div>
+</div>
+
+<h2>五、打板风险评判规则（三个月IC校准）</h2>
+<div class="box danger">
+<b>风险分权重（0-100，越高越危险，按三个月因子|IC|校准）：</b>
+<p>守板占比32 + 开板次数20 + 首触承接倍18 + 板块涨停15 + 板块均涨7 + 全天量比6 + 大盘4；个股位置（分位/乖离）因三个月IC≈0降为观察项、不计分。实测炸板组均值 66.04、封稳组 20.4。</p>
+<b>高危组合（命中即规避秒板追打）：</b>
+<ul>
+<li><b>承接真空</b>：首触后1~2根bar内即开板、守板占比&lt;0.15；</li>
+<li><b>缩量秒板</b>：首触承接倍&lt;6x（封稳组均值10x），封单资金不足、疑似诱多出货；</li>
+<li><b>反复开板</b>：开板≥2次，封单被持续消耗；</li>
+<li><b>无板块联动</b>：最关联板块0家涨停 + 板块均涨&lt;0，孤军作战。</li>
+</ul>
+<p class="down">与一月版结论的差异：三个月大样本显示「个股高位」并非秒板炸板的可靠因子（IC≈0），已剔除；「首触放量」方向也从"巨量派发"修正为"放量更稳、缩量更险"。</p>
+</div>
+
+<div class="foot">
+数据来源：月股池监控APP（pool_current 125只）· minute15_3month 15分钟分时 · daily_network 日线 · index_sh_daily 上证指数 · board_members 板块归属。<br>
+风险分为量化归因模型输出，仅用于研究复盘，非投资建议。首触承接倍 = 首触bar成交额/全天bar均额。
+</div>
+</div></body></html>

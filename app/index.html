@@ -260,6 +260,11 @@
       <button class="qbtn" data-quick="week">最近一周</button>
       <button class="qbtn" data-quick="last">上个交易日预测</button>
     </div>
+    <details class="review-alerts" id="reviewAlertsBox">
+      <summary id="reviewAlertsSummary">今日盘后复盘预警 · 加载中…</summary>
+      <div class="review-note" id="reviewAlertsNote"></div>
+      <div class="review-list" id="reviewAlertsList"></div>
+    </details>
     <div class="lian2-filters">
       <select id="lian2Day"><option value="">全部交易日</option></select>
       <select id="lian2Filter">
@@ -464,10 +469,12 @@
       <div class="card-note">分时刷新独立于行情：设为1秒时每秒拉一次候选股分时，更快捕捉1分钟内的脉冲拉升；行情仍按上方周期刷新。高频会增加流量，网络不稳定时可选2~3秒。</div>
       <div class="th-item"><label>分时/日K数据源</label>
         <select id="sourceSelect">
+          <option value="auto">自动择优（推荐）</option>
           <option value="east">东方财富</option>
           <option value="ths">同花顺</option>
           <option value="tx">腾讯</option>
         </select>
+        <div class="th-hint" id="autoSrcStatus"></div>
       </div>
       <div class="th-item"><label>预警历史</label>
         <button id="alertClear" class="btn-mini danger">清空本地预警记录</button>
@@ -602,6 +609,7 @@
 <script src="config.js"></script>
 <script src="blocks.js"></script>
 <script src="lian2_data.js"></script>
+<script src="review_alerts_data.js"></script>
 <script src="api.js"></script>
 <script src="logger.js"></script>
 <script src="engine.js"></script>

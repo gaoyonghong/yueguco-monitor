@@ -609,7 +609,7 @@ const UI = (() => {
     ).join('');
     $('rvIndexStats').innerHTML = majHTML
       + '<div class="rv-stat"><b>' + d.totalZT + '</b><span>涨停家数</span></div>'
-      + '<div class="rv-stat"><b class="down">' + d.limitDown + '</b><span>跌停家数</span></div>';
+      + '<div class="rv-stat"><b class="down">' + (d.limitDown == null ? '—' : d.limitDown) + '</b><span>跌停家数</span></div>';
     const promo = d.promoRate == null ? '无历史对比' : d.promoRate + '%';
     $('rvIndexText').innerHTML = '上证 <b class="' + signCls(idx.chg) + '">' + sign(idx.chg) + '%</b>'
       + ' · MA20 ' + fmt(idx.ma20) + ' · 20日线' + (idx.above ? '上方' : '下方')
@@ -821,6 +821,10 @@ const UI = (() => {
         ? '<div class="risk-process">⚠ ' + esc(r.process.signal) + '</div>' : '';
       const sealTag = r.sealed ? '<span class="risk-sealed">● 已触板</span>' : '';
       const knownTag = r.boardZtKnown ? '' : '<span class="risk-unknown">板块未知</span>';
+      // v38：触板分定格标注 / 未触板预估标注，让"分数为何变动"可解释
+      const lockTag = r.locked
+        ? '<span class="risk-lock">🔒 触板定格' + (r.lockedAt ? ' ' + esc(r.lockedAt) : '') + '</span>'
+        : '<span class="risk-provisional">预估·盘中动态</span>';
       return '<div class="risk-item ' + r.level + '" data-code="' + r.code + '" data-name="' + esc(r.name) + '">'
         + '<div class="risk-row1">'
         + '<div class="risk-name"><b>' + esc(r.name) + '</b><small>' + r.code + '</small></div>'
@@ -829,7 +833,7 @@ const UI = (() => {
         + '</div>'
         + '<div class="risk-bar"><i class="' + r.level + '" style="width:' + r.score + '%"></i></div>'
         + '<div class="risk-row2"><span class="risk-label ' + r.level + '">' + esc(r.label) + '</span>'
-        + '<span class="risk-rate">历史炸板率 ' + r.breakRate + '%</span>' + sealTag + knownTag + '</div>'
+        + '<span class="risk-rate">历史炸板率 ' + r.breakRate + '%</span>' + sealTag + knownTag + lockTag + '</div>'
         + '<div class="risk-chips">' + detHtml + '</div>'
         + '<div class="risk-advice">' + esc(r.advice) + '</div>'
         + procHtml
@@ -838,8 +842,74 @@ const UI = (() => {
   }
 
   /* v34：连板研究页 */
-  let lian2State = { day: '', filter: '', sort: 'score', quick: '', inited: false };
+  let lian2State = { day: '', filter: '', sort: 'score', quick: '', inited: false, live: {}, liveTs: 0 };
   function lian2Data() { return (typeof window !== 'undefined' && window.LIAN2_DATA) || null; }
+
+  /** v37：联网回填待验证预测的竞价数据（竞价结束后点击刷新即可看到真实竞价）
+   *  用最新行情的开盘价算 ret_open，按后端同款分档给出 auction/buy_point。 */
+  async function refreshLian2Auction() {
+    const d = lian2Data();
+    if (!d) return { ok: false, msg: '研究数据未加载' };
+    const pend = d.rows.filter(r => r.pending);
+    if (!pend.length) return { ok: true, n: 0, msg: '无待验证预测' };
+    const secids = pend.map(r => (String(r.code).startsWith('6') ? '1.' : '0.') + r.code);
+    let quotes = {};
+    try {
+      quotes = await (typeof API !== 'undefined' && API.fetchQuotes ? API.fetchQuotes(secids) : {});
+    } catch (e) {}
+    if (!Object.keys(quotes).length) return { ok: false, msg: '行情接口暂不可用，稍后重试' };
+    let n = 0;
+    pend.forEach(r => {
+      const q = quotes[r.code];
+      if (!q || !(q.open > 0)) return;
+      const buy = r.buy || r.close;
+      if (!(buy > 0)) return;
+      const o = (q.open - buy) / buy * 100;
+      // 竞价分档（与后端一致）
+      let auction = o >= 7 ? '一字/接近涨停' : o >= 5 ? '大超预期' : o >= 3 ? '超预期' : o >= 0 ? '符合预期' : '不及预期';
+      let bp, reason;
+      const sc = r.score || 0, co = r.board_co_zt || 0;
+      if (o >= 9.5) { bp = '无法买入(一字板)'; reason = '竞价一字封死，只能等开板或次日'; }
+      else if (o >= 7) { bp = '打板/排板'; reason = '接近涨停开，强接力；打回封板，不接秒板'; }
+      else if (o >= 5) { if (sc >= 58 && co >= 1) { bp = '打板'; reason = '高分开盘+预测分高+板块共振，打回封确认'; } else { bp = '半路'; reason = '大高开但预测分一般，观察回踩承接'; } }
+      else if (o >= 3) { if (sc >= 58) { bp = '半路'; reason = '超预期+预测分高，等回踩不破开盘价介入'; } else { bp = '低吸'; reason = '超预期但预测分一般，低吸为主'; } }
+      else if (o >= 0) { bp = sc >= 58 ? '低吸' : '观望'; reason = '符合预期，' + (sc >= 58 ? '预测分高可分歧低吸' : '该档二板炸板率高，观望'); }
+      else { bp = o >= -3 ? (sc < 65 ? '放弃' : '低吸') : '放弃'; reason = '低开，' + (sc < 65 ? '低开组二板炸板率高，放弃' : '仅恐慌低吸博反包，严格止损'); }
+      lian2State.live[r.code] = { ret_open: +o.toFixed(2), auction, buy_point: bp, buy_reason: reason, price: q.price, ts: Date.now() };
+      n++;
+    });
+    lian2State.liveTs = Date.now();
+    renderLian2();
+    return { ok: true, n, msg: '已回填 ' + n + ' 只竞价数据' };
+  }
+  /** v37：今日盘后复盘预警区（用已收盘5分钟分时回算的盘中预警时间线） */
+  function renderReviewAlerts() {
+    const box = $('reviewAlertsBox');
+    if (!box) return;
+    const d = (typeof window !== 'undefined' && window.REVIEW_ALERTS) || null;
+    const sum = $('reviewAlertsSummary');
+    if (!d || !d.stocks || !d.stocks.length) {
+      if (sum) sum.textContent = '今日盘后复盘预警 · 暂无数据';
+      return;
+    }
+    const cnt = d.stocks.reduce((a, s) => a + s.alerts.length, 0);
+    if (sum) sum.textContent = '今日盘后复盘预警（' + d.date.slice(4, 6) + '/' + d.date.slice(6) + ' · ' + d.stocks.length + '只首板 · ' + cnt + '条信号）点击展开';
+    const note = $('reviewAlertsNote');
+    if (note) note.textContent = d.note || '';
+    const list = $('reviewAlertsList');
+    if (!list) return;
+    const lvName = { critical: '封板', warning: '提醒' };
+    list.innerHTML = d.stocks.map(s => {
+      const tags = s.alerts.map(a =>
+        '<span class="ra-tag ' + a.level + '" title="' + esc(a.detail || '') + '">' + esc(a.time) + ' ' + esc(a.label) + '</span>').join('');
+      return '<div class="ra-card">'
+        + '<div class="ra-head"><b>' + esc(s.name) + '</b> <span class="ra-code">' + esc(s.code) + '</span>'
+        + '<span class="ra-meta">急拉+' + s.rise5_max + '%(' + esc(s.rise5_time) + ') · 触板' + esc(s.first_touch || '-') + ' · 收' + s.close + '</span></div>'
+        + '<div class="ra-tags">' + (tags || '<span class="ra-tag">无触发信号</span>') + '</div>'
+        + '</div>';
+    }).join('');
+  }
+
   function renderLian2Quick() {
     const box = document.getElementById('lian2Quick');
     if (!box) return;
@@ -862,6 +932,7 @@ const UI = (() => {
       lian2State.inited = true;
     }
     renderLian2Quick();
+    renderReviewAlerts();
   }
   function renderLian2Stats(rows) {
     const el = $('lian2Stats');
@@ -913,26 +984,33 @@ const UI = (() => {
       const b2det = (r.b2riskDetail || []).slice(0, 3).map(x =>
         '<span class="l2tag ' + (x.v > 0 ? 'warn' : 'ok') + '">' + esc(x.name) + '</span>').join('');
       const pend = !!r.pending;
-      const auctionCls = pend ? 'pending' : ((r.ret_open || 0) >= 5 ? 'ok' : ((r.ret_open || 0) < 0 ? 'warn' : 'gold'));
-      const lianTag = pend ? '<span class="l2tag pending">待验证</span>'
+      const live = pend ? lian2State.live[r.code] : null;   // v37：联网回填的实时竞价
+      const hasLive = !!live;
+      const dispOpen = hasLive ? live.ret_open : r.ret_open;
+      const dispAuction = hasLive ? live.auction : r.auction;
+      const dispBuy = hasLive ? live.buy_point : r.buy_point;
+      const dispReason = hasLive ? live.buy_reason : r.buy_reason;
+      const auctionCls = (pend && !hasLive) ? 'pending' : ((dispOpen || 0) >= 5 ? 'ok' : ((dispOpen || 0) < 0 ? 'warn' : 'gold'));
+      const lianTag = pend
+        ? (hasLive ? '<span class="l2tag ok">竞价已出·待收盘验证</span>' : '<span class="l2tag pending">待验证</span>')
         : (r.is_lian ? '<span class="l2tag ok">✓已连板</span>' : '<span class="l2tag">✗未连板</span>');
-      const auctionTag = pend
+      const auctionTag = pend && !hasLive
         ? '<span class="l2tag pending">竞价待出 · ' + esc(r.auction || '') + '</span>'
-        : '<span class="l2tag ' + auctionCls + '">竞价 ' + (r.ret_open > 0 ? '+' : '') + (r.ret_open || 0) + '% ' + esc(r.auction || '') + '</span>';
+        : '<span class="l2tag ' + auctionCls + '">竞价 ' + (dispOpen > 0 ? '+' : '') + (dispOpen || 0) + '% ' + esc(dispAuction || '') + '</span>';
       const m5tag = r.m5_bars ? '<span class="l2tag">守板' + (r.hold_ratio != null ? r.hold_ratio : '-') + '%·开板' + (r.breaks != null ? r.breaks : '-') + '次</span>' : '';
       const b2tag = pend ? '<span class="l2tag pending">二板风险待竞价</span>'
         : (r.d1_touch_2board
           ? '<span class="l2risk ' + r.b2riskLevel + '">二板' + (r.d1_broken_2board ? '炸板' : '封住') + '·风险' + r.b2risk + '</span>' : '');
-      return '<div class="l2card lv-' + r.level + (pend ? ' pending' : '') + '" data-code="' + r.code + '" data-name="' + esc(r.name) + '">'
+      return '<div class="l2card lv-' + r.level + (pend && !hasLive ? ' pending' : '') + '" data-code="' + r.code + '" data-name="' + esc(r.name) + '">'
         + '<div class="l2top"><div><span class="l2code">' + esc(r.name) + '</span> <span class="l2name">' + r.code + '</span></div>'
         + '<div class="l2score ' + r.level + '">' + r.score + '</div></div>'
         + '<div class="l2row"><span class="l2date">' + (r.date ? r.date.slice(4, 6) + '/' + r.date.slice(6) : '') + '</span>'
         + '<span class="l2tag">首封 ' + esc((r.first_time || '-').slice(0, 5)) + (r.first_src === '5m' ? '≈' : '') + '</span>'
         + auctionTag + lianTag + '</div>'
         + '<div class="l2bar"><i class="' + r.level + '" style="width:' + r.score + '%;background:var(--' + (r.level === '极低' ? 'down' : r.level === '极高' || r.level === '高' ? 'up' : r.level === '中' ? 'gold' : 'down') + ')"></i></div>'
-        + '<div class="l2row"><span class="l2buy ' + r.buy_point + '">' + esc(r.buy_point) + '</span>' + b2tag + m5tag
+        + '<div class="l2row"><span class="l2buy ' + dispBuy + '">' + esc(dispBuy) + '</span>' + b2tag + m5tag
         + '<span class="l2tag">' + esc(r.board || '未映射') + '</span></div>'
-        + '<div class="l2reason">' + (pend ? '竞价预案：' : '') + esc(r.buy_reason || '') + '</div>'
+        + '<div class="l2reason">' + (pend && !hasLive ? '竞价预案：' : hasLive ? '实时竞价：' : '') + esc(dispReason || '') + '</div>'
         + '<div class="l2detail"><b>预测因子：</b>' + det + '</div>'
         + (b2det ? '<div class="l2detail"><b>二板风险：</b>' + b2det + '</div>' : '')
         + '</div>';
@@ -1098,7 +1176,7 @@ const UI = (() => {
   return {
     $, renderIndex, renderAlerts, renderPool, renderRules, renderThresholds, renderConditionSettings, renderBoards,
     renderNotifyOptions, renderLogs, renderRecord, renderAuction, renderSellMonitor, renderHomeSell, setHomeSellMode,
-    renderReview, renderAuctionJudge, renderSnapshot, renderRisk, renderLian2, setLian2Filter, setPower, setInit, switchPage,
+    renderReview, renderAuctionJudge, renderSnapshot, renderRisk, renderLian2, setLian2Filter, refreshLian2Auction, renderReviewAlerts, setPower, setInit, switchPage,
     openBoardDetail, closeBoardDetail, loadBoardDetail, bindBoardDetail, bdIsOpen,
     setFilter(f) { currentFilter = f; },
     setLogFilter(f) { currentLogFilter = f; },

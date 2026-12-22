@@ -159,7 +159,7 @@ const Review = (() => {
     // ===== 并行拉取复盘数据 =====
     const [ladderRes, breadthRes, boardInd, boardCon] = await Promise.all([
       API.fetchLimitUpLadder().catch(() => ({ date: localDate(), list: [], source: 'none' })),
-      API.fetchBreadth().catch(() => ({ up: 0, down: 0, limitUp: 0, limitDown: 0 })),
+      API.fetchBreadth().catch(() => ({ up: null, down: null, limitUp: null, limitDown: null })),
       API.fetchBoardList('industry', 60).catch(() => []),
       API.fetchBoardList('concept', 80).catch(() => [])
     ]);

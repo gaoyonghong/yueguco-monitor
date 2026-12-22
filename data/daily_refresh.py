@@ -2,14 +2,16 @@
 """
 每日自动刷新：首板进二板连板预测
 ================================
-用途：检测通达信本地日线是否出现新交易日；若有，自动重跑整条研究链路，
+用途：检测【网络日线】是否出现新交易日；若有，自动重跑整条研究链路，
       更新 APP 数据 / 研究报告 / 缓存版本，重新编译并签名 APK。
+      不再依赖通达信本地日线手动下载——网络源（腾讯主/新浪备）全自动。
 
 触发条件（满足全部才真正刷新）：
-  1) 指数(sh000001.day)最新交易日 > lian2_final.json 的 meta.last_date
+  1) 网络指数(daily_network.json 的 000001)最新交易日 > lian2_final.json 的 meta.last_date
   2) 该新交易日至少产生 1 笔首板（含 pending 预测）
 
 链路：
+  fetch_daily_network.py         →  网络日线（腾讯主/新浪备，自动择优，含最新交易日）
   fetch_5m_onemonth.py --force  →  5分钟分时（新浪，补最新交易日）
   build_lian2_dataset.py        →  lian2_dataset.json
   build_lian2_score.py          →  lian2_dataset_scored.json
@@ -36,7 +38,8 @@ PY = sys.executable
 FORCE = '--force' in sys.argv
 CHECK_ONLY = '--check' in sys.argv
 
-INDEX_DAY = 'D:/new_tdx/vipdoc/sh/lday/sh000001.day'
+INDEX_DAY = 'D:/new_tdx/vipdoc/sh/lday/sh000001.day'  # 仅作历史回落，不再作为检测源
+NET_DAY = os.path.join(BASE, 'daily_network.json')
 FINAL_JSON = os.path.join(BASE, 'lian2_final.json')
 APP_LIAN2 = os.path.join(ROOT, 'app', 'lian2_data.js')
 SW_JS = os.path.join(ROOT, 'app', 'sw.js')
@@ -59,12 +62,25 @@ def run(cmd, cwd=BASE, check=True):
             raise RuntimeError('命令失败(exit %d): %s' % (r.returncode, cmd[0]))
     return r
 
+def fetch_network_daily():
+    """先拉网络日线（腾讯主/新浪备），确保检测到最新交易日。"""
+    run([PY, os.path.join(BASE, 'fetch_daily_network.py')])
+
 def idx_last_date():
-    """指数本地日线最后交易日 YYYYMMDD"""
-    if not os.path.exists(INDEX_DAY):
-        raise RuntimeError('指数日线缺失: ' + INDEX_DAY)
-    data = open(INDEX_DAY, 'rb').read()
-    return struct.unpack('<I', data[-32:-28])[0]
+    """指数最新交易日 YYYYMMDD：优先网络日线，回落通达信本地。"""
+    if os.path.exists(NET_DAY):
+        try:
+            d = json.load(open(NET_DAY, encoding='utf-8'))
+            idx = d.get('000001') or []
+            if idx:
+                return int(idx[-1]['date'])
+        except Exception:
+            pass
+    # 回落：通达信本地（网络源失败时）
+    if os.path.exists(INDEX_DAY):
+        data = open(INDEX_DAY, 'rb').read()
+        return struct.unpack('<I', data[-32:-28])[0]
+    raise RuntimeError('指数日线缺失（网络与本地均无）')
 
 def final_last_date():
     if not os.path.exists(FINAL_JSON):
@@ -91,6 +107,17 @@ def gen_app_lian2():
     open(APP_LIAN2, 'w', encoding='utf-8').write(js)
     return len(rows), len(days), sum(1 for r in rows if r['pending'])
 
+def gen_app_review():
+    """把 review_alerts.json 生成 app/review_alerts_data.js"""
+    src = os.path.join(BASE, 'review_alerts.json')
+    dst = os.path.join(ROOT, 'app', 'review_alerts_data.js')
+    if not os.path.exists(src):
+        return 0
+    d = json.load(open(src, encoding='utf-8'))
+    js = 'window.REVIEW_ALERTS = ' + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + ';'
+    open(dst, 'w', encoding='utf-8').write(js)
+    return len(d.get('stocks', []))
+
 def bump_sw_version():
     s = open(SW_JS, encoding='utf-8').read()
     m = re.search(r"ygc-monitor-v(\d+)", s)
@@ -102,7 +129,8 @@ def bump_sw_version():
     return old, new
 
 def sync_assets():
-    files = ['index.html', 'ui.js', 'main.js', 'css.css', 'lian2_data.js', 'sw.js']
+    files = ['index.html', 'ui.js', 'main.js', 'css.css', 'api.js', 'engine.js', 'config.js',
+             'review.js', 'lian2_data.js', 'review_alerts_data.js', 'sw.js']
     for f in files:
         shutil.copy2(os.path.join(ROOT, 'app', f), os.path.join(ASSETS, f))
     return files
@@ -162,6 +190,10 @@ def append_readme(text):
 def main():
     summary = {'ok': False, 'action': 'skip', 'reason': '', 'ver': 0}
     try:
+        # 0) 先拉网络日线（检测前必须执行，否则永远看不到新交易日）
+        if not CHECK_ONLY:
+            log('=== 0/7 拉取网络日线（腾讯主/新浪备）===')
+            fetch_network_daily()
         idx = idx_last_date()
         cur = final_last_date()
         log('指数最新交易日=%s  已有数据截至=%s' % (idx, cur))
@@ -177,7 +209,7 @@ def main():
             print('SUMMARY: ' + json.dumps(summary, ensure_ascii=False), flush=True)
             return
 
-        # 1) 5分钟分时（强制补最新交易日）
+        # 1) 5分钟分时（强制补最新交易日，用于首封时间补推）
         log('=== 1/7 刷新5分钟分时 ===')
         run([PY, os.path.join(BASE, 'fetch_5m_onemonth.py'), '--force'])
 
@@ -190,6 +222,8 @@ def main():
         run([PY, os.path.join(BASE, 'enrich_lian2_intraday.py')])
         log('=== 5/7 最终整合 ===')
         run([PY, os.path.join(BASE, 'finalize_lian2.py')])
+        log('=== 5b/7 盘后复盘预警回算 ===')
+        run([PY, os.path.join(BASE, 'build_review_alerts.py')])
 
         D = json.load(open(FINAL_JSON, encoding='utf-8'))
         new_last = D['meta']['last_date']
@@ -203,6 +237,8 @@ def main():
         # 3) APP 数据 + 报告
         log('=== 6/7 生成APP数据与研究报表 ===')
         nrows, ndays, npend = gen_app_lian2()
+        nreview = gen_app_review()
+        log('盘后复盘 %d 只已写入 APP 数据' % nreview)
         run([PY, os.path.join(BASE, 'render_lian2_report.py')])
 
         # 4) 版本 + assets + 打包
@@ -218,7 +254,7 @@ def main():
         note = ('\n## v%d（%s）：每日自动刷新（新交易日 %s）\n'
                 '- 指数出现新交易日 %s，自动重跑数据链路；数据截至 %s，已验证 %d 笔 / 待验证 %d 笔。\n'
                 '- 待验证预测：%s。\n'
-                '- 验证：全链路脚本通过；sw v%d→v%d，assets 同步 6 文件。\n'
+                '- 验证：全链路脚本通过；sw v%d→v%d，assets 同步 8 文件（含 api.js 自动择优与盘后复盘数据）。\n'
                 '- **交付**：`%s`（主文件 `月股池监控APP.apk` 已同步），MD5 `%s`，%.2fMB，同一 keystore 签名，可覆盖安装。\n'
                 % (vnew, today, new_last, idx, new_last, D['meta']['total'], D['meta']['pending_total'],
                    pend_desc, vold, vnew, apk, md5, size / 1048576.0))
