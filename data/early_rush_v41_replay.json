@@ -1,0 +1,92 @@
+[
+ {
+  "day8": "20261221",
+  "code": "600571",
+  "rush": 3,
+  "hit": 3,
+  "early": 1,
+  "earlyHit": 1,
+  "firstAlert": "09:31:00",
+  "earlyRush": [
+   "09:32(+1.63%)"
+  ],
+  "avgDelay": 4
+ },
+ {
+  "day8": "20261221",
+  "code": "603712",
+  "rush": 3,
+  "hit": 3,
+  "early": 0,
+  "earlyHit": 0,
+  "firstAlert": "09:33:00",
+  "earlyRush": [],
+  "avgDelay": 13.67
+ },
+ {
+  "day8": "20261221",
+  "code": "002131",
+  "rush": 2,
+  "hit": 2,
+  "early": 1,
+  "earlyHit": 1,
+  "firstAlert": "09:31:00",
+  "earlyRush": [
+   "09:32(+1.26%)"
+  ],
+  "avgDelay": 7.5
+ },
+ {
+  "day8": "20261221",
+  "code": "002878",
+  "rush": 4,
+  "hit": 4,
+  "early": 3,
+  "earlyHit": 3,
+  "firstAlert": "09:31:00",
+  "earlyRush": [
+   "09:31(+1.33%)",
+   "09:33(+2.26%)",
+   "09:35(+5.23%)"
+  ],
+  "avgDelay": 4
+ },
+ {
+  "day8": "20261222",
+  "code": "603712",
+  "rush": 6,
+  "hit": 6,
+  "early": 2,
+  "earlyHit": 2,
+  "firstAlert": "09:31:00",
+  "earlyRush": [
+   "09:31(+2.26%)",
+   "09:34(+2.99%)"
+  ],
+  "avgDelay": 7.17
+ },
+ {
+  "day8": "20261222",
+  "code": "603719",
+  "rush": 3,
+  "hit": 3,
+  "early": 1,
+  "earlyHit": 1,
+  "firstAlert": "09:31:00",
+  "earlyRush": [
+   "09:31(+2.93%)"
+  ],
+  "avgDelay": 5.67
+ },
+ {
+  "day8": "20261222",
+  "code": "002366",
+  "rush": 0,
+  "hit": 0,
+  "early": 0,
+  "earlyHit": 0,
+  "firstAlert": "09:39:00",
+  "earlyRush": [],
+  "avgDelay": 0
+ }
+]

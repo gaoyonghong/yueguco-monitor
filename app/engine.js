@@ -369,20 +369,33 @@ const Engine = (() => {
     };
   }
 
+  /** v41：早盘半小时判定（09:30-10:00）。与 api.js 同源，供调度/候选/快评/冷却共用 */
+  function isEarlySession(ts) {
+    if (typeof API !== 'undefined' && typeof API.isEarlySession === 'function') return API.isEarlySession(ts);
+    const d = ts ? new Date(ts) : new Date();
+    const hm = d.getHours() * 100 + d.getMinutes();
+    return hm >= 930 && hm <= 1000;
+  }
+
+  /** v41：支持2~5根短分时（开盘前5分钟不再因不足6根bar而完全失明）；6根以上保持原口径 */
   function calcRise(points) {
-    if (!points || points.length < 6) return null;
+    if (!points || points.length < 2) return null;
     const n = points.length;
     const p = points.map(x => x.price);
-    const vols = points.map(x => x.cumVol);
+    const vols = points.map(x => x.cumVol || 0);
     const last = p[n - 1];
     const pct = (base) => base > 0 ? (last - base) / base * 100 : 0;
-    const r1 = pct(p[n - 2]);
-    const r2 = pct(p[n - 3]);   // 2分钟涨速
-    const r3 = pct(p[n - 4]);
-    const r5 = pct(p[n - 6]);
-    const volLast = Math.max(0, vols[n - 1] - vols[n - 2]);
-    const volAvg5 = Math.max(1, (vols[n - 1] - vols[n - 6]) / 5);
-    return { r1: round(r1, 2), r2: round(r2, 2), r3: round(r3, 2), r5: round(r5, 2), volBoost: round(volLast / volAvg5, 2), last };
+    const at = (k) => p[Math.max(0, n - 1 - k)];
+    const r1 = pct(at(1));
+    const r2 = n >= 3 ? pct(at(2)) : r1;   // 2分钟涨速
+    const r3 = n >= 4 ? pct(at(3)) : r2;
+    const r5 = n >= 6 ? pct(at(5)) : r3;
+    const volLast = Math.max(0, vols[n - 1] - (n >= 2 ? vols[n - 2] : 0));
+    const baseIdx = Math.max(0, n - 6);
+    const span = n - 1 - baseIdx;
+    const volAvg = span > 0 ? (vols[n - 1] - vols[baseIdx]) / span : volLast;
+    const volBoost = n < 3 ? 1.0 : round(volLast / Math.max(1, volAvg), 2);
+    return { r1: round(r1, 2), r2: round(r2, 2), r3: round(r3, 2), r5: round(r5, 2), volBoost, last };
   }
 
   /** 按所选口径取涨速值与阈值，返回 {val, thr, label}；tx 口径取行情瞬时涨速(腾讯自算60秒滑窗/东财f22兜底) */
@@ -509,18 +522,22 @@ const Engine = (() => {
   }
 
   async function loadMinuteFor(candidates) {
-    // v22/v40：分时加载优先级 = 涨速异动股(腾讯自算/东财f22)优先 + 涨幅榜前20，去重后上限24。
-    // 避免「高位脉冲股」涨幅排名靠后被 slice(0,20) 截掉、导致候选放宽失效。
-    const speedGate = Math.max(0.3, num2(S.thresholds.riseTx) || 0.5);
+    // v22/v40/v41：分时加载优先级 = 涨速异动股(腾讯/新浪自算、东财f22)优先 + 涨幅榜前20。
+    // 早盘异动密集，上限由24放宽到40，避免脉冲股被截断；非早盘维持24。
+    const early = isEarlySession();
+    const speedGate = early
+      ? Math.max(0.25, (num2(S.thresholds.earlyRiseTx) || 0.5) * 0.6)
+      : Math.max(0.3, num2(S.thresholds.riseTx) || 0.5);
     const speedFirst = candidates.filter(s => {
       const q = S.quotes[s.code];
       return q && isFinite(q.speed) && q.speed >= speedGate;
     });
-    const byChg = candidates.slice(0, 20);
+    const byChg = candidates.slice(0, early ? 26 : 20);
     const seen = {}; const list = [];
     speedFirst.concat(byChg).forEach(s => { if (!seen[s.code]) { seen[s.code] = 1; list.push(s); } });
-    const arr = await API.mapLimit(list.slice(0, 24), 6, async s => await API.fetchMinute(s.code, s.mkt));
-    list.slice(0, 24).forEach((s, i) => { if (arr[i] && arr[i].length) S.minute[s.code] = arr[i]; });
+    const cap = early ? 40 : 24;
+    const arr = await API.mapLimit(list.slice(0, cap), early ? 8 : 6, async s => await API.fetchMinute(s.code, s.mkt));
+    list.slice(0, cap).forEach((s, i) => { if (arr[i] && arr[i].length) S.minute[s.code] = arr[i]; });
   }
 
   /** 加载开盘啦「上次涨停原因 → 最关联板块」映射（低频，缓存6小时）
@@ -947,7 +964,15 @@ const Engine = (() => {
     const rise = calcRise(S.minute[s.code]);
     const rs = riseBySource(rise, q, t); // 按所选口径取涨速
     // 快速拉升：主口径达标即可；tx口径无分钟数据时也可判定
-    const fastOK = rs.val >= rs.thr && (rs.thr === t.riseTx ? true : rise && rise.volBoost >= 1.2);
+    let fastOK = rs.val >= rs.thr && (rs.thr === t.riseTx ? true : rise && rise.volBoost >= 1.2);
+    // v41 早盘快通道：09:30-10:00 不等6根分钟K/5分钟量能基准，
+    // 腾讯/新浪自算即时涨速(8~20秒短窗+今开基线)或短分时1分钟涨幅达标即刻触发
+    if (isEarlySession()) {
+      const earlySpeedThr = Math.max(0.3, num2(t.earlyRiseTx) || 0.5);
+      const earlyRiseThr = num2(t.earlyRise1) || 0.8;
+      if (isFinite(q.speed) && q.speed >= earlySpeedThr) fastOK = true;
+      if (rise && rise.r1 >= earlyRiseThr && rise.volBoost >= 1.0) fastOK = true;
+    }
     cond.fast_rise = { ok: !!fastOK, on: ruleOn('fast_rise'), label: rs.label + '拉升+' + rs.val + '%', level: 'warning', meta: rise, tip: '快速拉升(' + rs.label + ')，关注是否封板；未封板不追高' };
 
     const lp = limitPrice(s.code, q.prevClose, q.name || s.name);
@@ -1048,7 +1073,11 @@ const Engine = (() => {
     }
     const key = evalItem.stock.code + '_' + hit.id;
     const now = Date.now();
-    if (now - (S.alertKeys[key] || 0) < S.thresholds.cooldown * 60000) return;
+    // v41：早盘半小时连续急拉/二次上攻常见，快升提醒冷却压缩到3分钟，
+    // 避免30分钟冷却把09:35首报后的新一轮异动整段吞掉；其他类型/时段维持原冷却
+    const cd = (hit.id === 'fast_rise' && isEarlySession())
+      ? Math.min(3, S.thresholds.cooldown || 0) : (S.thresholds.cooldown || 0);
+    if (now - (S.alertKeys[key] || 0) < cd * 60000) return;
     S.alertKeys[key] = now;
 
     // v30：板块联动类预警附带「联动核心个股」名单（同步放量上涨的成分股）
@@ -1151,6 +1180,7 @@ const Engine = (() => {
     S.ticking = true;
     const t0 = Date.now();
     heartbeat();   // v31：心跳前置——即使卡在网络请求，watchdog 也能看到 JS 引擎存活
+    S.stats.earlySession = isEarlySession();   // v41：早盘加密状态对外可见
     try {
       const pool = activePool();
       const nowMs = Date.now();
@@ -1197,17 +1227,21 @@ const Engine = (() => {
 
       const ranked = pool.slice().sort((a, b) =>
         (S.quotes[b.code] ? S.quotes[b.code].chg : -99) - (S.quotes[a.code] ? S.quotes[a.code].chg : -99));
-      // v22 候选门槛放宽：原 chg>1.5 会把「高位+小幅异动」的脉冲板(如神驰机电)挡在门外，
-      // 导致不加载分时、不算涨速。新增两条低位进池通道：
-      //   a) 东财 f22 瞬时涨速 speed ≥ riseTx(默认0.5%/分钟)——无分时依赖，脉冲瞬间即进候选
-      //   b) 涨幅门槛 1.5→0.8，让高位小幅异动股也能进池监测
-      const speedGate = Math.max(0.3, num2(S.thresholds.riseTx) || 0.5);
+      // v22/v41 候选门槛放宽：原 chg>1.5 会把「高位+小幅异动」的脉冲板(如神驰机电)挡在门外，
+      // 导致不加载分时、不算涨速。两条低位进池通道：
+      //   a) 自算即时涨速 speed ≥ 门槛——无分时依赖，脉冲瞬间即进候选
+      //   b) 涨幅门槛 1.5→0.8；早盘半小时进一步放宽到0.3%，确保开盘急拉全部进池
+      const early = isEarlySession();
+      const speedGate = early
+        ? Math.max(0.25, (num2(S.thresholds.earlyRiseTx) || 0.5) * 0.6)
+        : Math.max(0.3, num2(S.thresholds.riseTx) || 0.5);
+      const chgGate = early ? 0.3 : 0.8;
       const candidates = ranked.filter(s => {
         const q = S.quotes[s.code];
         if (!q || q.price <= 0) return false;
         const lowOK = S.indicators[s.code] && S.indicators[s.code].pos60 < S.thresholds.lowPos;
         const speedOK = isFinite(q.speed) && q.speed >= speedGate;   // 即时涨速异动（无分时依赖）
-        return q.chg > 0.8 || speedOK || (lowOK && q.chg > 0) || q.chg >= 7;
+        return q.chg > chgGate || speedOK || (lowOK && q.chg > 0) || q.chg >= (early ? 3 : 7);
       });
       S.stats.candidates = candidates.length;
 
@@ -1267,10 +1301,11 @@ const Engine = (() => {
     }
   }
 
-  /** v31：快评——只用当前行情快照判定封板/临近封板，不依赖分时与板块数据。
+  /** v31/v41：快评——只用当前行情快照判定封板/临近封板/急速拉升，不等待分时与板块慢请求。
+   *  早盘半小时靠腾讯/新浪自算即时涨速直接触发 fast_rise，是「不漏早盘急拉」的最后一道保险。
    *  与完整评估共用 emitAlert 的冷却去重，不会重复弹报。 */
   function quickEval() {
-    const ids = { sealed_limit: 1, near_limit: 1 };
+    const ids = { sealed_limit: 1, near_limit: 1, fast_rise: 1 };
     let n = 0;
     activePool().forEach(s => {
       const ev = evalStock(s);
@@ -1467,7 +1502,9 @@ const Engine = (() => {
     const q = S.pollInterval || CONFIG.poll.quoteMs;
     const m = S.minuteInterval || CONFIG.poll.minuteMs;
     const base = Math.min(q, m);
-    const delay = fails === 0 ? base : Math.min(base * Math.pow(1.6, Math.min(fails, 5)), 60000);
+    // v41：早盘半小时强制1秒调度，无论用户设置的行情/分时周期如何，力保异动不漏
+    const earlyBase = isEarlySession() ? 1000 : base;
+    const delay = fails === 0 ? earlyBase : Math.min(earlyBase * Math.pow(1.6, Math.min(fails, 5)), 60000);
     S.timers.quote = setTimeout(async () => { await tick(); scheduleNext(); }, delay);
   }
   function startTicker() {

@@ -239,7 +239,8 @@ const UI = (() => {
     const defs = [
       ['lowPos', '低位分位阈值 %'], ['marketUp', '大盘涨幅阈值 %'],
       ['biasMax', '乖离上限 %'], ['volMin', '量比下限'], ['volMax', '量比上限'],
-      ['riseTx', '分时涨速阈值 %'], ['rise1', '1分钟拉升 %'],
+      ['riseTx', '分时涨速阈值 %'], ['earlyRiseTx', '早盘即时涨速阈值 %'],
+      ['earlyRise1', '早盘1分钟拉升 %'], ['rise1', '1分钟拉升 %'],
       ['rise2', '2分钟拉升 %'], ['rise3', '3分钟拉升 %'], ['rise5', '5分钟拉升 %'],
       ['riseVolBoost', '拉升量能倍数'], ['nearLimit', '即将封板·距涨停 %'],
       ['trailLowFall', '低开档·峰值回落止盈 %'],

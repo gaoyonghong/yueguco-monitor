@@ -316,8 +316,9 @@
       API.ensureAutoOrder(true).then(order => {
         const nm = { tx: '腾讯', east: '东方财富', ths: '同花顺' };
         const h = API.quoteSourceHealth ? API.quoteSourceHealth() : null;
-        const speedTag = h ? ' · 涨速：' + (h.speedSource === 'tx_calc' ? '腾讯自算(60s窗口)' : '东财f22兜底') : '';
-        el.textContent = '当前生效：' + (order[0] ? nm[order[0]] : order[0]) + ' → 备用 ' + order.slice(1).map(s => nm[s]).join(' → ') + speedTag;
+        const speedTag = h ? ' · 涨速：' + (h.speedSource === 'tx_calc' ? '腾讯自算' : h.speedSource === 'sina_calc' ? '新浪自算' : '东财f22兜底') : '';
+        const earlyTag = h && h.earlySession ? ' · ⚡早盘加密(1s + 短窗快评)' : '';
+        el.textContent = '当前生效：腾讯三端点 → 新浪 → 东财（自动择优 ' + (order[0] ? nm[order[0]] : order[0]) + '）' + speedTag + earlyTag;
       });
     }
     setTimeout(showAutoSrcStatus, 300);

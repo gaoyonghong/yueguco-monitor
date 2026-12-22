@@ -157,8 +157,9 @@ public class MainActivity extends AppCompatActivity {
             try {
                 conn = (HttpURLConnection) new URL(url).openConnection();
                 conn.setRequestMethod("GET");
-                conn.setConnectTimeout(8000);
-                conn.setReadTimeout(10000);
+                // v41：早盘多源热备要求快速失败切换，连接/读取超时收紧到4s/5s
+                conn.setConnectTimeout(4000);
+                conn.setReadTimeout(5000);
                 // 开盘啦(longhuvip)只认移动端UA，桌面UA返回空；其余接口用默认UA
                 if (url.contains("longhuvip")) {
                     conn.setRequestProperty("User-Agent",
@@ -171,14 +172,15 @@ public class MainActivity extends AppCompatActivity {
                 if (url.contains("10jqka")) referer = "https://stockpage.10jqka.com.cn/";
                 else if (url.contains("eastmoney")) referer = "https://quote.eastmoney.com/";
                 else if (url.contains("longhuvip")) referer = "https://www.longhuvip.com/";
+                else if (url.contains("sinajs.cn")) referer = "https://finance.sina.com.cn/";
                 conn.setRequestProperty("Referer", referer);
                 conn.setRequestProperty("Accept", "*/*");
                 conn.setUseCaches(false);
                 int code = conn.getResponseCode();
-                // 腾讯 qt.gtimg.cn 返回 GBK 编码，须按 GBK 解码，否则股票名称乱码；
+                // 腾讯 qt.gtimg.cn / 新浪 hq.sinajs.cn 返回 GBK 编码，须按 GBK 解码，否则股票名称乱码；
                 // 其余接口（东财/同花顺/腾讯 ifzq JSON）均为 UTF-8。
                 java.nio.charset.Charset charset = StandardCharsets.UTF_8;
-                if (url.contains("qt.gtimg.cn")) {
+                if (url.contains("qt.gtimg.cn") || url.contains("sinajs.cn")) {
                     try { charset = java.nio.charset.Charset.forName("GBK"); }
                     catch (Exception ignore) { charset = StandardCharsets.UTF_8; }
                 }
