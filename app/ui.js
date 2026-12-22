@@ -262,7 +262,7 @@ const UI = (() => {
       ['boardCoreCapN', '板块备注核心股数量'],
       ['boardLinkedCore', '联动核心个股明细 1开/0关'],
       ['boardLinkedCoreN', '联动核心个股展示数量'],
-      ['cooldown', '预警冷却 分钟']
+      ['cooldown', '预警冷却 分钟(快升3/5分)']
     ];
     const el = $('thresholdList');
     if (!el) return;

@@ -234,8 +234,10 @@ const API = (() => {
    *  v41：早盘(09:30-10:00)切8~20秒短窗口 + 今开基线，3秒即可捕捉急拉，
    *  非早盘维持45~60秒窗口，兼容既有口径与测试。 */
   const txHist = {};                 // code -> [{ts, price}]
-  const txWarmed = {};               // code -> true，分时预热只做一次
+  const txWarmed = {};               // code -> 'YYYY-M-D'，分时预热按日执行一次
   const txBaseDay = {};              // code -> 'YYYY-M-D'，开盘基线当日只注入一次
+  const txDay = {};                  // code -> 'YYYY-M-D'，跨日清空历史价格点
+  let staleTicks = 0;                // 陈旧行情快照计数（数据源健康诊断）
   const TX_HIST_MS = 90 * 1000;      // 仅保留近90秒
   function isEarlySession(ts) {
     const d = ts ? new Date(ts) : new Date();
@@ -247,11 +249,14 @@ const API = (() => {
     return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 9, 30, 0).getTime();
   }
   function txSpeed(code, price, ts, open) {
-    const arr = txHist[code] || [];
-    const early = isEarlySession(ts);
-    // 早盘开盘基线：注入今开价(09:30)，首个tick就能算出开盘后急拉，不必等20~45秒积累
     const d = new Date(ts || Date.now());
     const dayKey = d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
+    let arr = txHist[code] || [];
+    // v42：跨日清空价格窗口，避免停牌/隔日残留点参与涨速计算
+    if (txDay[code] && txDay[code] !== dayKey) { arr = []; txHist[code] = arr; }
+    txDay[code] = dayKey;
+    const early = isEarlySession(ts);
+    // 早盘开盘基线：注入今开价(09:30)，首个tick就能算出开盘后急拉，不必等20~45秒积累
     if (early && open > 0 && txBaseDay[code] !== dayKey) {
       txBaseDay[code] = dayKey;
       const t930 = dayOpenTs(ts);
@@ -279,10 +284,12 @@ const API = (() => {
     const sp = Math.max(-60, Math.min(60, dv / ref.price * 100 / dtMin));
     return Math.round(sp * 100) / 100;
   }
-  /** v40：APP 刚启动、txHist 为空时，用已缓存的腾讯1分钟分时预填近3分钟价格，
-   *  让首个 tick 就能产出涨速，不必等 20~45 秒轮询积累。 */
+  /** v40/v42：APP 刚启动、txHist 为空时，用已缓存的腾讯1分钟分时预填近3分钟价格，
+   *  让首个 tick 就能产出涨速；v42 按交易日预热，跨日自动重新预热。 */
   function warmTxHist(code, mkt, ts) {
-    if (txWarmed[code]) return;
+    const d = new Date(ts || Date.now());
+    const dayKey = d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
+    if (txWarmed[code] === dayKey) return;
     const sym = txSymbol(code, mkt);
     const hit = cache['m_' + sym];
     if (!hit || !Array.isArray(hit.val) || hit.val.length < 3) return;
@@ -292,7 +299,17 @@ const API = (() => {
       const p = pts[i];
       if (p && p.price > 0) arr.push({ ts: ts - (pts.length - 1 - i) * 60000, price: p.price });
     }
-    if (arr.length >= 2) { txHist[code] = arr; txWarmed[code] = true; }
+    if (arr.length >= 2) { txHist[code] = arr; txWarmed[code] = dayKey; }
+  }
+  /** v42：仅真实交易时段、行情时间戳落后本季>5分钟时视为停牌/缓存陈旧快照，
+   *  此时不用旧价参与涨速计算；盘后与回放不受影响。 */
+  function isStaleQuote(ts) {
+    if (!ts) return false;
+    const d = new Date();
+    const hm = d.getHours() * 100 + d.getMinutes();
+    const trading = d.getDay() >= 1 && d.getDay() <= 5 &&
+      ((hm >= 930 && hm <= 1130) || (hm >= 1300 && hm <= 1500));
+    return trading && (Date.now() - ts > 5 * 60 * 1000);
   }
   function parseTxTs(s) {
     // 腾讯字段30：YYYYMMDDHHMMSS
@@ -324,14 +341,16 @@ const API = (() => {
       const price = num(p[3]);
       const ts = parseTxTs(p[30]);
       const open = num(p[5]);
-      warmTxHist(code, m[1] === 'sh' ? '1' : '0', ts);
+      const stale = isStaleQuote(ts);
+      if (stale) staleTicks++;
+      else warmTxHist(code, m[1] === 'sh' ? '1' : '0', ts);
       out[code] = {
         code, name: p[1],
         price, prevClose: num(p[4]), open,
         chgAmt: num(p[31]), chg: num(p[32]),
         high: num(p[33]), low: num(p[34]), volume: num(p[36]),
         amount: num(p[37]) * 10000, turnover: num(p[38]), volRatio: num(p[49]),
-        speed: txSpeed(code, price, ts, open)
+        speed: stale ? 0 : txSpeed(code, price, ts, open)
       };
     });
     if (!Object.keys(out).length) throw new Error('tx parse empty');
@@ -366,13 +385,15 @@ const API = (() => {
       const code = m[2], mkt = m[1] === 'sh' ? '1' : '0';
       const prevClose = num(p[2]), open = num(p[1]);
       const ts = parseSinaTs(p[30], p[31]);
-      warmTxHist(code, mkt, ts);
+      const stale = isStaleQuote(ts);
+      if (stale) staleTicks++;
+      else warmTxHist(code, mkt, ts);
       out[code] = {
         code, name: p[0], price, prevClose, open,
         chgAmt: round2(price - prevClose), chg: prevClose > 0 ? round2((price - prevClose) / prevClose * 100) : 0,
         high: num(p[4]), low: num(p[5]), volume: num(p[8]) / 100, amount: num(p[9]),
         turnover: 0, volRatio: 0,
-        speed: txSpeed(code, price, ts, open)
+        speed: stale ? 0 : txSpeed(code, price, ts, open)
       };
     });
     if (!Object.keys(out).length) throw new Error('sina parse empty');
@@ -403,6 +424,7 @@ const API = (() => {
       eastDown: Date.now() < (quoteDown.east || 0),
       eastRetryAfter: quoteDown.east || 0,
       earlySession: isEarlySession(),
+      staleTicks,
       lastOk: quoteStats.lastOk,
       txFails: quoteStats.txFails,
       emFails: quoteStats.emFails,

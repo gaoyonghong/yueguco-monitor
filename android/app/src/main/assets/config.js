@@ -68,7 +68,7 @@ const CONFIG = {
     sealRiskV2: 1,        // v32：启用新打分模型 1开/0关（关则回退v25旧模型）
     sealRiskExtreme: 80,  // v32：极高风险线（80+历史炸板率75%，可改）
     sealProcessAlert: 1,  // v32：盘中开板/守板不足撤离提醒 1开/0关
-    cooldown: 30       // 同类预警冷却(分钟)
+    cooldown: 30       // 其他类预警冷却(分钟)；v42：急速拉升按上次告警时段独立3/5分钟，开板回封不冷却
   },
   // v24：分时刷新独立可选（默认1s，压缩脉冲板滞后）；行情5s→3s
   // minuteMs 由设置页「分时刷新周期」控制，引擎 tick 频率取 min(quoteMs, minuteMs)

@@ -35,6 +35,8 @@ const Engine = (() => {
     boardAlerts: [],   // 板块级预警
     alerts: [],
     alertKeys: {},     // 去重（持久化）
+    alertEarlyKeys: {},// v42：记录上次告警是否发生在早盘，避免10:00冷却悬崖
+    sealArmed: {},     // v42：开板→回封重新武装，允许新触板独立预警
     sealRiskState: {}, // v26：code -> 当前封板风险等级（每轮 evalStock 刷新），供买入过滤拦截
     riskLocked: {},    // v38：code -> 首次触板瞬间的风险快照（锁定后不再随盘中数据漂移）
     ticking: false,    // 互斥锁：防止异步重入
@@ -965,17 +967,22 @@ const Engine = (() => {
     const rs = riseBySource(rise, q, t); // 按所选口径取涨速
     // 快速拉升：主口径达标即可；tx口径无分钟数据时也可判定
     let fastOK = rs.val >= rs.thr && (rs.thr === t.riseTx ? true : rise && rise.volBoost >= 1.2);
+    // v42：非早盘强脉冲(≥1.5%)放宽量能门槛至0.8，避免缩量急拉漏报（温和1%波动仍受1.2倍过滤）
+    if (!isEarlySession() && rise && rise.r1 >= Math.max(1.5, num2(t.rise1)) && rise.volBoost >= 0.8) fastOK = true;
     // v41 早盘快通道：09:30-10:00 不等6根分钟K/5分钟量能基准，
     // 腾讯/新浪自算即时涨速(8~20秒短窗+今开基线)或短分时1分钟涨幅达标即刻触发
     if (isEarlySession()) {
       const earlySpeedThr = Math.max(0.3, num2(t.earlyRiseTx) || 0.5);
       const earlyRiseThr = num2(t.earlyRise1) || 0.8;
       if (isFinite(q.speed) && q.speed >= earlySpeedThr) fastOK = true;
-      if (rise && rise.r1 >= earlyRiseThr && rise.volBoost >= 1.0) fastOK = true;
+      // v42：早盘1分钟强脉冲不再被量能门槛吞掉（ST股/缩量高控盘股同样要报）
+      if (rise && rise.r1 >= earlyRiseThr &&
+          (rise.r1 >= Math.max(1.0, earlyRiseThr) || rise.volBoost >= 0.5)) fastOK = true;
     }
     cond.fast_rise = { ok: !!fastOK, on: ruleOn('fast_rise'), label: rs.label + '拉升+' + rs.val + '%', level: 'warning', meta: rise, tip: '快速拉升(' + rs.label + ')，关注是否封板；未封板不追高' };
 
     const lp = limitPrice(s.code, q.prevClose, q.name || s.name);
+    const wasArmed = S.sealArmed[s.code] !== false;   // v42：开板后重新武装，回封算新触板
     const gapPct = lp > 0 ? (lp - q.price) / lp * 100 : 99;
     const sealedOK = lp > 0 && q.price >= lp - 0.001;
     const nearOK = lp > 0 && !sealedOK && gapPct <= t.nearLimit && q.chg > 0;
@@ -1003,12 +1010,14 @@ const Engine = (() => {
       }
     } else {
       delete S.sealRiskState[s.code];
+      S.sealArmed[s.code] = true;   // v42：开板即重新武装，回封可独立预警
       // 不在开板时释放锁定：当日一旦触板即定格，避免开板→回封反复重算导致分数漂移
     }
+    if (sealedOK) S.sealArmed[s.code] = false;
     const sealLabel = sealedOK
       ? '触及涨停·' + risk.label + (risk.factors.length ? '（' + risk.factors.join('、') + '）' : '')
       : '触及涨停';
-    cond.sealed_limit = { ok: sealedOK, on: ruleOn('sealed_limit'), label: sealLabel, level: 'critical', meta: { limit: lp, amount: q.amount, risk } };
+    cond.sealed_limit = { ok: sealedOK, on: ruleOn('sealed_limit'), label: sealLabel, level: 'critical', meta: { limit: lp, amount: q.amount, risk, freshSeal: sealedOK && wasArmed } };
     cond.near_limit = { ok: nearOK, on: ruleOn('near_limit'), label: '即将封板 距涨停' + round(gapPct, 1) + '%（阈值' + t.nearLimit + '%）', level: 'critical', meta: { limit: lp } };
 
     const sysOK = S.index.ok && lowOK;
@@ -1073,12 +1082,17 @@ const Engine = (() => {
     }
     const key = evalItem.stock.code + '_' + hit.id;
     const now = Date.now();
-    // v41：早盘半小时连续急拉/二次上攻常见，快升提醒冷却压缩到3分钟，
-    // 避免30分钟冷却把09:35首报后的新一轮异动整段吞掉；其他类型/时段维持原冷却
-    const cd = (hit.id === 'fast_rise' && isEarlySession())
-      ? Math.min(3, S.thresholds.cooldown || 0) : (S.thresholds.cooldown || 0);
+    // v42：按「上次告警所处时段」决定快升冷却，消除 10:00 从3分钟跳回30分钟造成的
+    // 10:00~10:30 预警黑洞；全天快升冷却收紧到5分钟，其他类型维持用户设定冷却。
+    let cd = S.thresholds.cooldown || 0;
+    if (hit.id === 'fast_rise') {
+      cd = S.alertEarlyKeys[key] ? Math.min(3, cd) : Math.min(5, cd);
+    } else if (hit.id === 'sealed_limit' && hit.meta && hit.meta.freshSeal) {
+      cd = 0;   // 开板→回封是新的触板事件，不受上轮30分钟冷却压制
+    }
     if (now - (S.alertKeys[key] || 0) < cd * 60000) return;
     S.alertKeys[key] = now;
+    S.alertEarlyKeys[key] = isEarlySession(now);
 
     // v30：板块联动类预警附带「联动核心个股」名单（同步放量上涨的成分股）
     const linkedCores = (hit.meta && hit.meta.linkedCores) || [];
