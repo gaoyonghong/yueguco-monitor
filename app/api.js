@@ -1165,7 +1165,7 @@ const API = (() => {
     fetchLimitUpLadder, fetchLimitDownPoolEM, fetchBreadth, clusterThemes,
     fetchKplReasonDay, fetchKplReasons,
     setDataSource, getDataSource, setMinuteCacheTtl, getAutoOrder, ensureAutoOrder, quoteSourceHealth,
-    isEarlySession, txSpeed, mapLimit, txSymbol, clearCache,
+    isEarlySession, txSpeed, mapLimit, txSymbol, clearCache, today8,
     get mode() { return HAS_NATIVE_ASYNC ? 'native-async' : (HAS_NATIVE_SYNC ? 'native-sync' : 'fetch'); }
   };
 })();

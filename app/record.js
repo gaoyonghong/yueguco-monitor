@@ -113,31 +113,48 @@ const Record = (() => {
     return (isFinite(v) && v > 0) ? v : def;
   }
 
-  /** v43：用 T+1 当日 1 分钟分时回放三档峰值回落止盈。
+  /** v44：用 T+1 当日 1 分钟分时回放三档峰值回落止盈。
    *  仅用于「盘中卖出监控未运行/信号丢失」时的事后结算兜底；
    *  高开≥6% 涉及三条件博连板门控，事后无法可靠还原，不自动回放（留给实时信号/日志）。
+   *  v44 修复：不再强求日线中出现 T+1 那根 K 线（同花顺日线盘中/收盘后常滞后一天），
+   *  改为「买入日(T)收盘价作昨收 + 当日分时首价作开盘」，并校验 T 为日线最新一根且距今日≤4自然日，
+   *  避免拿今日分时套历史日期。
    *  @returns {price, sig, mode, time, peak, fall} 或 null（未触发/无分时）
    */
   async function replayTrailExit(item, code, mkt, bars, dIdx) {
-    if (!API.fetchMinute || dIdx + 1 >= bars.length) return null;
-    const nextDate = String(bars[dIdx + 1].date || '').replace(/-/g, '');
+    if (!API.fetchMinute || !bars || dIdx < 0 || dIdx >= bars.length) return null;
     const today = (typeof API.today8 === 'function') ? API.today8() : todayStr();
-    // 分时接口只提供当日数据：仅当 T+1 就是今天才回放，绝不用今日分时套历史日期
-    if (nextDate !== today) return null;
+    const buyDate = String(bars[dIdx].date || '').replace(/-/g, '');
+    const hasNextBar = dIdx + 1 < bars.length;
+    const nextDate = hasNextBar ? String(bars[dIdx + 1].date || '').replace(/-/g, '') : '';
+    // 分时接口只提供当日数据：必须确认 T+1 就是今天，绝不用今日分时套历史日期
+    if (hasNextBar) {
+      if (nextDate !== today) return null;
+    } else {
+      // 日线滞后（同花顺盘中/收盘后常缺当日K）：仅在 T 是最新一根且距今 1~4 自然日时回放
+      const lastDate = String(bars[bars.length - 1].date || '').replace(/-/g, '');
+      if (!buyDate || buyDate === today || buyDate !== lastDate) return null;
+      if (today.length === 8 && buyDate.length === 8) {
+        const dt = new Date(+today.slice(0,4), +today.slice(4,6) - 1, +today.slice(6));
+        const db = new Date(+buyDate.slice(0,4), +buyDate.slice(4,6) - 1, +buyDate.slice(6));
+        const diffDays = (dt - db) / 86400000;
+        if (diffDays < 1 || diffDays > 4) return null;
+      }
+    }
     // T+1 的昨收 = 买入日(T)收盘价，即 bars[dIdx]，不是 T-1
-    const prevBar = bars[dIdx], dayBar = bars[dIdx + 1];
-    const prevClose = prevBar ? Number(prevBar.close || 0) : 0;
-    const open = Number(dayBar.open || 0);
-    if (!(prevClose > 0) || !(open > 0)) return null;
-    const oc = (open - prevClose) / prevClose * 100;
-    const b = oc < 0 ? 'low' : (oc < 6 ? 'mid' : 'high');
-    if (b === 'high') return null;
-    const thr = trailThreshold(b);
+    const prevClose = Number(bars[dIdx].close || 0);
+    if (!(prevClose > 0)) return null;
     let rows = [];
     try { rows = await API.fetchMinute(code, mkt) || []; } catch (e) { return null; }
     if (!rows || rows.length < 2) return null;
     const first = String(rows[0].time || '').replace(':', '');
     if (first.indexOf('0930') !== 0 && first.indexOf('0915') !== 0) return null;
+    const open = hasNextBar ? Number(bars[dIdx + 1].open || 0) : Number(rows[0].price || 0);
+    if (!(open > 0)) return null;
+    const oc = (open - prevClose) / prevClose * 100;
+    const b = oc < 0 ? 'low' : (oc < 6 ? 'mid' : 'high');
+    if (b === 'high') return null;
+    const thr = trailThreshold(b);
     let peak = 0;
     for (let i = 0; i < rows.length; i++) {
       const r = rows[i];
@@ -152,6 +169,7 @@ const Record = (() => {
           sig: b === 'low' ? 'trail_low' : 'trail_stop',
           mode: b === 'low' ? '低开·回落' + thr + '%止盈' : '回落' + thr + '%·止盈卖出',
           time: t.length === 4 ? t.slice(0, 2) + ':' + t.slice(2) : t,
+          open, prevClose, openChg: Number(oc.toFixed(2)),
           peak: Number(peak.toFixed(2)), fall: Number(fall.toFixed(2))
         };
       }
@@ -231,10 +249,10 @@ const Record = (() => {
         const mkt = poolItem ? poolItem.mkt : (item.code.charAt(0) === '6' ? '1' : '0');
         let bars = null, dIdx = -1;
         async function loadBars() {
-          if (bars) return bars;
+          if (bars) return dIdx >= 0 ? bars : null;
           bars = await API.fetchDailyOpen(item.code, mkt, 120);
           dIdx = bars ? bars.findIndex(b => b.date.replace(/-/g, '') === date) : -1;
-          return bars && dIdx >= 0 ? bars : null;
+          return bars && dIdx >= 0 ? bars : null;   // v44：允许缺 T+1 日线，回放改用当日分时首价
         }
         // v43：此前被误按「竞价卖」结算的记录，在 T+1 当日分时可用时自动回放校正
         if (item.ret != null && !item.exitSig) {
@@ -263,14 +281,22 @@ const Record = (() => {
           const dayBar = bars[dIdx];
           if (!(item.buy > 0)) item.buy = Number(dayBar.high.toFixed(2));
           const isStrategy = item.exitPrice != null;
-          if (!isStrategy && dIdx + 1 >= bars.length) { failed++; continue; }
+          // v44：日线缺 T+1 根时，用当日分时首价兜底竞价开盘价
+          let nextOpen = (dIdx + 1 < bars.length) ? Number(bars[dIdx + 1].open) : 0;
+          if (!isStrategy && !(nextOpen > 0) && API.fetchMinute) {
+            try {
+              const rows0 = await API.fetchMinute(item.code, mkt);
+              if (rows0 && rows0.length) nextOpen = Number(rows0[0].price || 0);
+            } catch (e) {}
+          }
           if (isStrategy) {
             item.sell = Number(item.exitPrice);
           } else {
-            // v43：盘中监控未运行/日志缺失 → 用 T+1 当日分时回放三档移动止盈
+            // v43/v44：盘中监控未运行/日志缺失 → 用 T+1 当日分时回放三档移动止盈
             const replay = await replayTrailExit(item, item.code, mkt, bars, dIdx);
             if (replay && writeStrategyExit(item, replay)) { filled++; continue; }
-            item.sell = Number(bars[dIdx + 1].open.toFixed(2));
+            if (!(nextOpen > 0)) { failed++; continue; }
+            item.sell = Number(nextOpen.toFixed(2));
             item.exitMode = '竞价卖';
           }
           item.ret = Number(((item.sell - item.buy) / item.buy * 100).toFixed(2));

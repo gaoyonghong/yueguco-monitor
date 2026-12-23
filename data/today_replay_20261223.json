@@ -1,0 +1,1036 @@
+{
+ "date": "20261223",
+ "fetchedAt": "2026-12-23 20:33:45",
+ "fetchElapsed": 2.5,
+ "sourceHealth": {
+  "txQuotes": 128,
+  "txMinute": 128,
+  "minuteErrors": 0,
+  "ztPool": 32
+ },
+ "summary": {
+  "stocks": 128,
+  "earlyRush": 90,
+  "earlyHit": 90,
+  "earlyRecall": 100,
+  "allRush": 172,
+  "allHit": 137,
+  "allRecall": 79.65,
+  "seal": 3,
+  "sealHit": 3,
+  "sealRecall": 100,
+  "avgDelayMin": 0,
+  "alerts": 580
+ },
+ "ztCheck": [
+  {
+   "code": "603122",
+   "name": "合富中国",
+   "fbt": "11:01:21",
+   "lbc": 1,
+   "zbc": 1,
+   "price": 10.96,
+   "chg": 10.04,
+   "lp": 10.96,
+   "firstTouch": 662,
+   "alert": 662,
+   "alertTime": "11:02",
+   "delayMin": 1,
+   "fr": [
+    575,
+    578,
+    581,
+    591,
+    594,
+    600
+   ],
+   "sl": [
+    662,
+    780,
+    810,
+    840,
+    870,
+    900
+   ]
+  },
+  {
+   "code": "002696",
+   "name": "百洋股份",
+   "fbt": "14:30:57",
+   "lbc": 1,
+   "zbc": 2,
+   "price": 8.35,
+   "chg": 10.01,
+   "lp": 8.35,
+   "firstTouch": 871,
+   "alert": 871,
+   "alertTime": "14:31",
+   "delayMin": 1,
+   "fr": [
+    571,
+    577,
+    580,
+    584,
+    596,
+    599
+   ],
+   "sl": [
+    871,
+    882,
+    888,
+    890,
+    920
+   ]
+  }
+ ],
+ "missed": [
+  {
+   "code": "603122",
+   "name": "合富中国",
+   "time": "10:19",
+   "r1": 1.65,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.65,
+    "rise1": 1.65,
+    "volBoost": 1.45,
+    "early": false,
+    "cdLeft": 120,
+    "fastOK": true
+   },
+   "fr": [
+    575,
+    578,
+    581,
+    591,
+    594,
+    600,
+    616,
+    646
+   ],
+   "sl": [
+    662,
+    780,
+    810,
+    840,
+    870,
+    900,
+    930
+   ]
+  },
+  {
+   "code": "603122",
+   "name": "合富中国",
+   "time": "11:00",
+   "r1": 2.51,
+   "kind": "rush",
+   "diag": {
+    "speed": 2.51,
+    "rise1": 2.51,
+    "volBoost": 2.98,
+    "early": false,
+    "cdLeft": 60,
+    "fastOK": true
+   },
+   "fr": [
+    575,
+    578,
+    581,
+    591,
+    594,
+    600,
+    616,
+    646
+   ],
+   "sl": [
+    662,
+    780,
+    810,
+    840,
+    870,
+    900,
+    930
+   ]
+  },
+  {
+   "code": "000078",
+   "name": "ST海王",
+   "time": "10:04",
+   "r1": 1.39,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.39,
+    "rise1": 1.39,
+    "volBoost": 0.6,
+    "early": false,
+    "cdLeft": -350,
+    "fastOK": false
+   },
+   "fr": [
+    573,
+    576,
+    580,
+    583,
+    590,
+    593,
+    596,
+    619
+   ],
+   "sl": []
+  },
+  {
+   "code": "000078",
+   "name": "ST海王",
+   "time": "10:09",
+   "r1": 1.39,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.39,
+    "rise1": 1.39,
+    "volBoost": 0.9,
+    "early": false,
+    "cdLeft": -650,
+    "fastOK": false
+   },
+   "fr": [
+    573,
+    576,
+    580,
+    583,
+    590,
+    593,
+    596,
+    619
+   ],
+   "sl": []
+  },
+  {
+   "code": "000078",
+   "name": "ST海王",
+   "time": "10:16",
+   "r1": 1.41,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.41,
+    "rise1": 1.41,
+    "volBoost": 0.34,
+    "early": false,
+    "cdLeft": -1070,
+    "fastOK": false
+   },
+   "fr": [
+    573,
+    576,
+    580,
+    583,
+    590,
+    593,
+    596,
+    619
+   ],
+   "sl": []
+  },
+  {
+   "code": "000078",
+   "name": "ST海王",
+   "time": "10:23",
+   "r1": 1.37,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.37,
+    "rise1": 1.37,
+    "volBoost": 0.15,
+    "early": false,
+    "cdLeft": 60,
+    "fastOK": false
+   },
+   "fr": [
+    573,
+    576,
+    580,
+    583,
+    590,
+    593,
+    596,
+    619
+   ],
+   "sl": []
+  },
+  {
+   "code": "000078",
+   "name": "ST海王",
+   "time": "10:31",
+   "r1": 1.37,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.37,
+    "rise1": 1.37,
+    "volBoost": 0.86,
+    "early": false,
+    "cdLeft": 0,
+    "fastOK": false
+   },
+   "fr": [
+    573,
+    576,
+    580,
+    583,
+    590,
+    593,
+    596,
+    619
+   ],
+   "sl": []
+  },
+  {
+   "code": "000078",
+   "name": "ST海王",
+   "time": "10:36",
+   "r1": 1.39,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.39,
+    "rise1": 1.39,
+    "volBoost": 0.13,
+    "early": false,
+    "cdLeft": -300,
+    "fastOK": false
+   },
+   "fr": [
+    573,
+    576,
+    580,
+    583,
+    590,
+    593,
+    596,
+    619
+   ],
+   "sl": []
+  },
+  {
+   "code": "000078",
+   "name": "ST海王",
+   "time": "10:43",
+   "r1": 1.39,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.39,
+    "rise1": 1.39,
+    "volBoost": 1.23,
+    "early": false,
+    "cdLeft": 60,
+    "fastOK": true
+   },
+   "fr": [
+    573,
+    576,
+    580,
+    583,
+    590,
+    593,
+    596,
+    619
+   ],
+   "sl": []
+  },
+  {
+   "code": "000078",
+   "name": "ST海王",
+   "time": "10:46",
+   "r1": 1.39,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.39,
+    "rise1": 1.39,
+    "volBoost": 0.97,
+    "early": false,
+    "cdLeft": -120,
+    "fastOK": false
+   },
+   "fr": [
+    573,
+    576,
+    580,
+    583,
+    590,
+    593,
+    596,
+    619
+   ],
+   "sl": []
+  },
+  {
+   "code": "000078",
+   "name": "ST海王",
+   "time": "10:48",
+   "r1": 1.37,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.37,
+    "rise1": 1.37,
+    "volBoost": 0.57,
+    "early": false,
+    "cdLeft": -240,
+    "fastOK": false
+   },
+   "fr": [
+    573,
+    576,
+    580,
+    583,
+    590,
+    593,
+    596,
+    619
+   ],
+   "sl": []
+  },
+  {
+   "code": "000078",
+   "name": "ST海王",
+   "time": "11:08",
+   "r1": 1.37,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.37,
+    "rise1": 1.37,
+    "volBoost": 1.2,
+    "early": false,
+    "cdLeft": 120,
+    "fastOK": true
+   },
+   "fr": [
+    573,
+    576,
+    580,
+    583,
+    590,
+    593,
+    596,
+    619
+   ],
+   "sl": []
+  },
+  {
+   "code": "000078",
+   "name": "ST海王",
+   "time": "11:17",
+   "r1": 1.39,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.39,
+    "rise1": 1.39,
+    "volBoost": 0.53,
+    "early": false,
+    "cdLeft": 120,
+    "fastOK": false
+   },
+   "fr": [
+    573,
+    576,
+    580,
+    583,
+    590,
+    593,
+    596,
+    619
+   ],
+   "sl": []
+  },
+  {
+   "code": "000078",
+   "name": "ST海王",
+   "time": "11:25",
+   "r1": 1.39,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.39,
+    "rise1": 1.39,
+    "volBoost": 0.24,
+    "early": false,
+    "cdLeft": 0,
+    "fastOK": false
+   },
+   "fr": [
+    573,
+    576,
+    580,
+    583,
+    590,
+    593,
+    596,
+    619
+   ],
+   "sl": []
+  },
+  {
+   "code": "000078",
+   "name": "ST海王",
+   "time": "13:02",
+   "r1": 1.39,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.39,
+    "rise1": 1.39,
+    "volBoost": 0.35,
+    "early": false,
+    "cdLeft": -5820,
+    "fastOK": false
+   },
+   "fr": [
+    573,
+    576,
+    580,
+    583,
+    590,
+    593,
+    596,
+    619
+   ],
+   "sl": []
+  },
+  {
+   "code": "000078",
+   "name": "ST海王",
+   "time": "13:08",
+   "r1": 1.39,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.39,
+    "rise1": 1.39,
+    "volBoost": 0.93,
+    "early": false,
+    "cdLeft": 120,
+    "fastOK": false
+   },
+   "fr": [
+    573,
+    576,
+    580,
+    583,
+    590,
+    593,
+    596,
+    619
+   ],
+   "sl": []
+  },
+  {
+   "code": "000078",
+   "name": "ST海王",
+   "time": "13:16",
+   "r1": 1.43,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.43,
+    "rise1": 1.43,
+    "volBoost": 0.59,
+    "early": false,
+    "cdLeft": -360,
+    "fastOK": false
+   },
+   "fr": [
+    573,
+    576,
+    580,
+    583,
+    590,
+    593,
+    596,
+    619
+   ],
+   "sl": []
+  },
+  {
+   "code": "000078",
+   "name": "ST海王",
+   "time": "13:25",
+   "r1": 1.43,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.43,
+    "rise1": 1.43,
+    "volBoost": 0.82,
+    "early": false,
+    "cdLeft": -60,
+    "fastOK": false
+   },
+   "fr": [
+    573,
+    576,
+    580,
+    583,
+    590,
+    593,
+    596,
+    619
+   ],
+   "sl": []
+  },
+  {
+   "code": "000078",
+   "name": "ST海王",
+   "time": "13:40",
+   "r1": 1.43,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.43,
+    "rise1": 1.43,
+    "volBoost": 0.76,
+    "early": false,
+    "cdLeft": -420,
+    "fastOK": false
+   },
+   "fr": [
+    573,
+    576,
+    580,
+    583,
+    590,
+    593,
+    596,
+    619
+   ],
+   "sl": []
+  },
+  {
+   "code": "000078",
+   "name": "ST海王",
+   "time": "13:48",
+   "r1": 1.43,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.43,
+    "rise1": 1.43,
+    "volBoost": 1.13,
+    "early": false,
+    "cdLeft": -900,
+    "fastOK": false
+   },
+   "fr": [
+    573,
+    576,
+    580,
+    583,
+    590,
+    593,
+    596,
+    619
+   ],
+   "sl": []
+  },
+  {
+   "code": "000572",
+   "name": "海马汽车",
+   "time": "11:03",
+   "r1": 1.49,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.49,
+    "rise1": 1.49,
+    "volBoost": 0.77,
+    "early": false,
+    "cdLeft": 60,
+    "fastOK": false
+   },
+   "fr": [
+    573,
+    577,
+    580,
+    583,
+    591,
+    595,
+    599,
+    650
+   ],
+   "sl": []
+  },
+  {
+   "code": "000572",
+   "name": "海马汽车",
+   "time": "13:04",
+   "r1": 1.2,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.2,
+    "rise1": 1.2,
+    "volBoost": 1.04,
+    "early": false,
+    "cdLeft": -7200,
+    "fastOK": false
+   },
+   "fr": [
+    573,
+    577,
+    580,
+    583,
+    591,
+    595,
+    599,
+    650
+   ],
+   "sl": []
+  },
+  {
+   "code": "000572",
+   "name": "海马汽车",
+   "time": "13:46",
+   "r1": 1.22,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.22,
+    "rise1": 1.22,
+    "volBoost": 0.68,
+    "early": false,
+    "cdLeft": -9720,
+    "fastOK": false
+   },
+   "fr": [
+    573,
+    577,
+    580,
+    583,
+    591,
+    595,
+    599,
+    650
+   ],
+   "sl": []
+  },
+  {
+   "code": "000677",
+   "name": "ST海龙",
+   "time": "13:42",
+   "r1": 1.21,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.21,
+    "rise1": 1.21,
+    "volBoost": 0.23,
+    "early": false,
+    "cdLeft": -14310,
+    "fastOK": false
+   },
+   "fr": [
+    581,
+    883
+   ],
+   "sl": []
+  },
+  {
+   "code": "000677",
+   "name": "ST海龙",
+   "time": "14:47",
+   "r1": 1.19,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.19,
+    "rise1": 1.19,
+    "volBoost": 1.24,
+    "early": false,
+    "cdLeft": 60,
+    "fastOK": true
+   },
+   "fr": [
+    581,
+    883
+   ],
+   "sl": []
+  },
+  {
+   "code": "002131",
+   "name": "利欧股份",
+   "time": "10:30",
+   "r1": 1.14,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.14,
+    "rise1": 1.14,
+    "volBoost": 1.07,
+    "early": false,
+    "cdLeft": -1380,
+    "fastOK": false
+   },
+   "fr": [
+    571,
+    574,
+    577,
+    585,
+    588,
+    598,
+    602,
+    632
+   ],
+   "sl": []
+  },
+  {
+   "code": "002549",
+   "name": "凯美特气",
+   "time": "10:05",
+   "r1": 1.08,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.08,
+    "rise1": 1.08,
+    "volBoost": 1.06,
+    "early": false,
+    "cdLeft": -220,
+    "fastOK": false
+   },
+   "fr": [
+    571,
+    575,
+    581,
+    587,
+    591,
+    594,
+    599
+   ],
+   "sl": []
+  },
+  {
+   "code": "002696",
+   "name": "百洋股份",
+   "time": "10:18",
+   "r1": 1.39,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.39,
+    "rise1": 1.39,
+    "volBoost": 0.6,
+    "early": false,
+    "cdLeft": 60,
+    "fastOK": false
+   },
+   "fr": [
+    571,
+    577,
+    580,
+    584,
+    596,
+    599,
+    608,
+    614
+   ],
+   "sl": [
+    871,
+    882,
+    888,
+    890,
+    920
+   ]
+  },
+  {
+   "code": "002696",
+   "name": "百洋股份",
+   "time": "10:35",
+   "r1": 1.01,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.01,
+    "rise1": 1.01,
+    "volBoost": 0.78,
+    "early": false,
+    "cdLeft": -360,
+    "fastOK": false
+   },
+   "fr": [
+    571,
+    577,
+    580,
+    584,
+    596,
+    599,
+    608,
+    614
+   ],
+   "sl": [
+    871,
+    882,
+    888,
+    890,
+    920
+   ]
+  },
+  {
+   "code": "002696",
+   "name": "百洋股份",
+   "time": "13:28",
+   "r1": 1.48,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.48,
+    "rise1": 1.48,
+    "volBoost": 0.5,
+    "early": false,
+    "cdLeft": 60,
+    "fastOK": false
+   },
+   "fr": [
+    571,
+    577,
+    580,
+    584,
+    596,
+    599,
+    608,
+    614
+   ],
+   "sl": [
+    871,
+    882,
+    888,
+    890,
+    920
+   ]
+  },
+  {
+   "code": "002696",
+   "name": "百洋股份",
+   "time": "13:48",
+   "r1": 1.13,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.13,
+    "rise1": 1.13,
+    "volBoost": 1.01,
+    "early": false,
+    "cdLeft": -1140,
+    "fastOK": false
+   },
+   "fr": [
+    571,
+    577,
+    580,
+    584,
+    596,
+    599,
+    608,
+    614
+   ],
+   "sl": [
+    871,
+    882,
+    888,
+    890,
+    920
+   ]
+  },
+  {
+   "code": "002696",
+   "name": "百洋股份",
+   "time": "14:42",
+   "r1": 1.46,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.46,
+    "rise1": 1.46,
+    "volBoost": 1.07,
+    "early": false,
+    "cdLeft": -360,
+    "fastOK": false
+   },
+   "fr": [
+    571,
+    577,
+    580,
+    584,
+    596,
+    599,
+    608,
+    614
+   ],
+   "sl": [
+    871,
+    882,
+    888,
+    890,
+    920
+   ]
+  },
+  {
+   "code": "002696",
+   "name": "百洋股份",
+   "time": "14:45",
+   "r1": 1.22,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.22,
+    "rise1": 1.22,
+    "volBoost": 0.38,
+    "early": false,
+    "cdLeft": -540,
+    "fastOK": false
+   },
+   "fr": [
+    571,
+    577,
+    580,
+    584,
+    596,
+    599,
+    608,
+    614
+   ],
+   "sl": [
+    871,
+    882,
+    888,
+    890,
+    920
+   ]
+  },
+  {
+   "code": "002702",
+   "name": "海欣食品",
+   "time": "10:31",
+   "r1": 1.28,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.28,
+    "rise1": 1.28,
+    "volBoost": 1.55,
+    "early": false,
+    "cdLeft": 120,
+    "fastOK": true
+   },
+   "fr": [
+    571,
+    574,
+    577,
+    597,
+    628,
+    652
+   ],
+   "sl": []
+  },
+  {
+   "code": "603719",
+   "name": "良品铺子",
+   "time": "10:33",
+   "r1": 1.67,
+   "kind": "rush",
+   "diag": {
+    "speed": 1.67,
+    "rise1": 1.67,
+    "volBoost": 0.64,
+    "early": false,
+    "cdLeft": 120,
+    "fastOK": false
+   },
+   "fr": [
+    571,
+    574,
+    577,
+    600,
+    630
+   ],
+   "sl": [
+    572,
+    572,
+    577
+   ]
+  }
+ ]
+}
