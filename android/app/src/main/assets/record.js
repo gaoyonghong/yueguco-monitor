@@ -9,6 +9,12 @@ const Record = (() => {
   // 会写入结算结果的卖出信号（持有/入场类信号不写）
   const STRATEGY_EXIT_SIGS = ['low_auction', 'trail_stop', 'high_auction',
     'trail_low', 'trail_high', 'broken_board', 'tail_auction'];
+  // v43：卖出信号 → 界面文案兜底（避免策略卖出因 exitMode 缺失被误显示成「竞价卖」）
+  const SIG_LABELS = {
+    low_auction: '竞价卖', trail_stop: '回落止盈', high_auction: '高开竞价卖',
+    trail_low: '低开回落止盈', trail_high: '高开回落止盈',
+    broken_board: '炸板卖出', tail_auction: '尾盘竞价出'
+  };
   let cache = null;
 
   function load() {
@@ -95,6 +101,82 @@ const Record = (() => {
     return true;
   }
 
+  /** v43：读取可手改的峰值回落阈值（与 SellMonitor.trailThreshold 同口径） */
+  function trailThreshold(bucket) {
+    const key = bucket === 'low' ? 'trailLowFall'
+      : bucket === 'high' ? 'trailHighFall' : 'trailMidFall';
+    const src = (typeof Engine !== 'undefined' && Engine.state && Engine.state.thresholds)
+      ? Engine.state.thresholds
+      : (typeof CONFIG !== 'undefined' && CONFIG.thresholds ? CONFIG.thresholds : {});
+    const v = parseFloat(src[key]);
+    const def = bucket === 'low' ? 1.0 : bucket === 'high' ? 1.0 : 0.5;
+    return (isFinite(v) && v > 0) ? v : def;
+  }
+
+  /** v43：用 T+1 当日 1 分钟分时回放三档峰值回落止盈。
+   *  仅用于「盘中卖出监控未运行/信号丢失」时的事后结算兜底；
+   *  高开≥6% 涉及三条件博连板门控，事后无法可靠还原，不自动回放（留给实时信号/日志）。
+   *  @returns {price, sig, mode, time, peak, fall} 或 null（未触发/无分时）
+   */
+  async function replayTrailExit(item, code, mkt, bars, dIdx) {
+    if (!API.fetchMinute || dIdx + 1 >= bars.length) return null;
+    const nextDate = String(bars[dIdx + 1].date || '').replace(/-/g, '');
+    const today = (typeof API.today8 === 'function') ? API.today8() : todayStr();
+    // 分时接口只提供当日数据：仅当 T+1 就是今天才回放，绝不用今日分时套历史日期
+    if (nextDate !== today) return null;
+    // T+1 的昨收 = 买入日(T)收盘价，即 bars[dIdx]，不是 T-1
+    const prevBar = bars[dIdx], dayBar = bars[dIdx + 1];
+    const prevClose = prevBar ? Number(prevBar.close || 0) : 0;
+    const open = Number(dayBar.open || 0);
+    if (!(prevClose > 0) || !(open > 0)) return null;
+    const oc = (open - prevClose) / prevClose * 100;
+    const b = oc < 0 ? 'low' : (oc < 6 ? 'mid' : 'high');
+    if (b === 'high') return null;
+    const thr = trailThreshold(b);
+    let rows = [];
+    try { rows = await API.fetchMinute(code, mkt) || []; } catch (e) { return null; }
+    if (!rows || rows.length < 2) return null;
+    const first = String(rows[0].time || '').replace(':', '');
+    if (first.indexOf('0930') !== 0 && first.indexOf('0915') !== 0) return null;
+    let peak = 0;
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i];
+      const p = Number(r.price || 0);
+      if (!(p > 0)) continue;
+      peak = Math.max(peak, Number(r.high || 0), p);
+      const fall = peak > 0 ? (peak - p) / peak * 100 : 0;
+      if (fall >= thr) {
+        const t = String(r.time || '').replace(':', '');
+        return {
+          price: p,
+          sig: b === 'low' ? 'trail_low' : 'trail_stop',
+          mode: b === 'low' ? '低开·回落' + thr + '%止盈' : '回落' + thr + '%·止盈卖出',
+          time: t.length === 4 ? t.slice(0, 2) + ':' + t.slice(2) : t,
+          peak: Number(peak.toFixed(2)), fall: Number(fall.toFixed(2))
+        };
+      }
+    }
+    return null;
+  }
+
+  /** 把回放/日志得到的策略卖点写入记录（也可纠正此前按竞价卖结算的记录） */
+  function writeStrategyExit(item, exit) {
+    const price = Number(exit.price || 0);
+    if (!(price > 0)) return false;
+    item.exitPrice = price;
+    item.exitSig = exit.sig || '';
+    item.exitMode = exit.mode || SIG_LABELS[item.exitSig] || '策略卖出';
+    item.exitTime = exit.time || '';
+    if (!(item.buy > 0) && exit.buy > 0) item.buy = Number(Number(exit.buy).toFixed(2));
+    item.sell = price;
+    if (item.buy > 0) {
+      item.ret = Number(((price - item.buy) / item.buy * 100).toFixed(2));
+      item.status = '策略卖出';
+      return true;
+    }
+    return false;
+  }
+
   /** 从已有预警日志回填策略卖出：修复“日志已止盈、结算仍按开盘价”的历史记录 */
   function backfillFromLogs() {
     if (typeof LOG === 'undefined' || !LOG.get) return 0;
@@ -105,7 +187,8 @@ const Record = (() => {
     for (const date of Object.keys(store)) {
       const rec = store[date];
       for (const item of rec.items || []) {
-        if (item.exitPrice != null) continue;
+        // v43：已按开盘价结算但尚无策略信号的记录也允许被日志纠正
+        if (item.exitPrice != null && item.exitSig) continue;
         const hit = logs.find(l => {
           const e = l && l.extra;
           if (!e || !e.sellSignal || STRATEGY_EXIT_SIGS.indexOf(e.sellSignal) < 0) return false;
@@ -119,37 +202,52 @@ const Record = (() => {
         const chg = Number(e.chg || 0);
         const prevClose = chg > -99 ? price / (1 + chg / 100) : 0;
         const labelMatch = (hit.message || '').match(/【卖出策略·([^】]+)】/);
-        item.exitPrice = price;
-        item.exitSig = e.sellSignal;
-        item.exitMode = labelMatch ? labelMatch[1]
-          : (e.sellSignal === 'trail_stop' ? '回落0.5%止盈'
-            : e.sellSignal === 'trail_low' ? '低开峰值回落止盈'
-            : e.sellSignal === 'trail_high' ? '高开未博连板·峰值回落止盈'
-            : e.sellSignal);
-        item.exitTime = hit.time || '';
-        if (!(item.buy > 0) && prevClose > 0) item.buy = Number(prevClose.toFixed(2));
-        item.sell = price;
-        if (item.buy > 0) {
-          item.ret = Number(((price - item.buy) / item.buy * 100).toFixed(2));
-          item.status = '策略卖出';
-          n++;
-        }
+        if (writeStrategyExit(item, {
+          price, sig: e.sellSignal, time: hit.time || '',
+          mode: labelMatch ? labelMatch[1]
+            : (e.sellSignal === 'trail_stop' ? '回落0.5%止盈'
+              : e.sellSignal === 'trail_low' ? '低开峰值回落止盈'
+              : e.sellSignal === 'trail_high' ? '高开未博连板·峰值回落止盈'
+              : SIG_LABELS[e.sellSignal] || e.sellSignal),
+          buy: !(item.buy > 0) ? prevClose : 0
+        })) n++;
       }
     }
     if (n) save();
     return n;
   }
 
-  /** 回填收益：优先用策略实际卖出价；无信号才按次日开盘价（竞价卖） */
+  /** 回填收益：优先策略实际卖出价(实时信号/日志/当日分时回放)；确无回落才按次日开盘价(竞价卖) */
   async function fillReturns() {
     const store = load();
     let filled = backfillFromLogs();
     const dates = Object.keys(store).sort();
-    let pending = 0, failed = 0;
+    let pending = 0, failed = 0, corrected = 0;
     for (let di = 0; di < dates.length; di++) {
       const date = dates[di];
       const rec = store[date];
       for (const item of rec.items || []) {
+        const poolItem = POOL.find(s => s.code === item.code);
+        const mkt = poolItem ? poolItem.mkt : (item.code.charAt(0) === '6' ? '1' : '0');
+        let bars = null, dIdx = -1;
+        async function loadBars() {
+          if (bars) return bars;
+          bars = await API.fetchDailyOpen(item.code, mkt, 120);
+          dIdx = bars ? bars.findIndex(b => b.date.replace(/-/g, '') === date) : -1;
+          return bars && dIdx >= 0 ? bars : null;
+        }
+        // v43：此前被误按「竞价卖」结算的记录，在 T+1 当日分时可用时自动回放校正
+        if (item.ret != null && !item.exitSig) {
+          try {
+            const bs = await loadBars();
+            if (bs) {
+              const replay = await replayTrailExit(item, item.code, mkt, bs, dIdx);
+              if (replay && writeStrategyExit(item, replay)) { filled++; corrected++; continue; }
+            }
+          } catch (e) {}
+          if (!item.exitMode) { item.exitMode = '竞价卖'; filled++; }
+          continue;
+        }
         if (item.ret != null) continue;
         pending++;
         if (item.exitPrice != null && item.buy > 0) {
@@ -159,28 +257,31 @@ const Record = (() => {
           filled++;
           continue;
         }
-        const poolItem = POOL.find(s => s.code === item.code);
-        const mkt = poolItem ? poolItem.mkt : (item.code.charAt(0) === '6' ? '1' : '0');
         try {
-          const bars = await API.fetchDailyOpen(item.code, mkt, 120);
-          if (!bars || bars.length < 2) { failed++; continue; }
-          const dIdx = bars.findIndex(b => b.date.replace(/-/g, '') === date);
-          if (dIdx < 0) { failed++; continue; }
+          const bs = await loadBars();
+          if (!bs) { failed++; continue; }
           const dayBar = bars[dIdx];
           if (!(item.buy > 0)) item.buy = Number(dayBar.high.toFixed(2));
           const isStrategy = item.exitPrice != null;
           if (!isStrategy && dIdx + 1 >= bars.length) { failed++; continue; }
-          const sell = isStrategy ? Number(item.exitPrice) : bars[dIdx + 1].open;
-          item.sell = Number(sell.toFixed(2));
+          if (isStrategy) {
+            item.sell = Number(item.exitPrice);
+          } else {
+            // v43：盘中监控未运行/日志缺失 → 用 T+1 当日分时回放三档移动止盈
+            const replay = await replayTrailExit(item, item.code, mkt, bars, dIdx);
+            if (replay && writeStrategyExit(item, replay)) { filled++; continue; }
+            item.sell = Number(bars[dIdx + 1].open.toFixed(2));
+            item.exitMode = '竞价卖';
+          }
           item.ret = Number(((item.sell - item.buy) / item.buy * 100).toFixed(2));
-          item.status = isStrategy ? '策略卖出' : '已结算';
+          item.status = item.exitMode && item.exitSig ? '策略卖出' : '已结算';
           filled++;
         } catch (e) { failed++; /* 保留待次日 */ }
       }
     }
     if (filled) save();
     const remaining = dates.reduce((n, d) => n + (store[d].items || []).filter(it => it.ret == null).length, 0);
-    return { filled, pending, failed, remaining };
+    return { filled, pending, failed, remaining, corrected };
   }
 
   /** 统计 */

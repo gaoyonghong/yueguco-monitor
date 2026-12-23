@@ -84,7 +84,8 @@
         const r = await Record.fillReturns();
         let msg;
         if (r.filled) {
-          msg = '已结算 ' + r.filled + ' 笔收益';
+          msg = '已结算 ' + r.filled + ' 笔收益'
+            + (r.corrected ? '（其中 ' + r.corrected + ' 笔按当日分时回放校正为峰值回落止盈）' : '');
         } else if (r.pending) {
           msg = r.pending + ' 笔待次日开盘数据，暂无法结算';
         } else {

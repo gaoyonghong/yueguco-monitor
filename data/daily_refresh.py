@@ -130,7 +130,8 @@ def bump_sw_version():
 
 def sync_assets():
     files = ['index.html', 'ui.js', 'main.js', 'css.css', 'api.js', 'engine.js', 'config.js',
-             'review.js', 'lian2_data.js', 'review_alerts_data.js', 'sw.js']
+             'record.js', 'sellmonitor.js', 'logger.js', 'review.js',
+             'lian2_data.js', 'review_alerts_data.js', 'sw.js']
     for f in files:
         shutil.copy2(os.path.join(ROOT, 'app', f), os.path.join(ASSETS, f))
     return files

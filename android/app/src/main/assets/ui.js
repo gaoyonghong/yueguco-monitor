@@ -423,7 +423,7 @@ const UI = (() => {
       const items = day.items.map(it => {
         const retHTML = it.ret != null
           ? '<div class="rec-ret ' + signCls(it.ret) + '">' + sign(it.ret) + '%<small>' +
-            esc(it.exitMode || '竞价卖') + '</small></div>'
+            esc(it.exitMode || (it.status === '策略卖出' ? '策略卖出' : '竞价卖')) + '</small></div>'
           : '<div class="rec-ret" style="color:var(--dim)">待结算<small>' + esc(it.status) + '</small></div>';
         return '<div class="rec-item" data-code="' + esc(it.code) + '">'
           + '<div class="rec-rank">' + it.rank + '</div>'
