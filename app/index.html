@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>月股池 · 实时打板监控</title>
+<title>月股池 · 实时打板监控 v45</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css.css">
@@ -18,7 +18,7 @@
   <div class="brand">
     <span class="logo">板</span>
     <div>
-      <h1>月股池监控</h1>
+      <h1>月股池监控 <span class="ver-tag" id="appVer">v45</span></h1>
       <p id="subtitle">系统B · 低位 + 大盘小涨</p>
     </div>
   </div>
@@ -493,6 +493,11 @@
 
   <!-- ============ 系统说明 ============ -->
   <section class="page" id="page-about">
+    <div class="card about ver-card">
+      <h2>版本信息</h2>
+      <p id="appVerDetail">v45 · 离线缓存 ygc-monitor-v45</p>
+      <p>版本同步显示在顶部标题栏、浏览器标签与 Android 系统「应用信息」中。</p>
+    </div>
     <div class="card about">
       <h2>监控逻辑</h2>
       <p><b>最优系统：</b>从月股池125只票近一年536笔首板回测中选出「系统B」——个股60日分位&lt;30% 且 上证指数当日涨幅&gt;0.5%，历史高开胜率80%、均收益+2.97%、盈亏比7.56。</p>

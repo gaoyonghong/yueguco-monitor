@@ -1,5 +1,5 @@
 /* Service Worker：静态资源预缓存；行情接口始终走网络 */
-const CACHE = 'ygc-monitor-v44';
+const CACHE = 'ygc-monitor-v45';
 const ASSETS = [
   './', './index.html', './css.css',
   './config.js', './blocks.js', './lian2_data.js', './review_alerts_data.js', './api.js', './logger.js', './engine.js', './notify.js',

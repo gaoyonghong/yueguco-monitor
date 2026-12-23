@@ -543,7 +543,20 @@
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 
+  /** v45：统一版本号渲染到顶栏徽标、浏览器标题与说明页 */
+  function renderVersion() {
+    const ver = (typeof APP_VERSION !== 'undefined' && APP_VERSION)
+      ? APP_VERSION : (typeof CONFIG !== 'undefined' && CONFIG.version ? CONFIG.version : 'v45');
+    const tag = UI.$('appVer');
+    if (tag) tag.textContent = ver;
+    if (document.title.indexOf(ver) < 0) document.title = '月股池 · 实时打板监控 ' + ver;
+    const detail = UI.$('appVerDetail');
+    if (detail) detail.textContent = ver + ' · 离线缓存 ygc-monitor-' + ver
+      + ' · 日期 ' + new Date().toLocaleDateString('zh-CN');
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    renderVersion();
     Detail.bind();
     UI.bindBoardDetail();
     UI.renderRules();

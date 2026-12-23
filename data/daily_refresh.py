@@ -137,6 +137,13 @@ def sync_assets():
     return files
 
 def build_and_sign(ver):
+    # v45：把 APK 版本同步写入 Android 配置，使系统「应用信息」与界面版本一致
+    import re
+    gradle_path = os.path.join(ROOT, 'android', 'app', 'build.gradle')
+    g = open(gradle_path, encoding='utf-8').read()
+    g = re.sub(r'versionCode\s+\d+', 'versionCode %d' % ver, g, count=1)
+    g = re.sub(r'versionName\s+"[^"]*"', 'versionName "v%d"' % ver, g, count=1)
+    open(gradle_path, 'w', encoding='utf-8').write(g)
     java_home = os.path.join(ROOT, 'tools', 'jdk-17.0.21.1+2')
     env = os.environ.copy()
     env['JAVA_HOME'] = java_home

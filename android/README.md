@@ -454,6 +454,11 @@ java -jar <android-sdk>/build-tools/34.0.0/lib/apksigner.jar verify --print-cert
 - **今日 12-23 回放**：腾讯行情 128/128（159ms）、分时 128/128（2.5s，0 错误），东财涨停池 32 只（池内 2 只）；早盘急拉 90/90（100%）、触板 3/3（100%）、涨停池池内 2/2（100%，首报滞后 1 分钟）；全天急拉 137/172（79.65%，35 次漏报中 13 次在 5 分钟防刷屏冷却内、22 次为缩量弱脉冲）。
 - **验证**：`test_settlement_v44.js` 10 项 + 全量 35 个测试文件全绿；sw v43→v44；交付 `月股池监控APP_v44.apk`，同证书（CN=yueguco-monitor，指纹 `36eaf456...090`）可覆盖安装。
 
+## v45（2026-12-23 20:45）：APP 界面与系统版本显示
+- **版本统一**：`app/config.js` 新增 `APP_VERSION = 'v45'` 并令 `CONFIG.version` 同步；顶栏标题旁显示金色版本徽标、浏览器标签标题带版本、说明页新增「版本信息」卡片（版本号 / 离线缓存版本 / 日期）。
+- **构建同步**：`data/daily_refresh.py` 的 `build_and_sign(ver)` 自动把 `versionCode` / `versionName` 写入 `android/app/build.gradle`，使 Android「应用信息」与界面版本一致；sw 缓存版本升至 `ygc-monitor-v45`。
+- **验证**：新增 `test_version_v45.js` 14 项；全量测试全绿。交付 `月股池监控APP_v45.apk`，同证书（CN=yueguco-monitor，指纹 `36eaf456...090`）可覆盖安装。
+
 ## 免责声明
 
 本 APP 基于公开数据与量化回测，仅供研究参考，不构成投资建议。市场有风险，投资需谨慎。过往表现不预示未来收益。
