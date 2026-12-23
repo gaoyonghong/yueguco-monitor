@@ -20,6 +20,9 @@ android/.gradle/
 # ===== ERP 业务数据 / 零件导入助手（不推送）=====
 订单导入助手/
 订单导入助手.exe
+月股池监控APP_v*.exe
+desktop/build/
+desktop/*.spec
 parts_workbench/
 .sheet-materials/
 *.xls
